@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.22.0"
+__version__ = "0.23.0"
 
 # import apis into sdk package
 from equinix.services.crossconnectsv2.api.cross_connects_api import CrossConnectsApi
