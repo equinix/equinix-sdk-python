@@ -1,0 +1,31 @@
+# PortLag
+
+Link aggregation group
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**enabled** | **bool** | Flag indicating whether the Link Aggregation is enabled on the port or not  | 
+**name** | **str** |  | [optional] 
+
+## Example
+
+```python
+from equinix.services.internetaccessv1.models.port_lag import PortLag
+
+# TODO update the JSON string below
+json = "{}"
+# create an instance of PortLag from a JSON string
+port_lag_instance = PortLag.from_json(json)
+# print the JSON string representation of the object
+print(PortLag.to_json())
+
+# convert the object into a dict
+port_lag_dict = port_lag_instance.to_dict()
+# create an instance of PortLag from a dict
+port_lag_from_dict = PortLag.from_dict(port_lag_dict)
+```
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
