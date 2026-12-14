@@ -6,7 +6,7 @@ A reference to a foreign access policy ERN, with optional conditions.    The :fo
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**foreign_access_policy** | **str** |  | 
+**foreign_access_policy** | **str** | Equinix resource name, a universally unique identifier for a resource across all clouds, regions, and   services. Formatted as   \&quot;ern:&amp;lt;cloudId&amp;gt;:&amp;lt;serviceId&amp;gt;:&amp;lt;regionId&amp;gt;:&amp;lt;projectId&amp;gt;:&amp;lt;resourceType&amp;gt;:&amp;lt;resourceId&amp;gt;\&quot;. | 
 **condition** | **str** |  | [optional] 
 **ibx_location_condition** | [**IbxLocationCondition**](IbxLocationCondition.md) |  | [optional] 
 

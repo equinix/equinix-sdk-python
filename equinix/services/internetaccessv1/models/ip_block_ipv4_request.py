@@ -13,19 +13,21 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from equinix.services.internetaccessv1.models.ip_block_addressing_plans import IpBlockAddressingPlans
 from equinix.services.internetaccessv1.models.ip_block_questions import IpBlockQuestions
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class IpBlockIpv4Request(BaseModel):
     """
     IpBlockIpv4Request
     """ # noqa: E501
-    uuid: Optional[StrictStr] = None
+    uuid: Optional[UUID] = None
     addressing_plans: Optional[List[IpBlockAddressingPlans]] = Field(default=None, description="Collection of addressing plans ", alias="addressingPlans")
     questions: Optional[List[IpBlockQuestions]] = Field(default=None, description="Connection of questions ")
     prefix_length: Annotated[int, Field(le=30, strict=True, ge=24)] = Field(description="Length of the IP block, number after the / (slash)", alias="prefixLength")
@@ -33,7 +35,8 @@ class IpBlockIpv4Request(BaseModel):
     __properties: ClassVar[List[str]] = ["uuid", "addressingPlans", "questions", "prefixLength"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +48,7 @@ class IpBlockIpv4Request(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

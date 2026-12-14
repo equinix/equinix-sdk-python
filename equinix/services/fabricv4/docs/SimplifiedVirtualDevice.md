@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | url to entity | [optional] 
-**uuid** | **str** | Network Edge assigned Virtual Device Identifier | [optional] 
+**uuid** | **UUID** | Network Edge assigned Virtual Device Identifier | [optional] 
 **name** | **str** | Customer-assigned Virtual Device name | [optional] 
 **type** | [**SimplifiedVirtualDeviceType**](SimplifiedVirtualDeviceType.md) |  | [optional] 
 **account** | [**SimplifiedAccount**](SimplifiedAccount.md) |  | [optional] 

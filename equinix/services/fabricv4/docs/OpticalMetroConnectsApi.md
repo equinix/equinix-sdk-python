@@ -216,7 +216,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.OpticalMetroConnectsApi(api_client)
-    optical_connect_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Unique identifier of an Optical Connect.
+    optical_connect_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Unique identifier of an Optical Connect.
 
     try:
         # Get Optical Metro Connect Service
@@ -234,7 +234,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **optical_connect_id** | **str**| Unique identifier of an Optical Connect. | 
+ **optical_connect_id** | **UUID**| Unique identifier of an Optical Connect. | 
 
 ### Return type
 

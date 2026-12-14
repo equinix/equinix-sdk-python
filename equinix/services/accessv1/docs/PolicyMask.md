@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **updated_by** | **str** | A string indicating the principal who last invoked an operation to update the resource. | [optional] 
 **policy_mask_id** | **str** | Uniquely identifies a policy mask globally or within a governing project. | 
 **managed_policies** | [**PolicyMaskAllOfManagedPolicies**](PolicyMaskAllOfManagedPolicies.md) |  | [optional] 
-**subtract** | [**PolicyMaskAllOfSubtract**](PolicyMaskAllOfSubtract.md) |  | [optional] 
+**subtract** | [**CreatePolicyMaskBodySubtract**](CreatePolicyMaskBodySubtract.md) |  | [optional] 
 
 ## Example
 

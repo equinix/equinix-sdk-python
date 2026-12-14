@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Route Filter Rules URI | [optional] 
 **type** | [**RouteFilterRulesDataType**](RouteFilterRulesDataType.md) |  | [optional] 
-**uuid** | **str** | Route Filter Rule identifier | [optional] 
+**uuid** | **UUID** | Route Filter Rule identifier | [optional] 
 **name** | **str** |  | [optional] 
 **description** | **str** | Customer-provided Route Filter Rule description | [optional] 
 **state** | [**RouteFilterRuleState**](RouteFilterRuleState.md) |  | [optional] 

@@ -655,7 +655,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.RouteFiltersApi(api_client)
     route_filter_id = '695a8471-6595-4ac6-a2f4-b3d96ed3a59d' # str | Route Filters Id
-    change_id = '6d500177-9404-41f2-99e8-2bf1a84d8db5' # str | Routing Protocol Change UUID
+    change_id = UUID('6d500177-9404-41f2-99e8-2bf1a84d8db5') # UUID | Routing Protocol Change UUID
 
     try:
         # Get Change By ID
@@ -674,7 +674,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **route_filter_id** | **str**| Route Filters Id | 
- **change_id** | **str**| Routing Protocol Change UUID | 
+ **change_id** | **UUID**| Routing Protocol Change UUID | 
 
 ### Return type
 
@@ -998,7 +998,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.RouteFiltersApi(api_client)
-    router_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Cloud Router UUID
+    router_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Cloud Router UUID
     cloud_router_route_filters_search_base = {"filter":{"and":[{"property":"/type","operator":"=","values":["BGP_IPv4_PREFIX_FILTER"]},{"property":"/direction","operator":"=","values":["INBOUND"]},{"property":"/attachmentStatus","operator":"=","values":["ATTACHED"]}]},"pagination":{"limit":25,"offset":0},"sort":[{"property":"/changeLog/updatedDateTime","direction":"DESC"}]} # CloudRouterRouteFiltersSearchBase | 
 
     try:
@@ -1017,7 +1017,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **router_id** | **str**| Cloud Router UUID | 
+ **router_id** | **UUID**| Cloud Router UUID | 
  **cloud_router_route_filters_search_base** | [**CloudRouterRouteFiltersSearchBase**](CloudRouterRouteFiltersSearchBase.md)|  | 
 
 ### Return type

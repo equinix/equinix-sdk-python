@@ -16,6 +16,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from equinix.services.fabricv4.models.custom_field import CustomField
 from equinix.services.fabricv4.models.marketing_info import MarketingInfo
 from equinix.services.fabricv4.models.project import Project
@@ -30,17 +31,17 @@ from equinix.services.fabricv4.models.service_profile_visibility_enum import Ser
 from equinix.services.fabricv4.models.simplified_notification import SimplifiedNotification
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ServiceProfileRequest(BaseModel):
     """
-    Service Profile is a software definition for a named provider service and it's network connectivity requirements. This includes the basic marketing information and one or more sets of access points (a set per each access point type) fulfilling the provider service. 
+    ServiceProfileRequest
     """ # noqa: E501
-    project: Optional[Project] = None
     href: Optional[StrictStr] = Field(default=None, description="Service Profile URI response attribute")
-    type: ServiceProfileTypeEnum
-    name: Annotated[str, Field(strict=True, max_length=50)] = Field(description="Customer-assigned service profile name")
-    uuid: Optional[StrictStr] = Field(default=None, description="Equinix-assigned service profile identifier")
-    description: StrictStr = Field(description="User-provided service description should be of maximum length 375")
+    type: Optional[ServiceProfileTypeEnum] = None
+    name: Optional[Annotated[str, Field(strict=True, max_length=50)]] = Field(default=None, description="Customer-assigned service profile name")
+    uuid: Optional[UUID] = Field(default=None, description="Equinix-assigned service profile identifier")
+    description: Optional[StrictStr] = Field(default=None, description="User-provided service description should be of maximum length 375")
     notifications: Optional[List[SimplifiedNotification]] = Field(default=None, description="Recipients of notifications on service profile change")
     tags: Optional[List[StrictStr]] = None
     visibility: Optional[ServiceProfileVisibilityEnum] = None
@@ -54,12 +55,14 @@ class ServiceProfileRequest(BaseModel):
     environments: Optional[List[ProviderEnvironment]] = Field(default=None, description="Provider environments associated with this IC_PROFILE service profile. <font color=\"red\"> <sup color='red'>Beta</sup></font>")
     self_profile: Optional[StrictBool] = Field(default=None, description="response attribute indicates whether the profile belongs to the same organization as the api-invoker.", alias="selfProfile")
     project_id: Optional[StrictStr] = Field(default=None, alias="projectId")
-    last_mile_config: Optional[Dict[str, Any]] = Field(default=None, alias="lastMileConfig")
+    last_mile_config: Optional[ServiceProfileLastMileConfig] = Field(default=None, alias="lastMileConfig")
+    project: Optional[Project] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["href", "type", "name", "uuid", "description", "notifications", "tags", "visibility", "allowedEmails", "accessPointTypeConfigs", "customFields", "marketingInfo", "ports", "virtualDevices", "metros", "environments", "selfProfile", "projectId", "lastMileConfig"]
+    __properties: ClassVar[List[str]] = ["href", "type", "name", "uuid", "description", "notifications", "tags", "visibility", "allowedEmails", "accessPointTypeConfigs", "customFields", "marketingInfo", "ports", "virtualDevices", "metros", "environments", "selfProfile", "projectId", "lastMileConfig", "project"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -71,8 +74,7 @@ class ServiceProfileRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -158,6 +160,9 @@ class ServiceProfileRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of last_mile_config
         if self.last_mile_config:
             _dict['lastMileConfig'] = self.last_mile_config.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of project
+        if self.project:
+            _dict['project'] = self.project.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -193,7 +198,8 @@ class ServiceProfileRequest(BaseModel):
             "environments": [ProviderEnvironment.from_dict(_item) for _item in obj["environments"]] if obj.get("environments") is not None else None,
             "selfProfile": obj.get("selfProfile"),
             "projectId": obj.get("projectId"),
-            "lastMileConfig": ServiceProfileLastMileConfig.from_dict(obj["lastMileConfig"]) if obj.get("lastMileConfig") is not None else None
+            "lastMileConfig": ServiceProfileLastMileConfig.from_dict(obj["lastMileConfig"]) if obj.get("lastMileConfig") is not None else None,
+            "project": Project.from_dict(obj["project"]) if obj.get("project") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Connection URI | [optional] [readonly] 
 **type** | **str** | Connection Type | [optional] 
-**uuid** | **str** | Connection UUID. | 
+**uuid** | **UUID** | Connection UUID. | 
 
 ## Example
 

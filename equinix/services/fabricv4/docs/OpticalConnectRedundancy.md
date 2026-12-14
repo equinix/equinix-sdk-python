@@ -7,7 +7,7 @@ Optical Connect redundancy configuration. <br> Required only for DUAL_DIVERSE co
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **priority** | [**OpticalConnectRedundancyPriority**](OpticalConnectRedundancyPriority.md) |  | [optional] 
-**group** | **str** | Redundancy group identifier | [optional] 
+**group** | **UUID** | Redundancy group identifier | [optional] 
 
 ## Example
 

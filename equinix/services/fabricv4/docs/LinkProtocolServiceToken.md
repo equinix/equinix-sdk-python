@@ -7,7 +7,7 @@ Service Token details of Link Protocol
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Service Token URI | [optional] [readonly] 
-**uuid** | **str** |  | [optional] 
+**uuid** | **UUID** |  | [optional] 
 **type** | **str** |  | [optional] 
 **bandwidth** | **int** |  | [optional] 
 

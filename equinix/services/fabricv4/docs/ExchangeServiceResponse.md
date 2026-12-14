@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Internet Exchange Service URI | [optional] 
-**uuid** | **str** | Internet Exchange Service identifier | [optional] 
+**uuid** | **UUID** | Internet Exchange Service identifier | [optional] 
 **type** | [**ExchangeServiceResponseType**](ExchangeServiceResponseType.md) |  | [optional] [default to ExchangeServiceResponseType.IX]
 **name** | **str** | Name | [optional] 
 **bandwidth** | **int** | bandwidth in Mbps | [optional] 

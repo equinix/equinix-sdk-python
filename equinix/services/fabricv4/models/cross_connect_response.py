@@ -15,6 +15,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.bmmr_type import BmmrType
 from equinix.services.fabricv4.models.cross_connect_a_side_response import CrossConnectASideResponse
 from equinix.services.fabricv4.models.cross_connect_account import CrossConnectAccount
@@ -29,6 +30,7 @@ from equinix.services.fabricv4.models.cross_connect_z_side_response import Cross
 from equinix.services.fabricv4.models.order_response import OrderResponse
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CrossConnectResponse(BaseModel):
     """
@@ -36,7 +38,7 @@ class CrossConnectResponse(BaseModel):
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Cross Connect URI.")
     type: Optional[CrossConnectType] = None
-    uuid: Optional[StrictStr] = Field(default=None, description="Cross Connect Identifier.")
+    uuid: Optional[UUID] = Field(default=None, description="Cross Connect Identifier.")
     name: Optional[StrictStr] = Field(default=None, description="A short, descriptive name for this Cross Connect.")
     state: Optional[CrossConnectState] = None
     allowed_actions: Optional[List[CrossConnectResponseAllowedActionsInner]] = Field(default=None, description="List of actions that can be performed on the Cross Connect based on its current state. Use these values to determine which action types are valid to submit to the actions endpoint. ", alias="allowedActions")
@@ -57,7 +59,8 @@ class CrossConnectResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "type", "uuid", "name", "state", "allowedActions", "bmmrType", "mediaType", "mediaSubType", "circuitId", "serialNumber", "redundancy", "aSide", "zSide", "account", "notifications", "order", "links", "changeLog"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -69,8 +72,7 @@ class CrossConnectResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

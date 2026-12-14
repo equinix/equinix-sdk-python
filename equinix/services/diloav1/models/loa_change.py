@@ -17,12 +17,14 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from equinix.services.diloav1.models.change_result import ChangeResult
 from equinix.services.diloav1.models.link import Link
 from equinix.services.diloav1.models.loa_change_status import LoaChangeStatus
 from equinix.services.diloav1.models.loa_change_type import LoaChangeType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class LoaChange(BaseModel):
     """
@@ -35,14 +37,15 @@ class LoaChange(BaseModel):
     href: Optional[StrictStr] = Field(default=None, description="Digital LOA document URI.")
     links: Optional[Annotated[List[Link], Field(min_length=0)]] = Field(default=None, description="HATEOAS links specifying possible follow-up interactions.")
     type: Optional[LoaChangeType] = None
-    uuid: Optional[StrictStr] = Field(default=None, description="Digital LOA change unique identifier.")
+    uuid: Optional[UUID] = Field(default=None, description="Digital LOA change unique identifier.")
     status: Optional[LoaChangeStatus] = None
     result: Optional[ChangeResult] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["createdDateTime", "updatedDateTime", "data", "description", "href", "links", "type", "uuid", "status", "result"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +57,7 @@ class LoaChange(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

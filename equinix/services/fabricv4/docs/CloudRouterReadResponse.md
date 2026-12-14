@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **account** | [**SimplifiedAccount**](SimplifiedAccount.md) |  | [optional] 
 **notifications** | [**List[SimplifiedNotification]**](SimplifiedNotification.md) | Preferences for notifications on connection configuration or status changes | [optional] 
 **href** | **str** | Cloud Routers URI | [optional] [readonly] 
-**uuid** | **str** | Equinix-assigned access point identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned access point identifier | [optional] 
 **state** | [**CloudRouterAccessPointState**](CloudRouterAccessPointState.md) |  | [optional] 
 **equinix_asn** | **int** | Equinix ASN | [optional] 
 **connections_count** | **int** | Number of connections associated with this Access point | [optional] 

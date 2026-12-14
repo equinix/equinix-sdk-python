@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** |  | 
-**uuid** | **str** |  | 
+**uuid** | **UUID** |  | 
 **type** | [**OrderType**](OrderType.md) |  | [optional] 
 **contacts** | [**List[Contact]**](Contact.md) |  | [optional] 
 **draft** | **bool** |  | [optional] [default to False]

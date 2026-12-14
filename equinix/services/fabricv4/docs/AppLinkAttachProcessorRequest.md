@@ -6,7 +6,7 @@ Attach App Processor to App Link
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**config** | **bytearray** | Base64-encoded configuration for the processor attachment | 
+**config** | **bytes** | Base64-encoded configuration for the processor attachment | 
 
 ## Example
 

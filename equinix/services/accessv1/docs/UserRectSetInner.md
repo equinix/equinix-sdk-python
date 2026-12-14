@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**resources** | [**InlinePermissionResources**](InlinePermissionResources.md) |  | 
-**service_actions** | [**InlinePermissionServiceActions**](InlinePermissionServiceActions.md) |  | 
+**foreign_access_policy** | **str** | Equinix resource name, a universally unique identifier for a resource across all clouds, regions, and   services. Formatted as   \&quot;ern:&amp;lt;cloudId&amp;gt;:&amp;lt;serviceId&amp;gt;:&amp;lt;regionId&amp;gt;:&amp;lt;projectId&amp;gt;:&amp;lt;resourceType&amp;gt;:&amp;lt;resourceId&amp;gt;\&quot;. | 
 **condition** | **str** |  | [optional] 
 **ibx_location_condition** | [**IbxLocationCondition**](IbxLocationCondition.md) |  | [optional] 
-**foreign_access_policy** | **str** |  | 
 **permission_set** | [**GeneralPermissionSetRefPermissionSet**](GeneralPermissionSetRefPermissionSet.md) |  | 
+**resources** | [**InlinePermissionResources**](InlinePermissionResources.md) |  | 
+**service_actions** | [**InlinePermissionServiceActions**](InlinePermissionServiceActions.md) |  | 
 
 ## Example
 

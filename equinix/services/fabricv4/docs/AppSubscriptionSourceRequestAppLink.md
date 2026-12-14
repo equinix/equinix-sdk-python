@@ -6,7 +6,7 @@ App Link reference for App Subscription
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Equinix-assigned access point identifier | 
+**uuid** | **UUID** | Equinix-assigned access point identifier | 
 
 ## Example
 

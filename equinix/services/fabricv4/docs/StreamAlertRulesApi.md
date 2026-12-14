@@ -49,7 +49,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamAlertRulesApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
     alert_rule_post_request = {"name":"metric-alert-1","type":"METRIC_ALERT","description":"metric-alert-1","enabled":true,"metricSelector":{"include":["equinix.fabric.connection.bandwidth_tx.usage"]},"resourceSelector":{"include":["/fabric/v4/connections/8b140c74-0331-46d1-9cb3-2981be84dd1b"]},"detectionMethod":{"type":"THRESHOLD","windowSize":"PT15M","warningThreshold":"35000000","criticalThreshold":"45000000"}} # AlertRulePostRequest | 
 
     try:
@@ -68,7 +68,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
  **alert_rule_post_request** | [**AlertRulePostRequest**](AlertRulePostRequest.md)|  | 
 
 ### Return type
@@ -134,8 +134,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamAlertRulesApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
-    alert_rule_id = '0bbcea48-1333-4ad5-a7ea-e4d58a5fbd15' # str | alert rule UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
+    alert_rule_id = UUID('0bbcea48-1333-4ad5-a7ea-e4d58a5fbd15') # UUID | alert rule UUID
 
     try:
         # Delete Stream Alert Rule
@@ -153,8 +153,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
- **alert_rule_id** | **str**| alert rule UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
+ **alert_rule_id** | **UUID**| alert rule UUID | 
 
 ### Return type
 
@@ -219,8 +219,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamAlertRulesApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
-    alert_rule_id = '0bbcea48-1333-4ad5-a7ea-e4d58a5fbd15' # str | alert rule UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
+    alert_rule_id = UUID('0bbcea48-1333-4ad5-a7ea-e4d58a5fbd15') # UUID | alert rule UUID
 
     try:
         # Get Stream Alert Rule
@@ -238,8 +238,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
- **alert_rule_id** | **str**| alert rule UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
+ **alert_rule_id** | **UUID**| alert rule UUID | 
 
 ### Return type
 
@@ -304,7 +304,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamAlertRulesApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
     offset = 1 # int | offset (optional)
     limit = 10 # int | number of records to fetch (optional)
 
@@ -324,7 +324,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
  **offset** | **int**| offset | [optional] 
  **limit** | **int**| number of records to fetch | [optional] 
 
@@ -391,8 +391,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamAlertRulesApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
-    alert_rule_id = '0bbcea48-1333-4ad5-a7ea-e4d58a5fbd15' # str | alert rule UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
+    alert_rule_id = UUID('0bbcea48-1333-4ad5-a7ea-e4d58a5fbd15') # UUID | alert rule UUID
     alert_rule_put_request = {"name":"metric-alert-1","type":"METRIC_ALERT","description":"metric-alert-1","enabled":true,"metricSelector":{"include":["equinix.fabric.connection.bandwidth_tx.usage"]},"resourceSelector":{"include":["/fabric/v4/connections/8b140c74-0331-46d1-9cb3-2981be84dd1b"]},"detectionMethod":{"type":"THRESHOLD","windowSize":"PT15M","operand":"ABOVE","warningThreshold":"35000000","criticalThreshold":"45000000"}} # AlertRulePutRequest | 
 
     try:
@@ -411,8 +411,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
- **alert_rule_id** | **str**| alert rule UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
+ **alert_rule_id** | **UUID**| alert rule UUID | 
  **alert_rule_put_request** | [**AlertRulePutRequest**](AlertRulePutRequest.md)|  | 
 
 ### Return type

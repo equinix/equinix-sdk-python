@@ -133,7 +133,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.InternetExchangeServicesApi(api_client)
-    exchange_service_id = 'a8ba52de-faae-43b5-b0b1-6904d37ee011' # str | Internet Exchange Service Id
+    exchange_service_id = UUID('a8ba52de-faae-43b5-b0b1-6904d37ee011') # UUID | Internet Exchange Service Id
     exchange_service_action_request = {"type":"EXCHANGE_SERVICE_ACTIVATE"} # ExchangeServiceActionRequest | 
 
     try:
@@ -152,7 +152,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **exchange_service_id** | **str**| Internet Exchange Service Id | 
+ **exchange_service_id** | **UUID**| Internet Exchange Service Id | 
  **exchange_service_action_request** | [**ExchangeServiceActionRequest**](ExchangeServiceActionRequest.md)|  | 
 
 ### Return type
@@ -218,7 +218,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.InternetExchangeServicesApi(api_client)
-    exchange_service_id = 'a8ba52de-faae-43b5-b0b1-6904d37ee011' # str | Internet Exchange Service Id
+    exchange_service_id = UUID('a8ba52de-faae-43b5-b0b1-6904d37ee011') # UUID | Internet Exchange Service Id
 
     try:
         # Get Internet Exchange Service
@@ -236,7 +236,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **exchange_service_id** | **str**| Internet Exchange Service Id | 
+ **exchange_service_id** | **UUID**| Internet Exchange Service Id | 
 
 ### Return type
 
@@ -385,7 +385,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.InternetExchangeServicesApi(api_client)
-    exchange_service_id = 'a8ba52de-faae-43b5-b0b1-6904d37ee011' # str | Internet Exchange Service Id
+    exchange_service_id = UUID('a8ba52de-faae-43b5-b0b1-6904d37ee011') # UUID | Internet Exchange Service Id
     exchange_service_replace_operation = [{"op":"replace","path":"/routingProtocol/macAddress","value":"00:1A:2B:3C:4D:5E"}] # List[ExchangeServiceReplaceOperation] | 
 
     try:
@@ -404,7 +404,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **exchange_service_id** | **str**| Internet Exchange Service Id | 
+ **exchange_service_id** | **UUID**| Internet Exchange Service Id | 
  **exchange_service_replace_operation** | [**List[ExchangeServiceReplaceOperation]**](ExchangeServiceReplaceOperation.md)|  | 
 
 ### Return type

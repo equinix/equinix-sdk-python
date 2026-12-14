@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | [**IpBlockProductType**](IpBlockProductType.md) |  | 
-**uuid** | **str** | Unique identifier for the asset | 
+**uuid** | **UUID** | Unique identifier for the asset | 
 **href** | **str** | Resource URL path for the linked resource | 
 
 ## Example

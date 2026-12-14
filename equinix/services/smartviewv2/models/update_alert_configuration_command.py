@@ -13,20 +13,22 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.smartviewv2.models.power_alert_condition import PowerAlertCondition
 from equinix.services.smartviewv2.models.power_alert_recipient import PowerAlertRecipient
 from equinix.services.smartviewv2.models.update_alert_configuration_command_assets import UpdateAlertConfigurationCommandAssets
 from equinix.services.smartviewv2.models.update_alert_configuration_command_state import UpdateAlertConfigurationCommandState
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UpdateAlertConfigurationCommand(BaseModel):
     """
     Request payload for updating an existing power alert configuration
     """ # noqa: E501
-    alert_configuration_uid: StrictStr = Field(description="Unique identifier of the power alert configuration to update", alias="alertConfigurationUid")
+    alert_configuration_uid: UUID = Field(description="Unique identifier of the power alert configuration to update", alias="alertConfigurationUid")
     state: Optional[UpdateAlertConfigurationCommandState] = None
     condition: Optional[PowerAlertCondition] = None
     recipients: Optional[List[PowerAlertRecipient]] = Field(default=None, description="Updated list of recipients")
@@ -35,7 +37,8 @@ class UpdateAlertConfigurationCommand(BaseModel):
     __properties: ClassVar[List[str]] = ["alertConfigurationUid", "state", "condition", "recipients", "assets"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +50,7 @@ class UpdateAlertConfigurationCommand(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

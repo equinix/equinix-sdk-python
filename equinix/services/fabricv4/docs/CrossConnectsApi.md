@@ -224,8 +224,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CrossConnectsApi(api_client)
-    cross_connect_id = '46bb1a31-c28f-4197-8b10-06e0e03d0743' # str | Cross Connect UUID.
-    action_id = '30cc7878-54e3-4e1a-8651-87a61354bad4' # str | Cross Connect Action UUID.
+    cross_connect_id = UUID('46bb1a31-c28f-4197-8b10-06e0e03d0743') # UUID | Cross Connect UUID.
+    action_id = UUID('30cc7878-54e3-4e1a-8651-87a61354bad4') # UUID | Cross Connect Action UUID.
 
     try:
         # Get Cross Connect Action by Action ID
@@ -243,8 +243,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cross_connect_id** | **str**| Cross Connect UUID. | 
- **action_id** | **str**| Cross Connect Action UUID. | 
+ **cross_connect_id** | **UUID**| Cross Connect UUID. | 
+ **action_id** | **UUID**| Cross Connect Action UUID. | 
 
 ### Return type
 
@@ -309,7 +309,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CrossConnectsApi(api_client)
-    cross_connect_id = '46bb1a31-c28f-4197-8b10-06e0e03d0743' # str | Cross Connect UUID.
+    cross_connect_id = UUID('46bb1a31-c28f-4197-8b10-06e0e03d0743') # UUID | Cross Connect UUID.
 
     try:
         # Get Cross Connect Attachments
@@ -327,7 +327,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cross_connect_id** | **str**| Cross Connect UUID. | 
+ **cross_connect_id** | **UUID**| Cross Connect UUID. | 
 
 ### Return type
 
@@ -392,7 +392,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CrossConnectsApi(api_client)
-    cross_connect_id = '46bb1a31-c28f-4197-8b10-06e0e03d0743' # str | Cross Connect UUID.
+    cross_connect_id = UUID('46bb1a31-c28f-4197-8b10-06e0e03d0743') # UUID | Cross Connect UUID.
 
     try:
         # Get Cross Connect
@@ -410,7 +410,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cross_connect_id** | **str**| Cross Connect UUID. | 
+ **cross_connect_id** | **UUID**| Cross Connect UUID. | 
 
 ### Return type
 
@@ -475,7 +475,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CrossConnectsApi(api_client)
-    cross_connect_id = '46bb1a31-c28f-4197-8b10-06e0e03d0743' # str | Cross Connect UUID.
+    cross_connect_id = UUID('46bb1a31-c28f-4197-8b10-06e0e03d0743') # UUID | Cross Connect UUID.
     offset = 1 # int | offset (optional)
     limit = 10 # int | number of records to fetch (optional)
 
@@ -495,7 +495,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cross_connect_id** | **str**| Cross Connect UUID. | 
+ **cross_connect_id** | **UUID**| Cross Connect UUID. | 
  **offset** | **int**| offset | [optional] 
  **limit** | **int**| number of records to fetch | [optional] 
 
@@ -562,7 +562,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CrossConnectsApi(api_client)
-    cross_connect_id = '46bb1a31-c28f-4197-8b10-06e0e03d0743' # str | Cross Connect UUID.
+    cross_connect_id = UUID('46bb1a31-c28f-4197-8b10-06e0e03d0743') # UUID | Cross Connect UUID.
 
     try:
         # Get Cross Connect Schedules
@@ -580,7 +580,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cross_connect_id** | **str**| Cross Connect UUID. | 
+ **cross_connect_id** | **UUID**| Cross Connect UUID. | 
 
 ### Return type
 
@@ -645,7 +645,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CrossConnectsApi(api_client)
-    cross_connect_id = '46bb1a31-c28f-4197-8b10-06e0e03d0743' # str | Cross Connect UUID.
+    cross_connect_id = UUID('46bb1a31-c28f-4197-8b10-06e0e03d0743') # UUID | Cross Connect UUID.
 
     try:
         # Get Cross Connect Services
@@ -663,7 +663,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cross_connect_id** | **str**| Cross Connect UUID. | 
+ **cross_connect_id** | **UUID**| Cross Connect UUID. | 
 
 ### Return type
 
@@ -730,7 +730,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CrossConnectsApi(api_client)
-    cross_connect_id = '46bb1a31-c28f-4197-8b10-06e0e03d0743' # str | Cross Connect UUID.
+    cross_connect_id = UUID('46bb1a31-c28f-4197-8b10-06e0e03d0743') # UUID | Cross Connect UUID.
     cross_connect_action_request = {"type":"XC_SIGNATURE_SUBMISSION"} # CrossConnectActionRequest | 
 
     try:
@@ -749,7 +749,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cross_connect_id** | **str**| Cross Connect UUID. | 
+ **cross_connect_id** | **UUID**| Cross Connect UUID. | 
  **cross_connect_action_request** | [**CrossConnectActionRequest**](CrossConnectActionRequest.md)|  | 
 
 ### Return type
@@ -816,7 +816,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CrossConnectsApi(api_client)
-    cross_connect_id = '46bb1a31-c28f-4197-8b10-06e0e03d0743' # str | Cross Connect UUID.
+    cross_connect_id = UUID('46bb1a31-c28f-4197-8b10-06e0e03d0743') # UUID | Cross Connect UUID.
     cross_connect_action_search_request = {"filter":{"and":[{"property":"/type","operator":"=","values":["XC_INFORMATION_UPDATE"]}]},"pagination":{"limit":25,"offset":0},"sort":[{"property":"/changeLog/createdDateTime","direction":"DESC"}]} # CrossConnectActionSearchRequest | 
 
     try:
@@ -835,7 +835,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cross_connect_id** | **str**| Cross Connect UUID. | 
+ **cross_connect_id** | **UUID**| Cross Connect UUID. | 
  **cross_connect_action_search_request** | [**CrossConnectActionSearchRequest**](CrossConnectActionSearchRequest.md)|  | 
 
 ### Return type

@@ -147,7 +147,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CloudRoutersApi(api_client)
-    router_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Router UUID
+    router_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Router UUID
     cloud_router_action_request = {"type":"ROUTE_TABLE_ENTRY_UPDATE"} # CloudRouterActionRequest | 
 
     try:
@@ -166,7 +166,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **router_id** | **str**| Router UUID | 
+ **router_id** | **UUID**| Router UUID | 
  **cloud_router_action_request** | [**CloudRouterActionRequest**](CloudRouterActionRequest.md)|  | 
 
 ### Return type
@@ -234,7 +234,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CloudRoutersApi(api_client)
-    router_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Router UUID
+    router_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Router UUID
     cloud_router_command_post_request = {"type":"PING_COMMAND","name":"ping-test-1","description":"Testing FCR-SV-1","project":{"projectId":"b11d4cb5-978a-418a-8b13-bf19abb97938"},"request":{"destination":"8.8.8.8","sourceConnection":{"uuid":"1da3778c-6aa3-4e47-b2fe-83a0773dde18"},"timeout":2,"dataBytes":100}} # CloudRouterCommandPostRequest | 
 
     try:
@@ -253,7 +253,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **router_id** | **str**| Router UUID | 
+ **router_id** | **UUID**| Router UUID | 
  **cloud_router_command_post_request** | [**CloudRouterCommandPostRequest**](CloudRouterCommandPostRequest.md)|  | 
 
 ### Return type
@@ -319,7 +319,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CloudRoutersApi(api_client)
-    router_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Cloud Router UUID
+    router_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Cloud Router UUID
 
     try:
         # Delete Router
@@ -335,7 +335,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **router_id** | **str**| Cloud Router UUID | 
+ **router_id** | **UUID**| Cloud Router UUID | 
 
 ### Return type
 
@@ -399,8 +399,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CloudRoutersApi(api_client)
-    router_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Router UUID
-    command_id = '37c10edc-ba2e-4240-a850-8a48f9c47d00' # str | Command UUID
+    router_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Router UUID
+    command_id = UUID('37c10edc-ba2e-4240-a850-8a48f9c47d00') # UUID | Command UUID
 
     try:
         # Delete Command
@@ -416,8 +416,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **router_id** | **str**| Router UUID | 
- **command_id** | **str**| Command UUID | 
+ **router_id** | **UUID**| Router UUID | 
+ **command_id** | **UUID**| Command UUID | 
 
 ### Return type
 
@@ -482,7 +482,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CloudRoutersApi(api_client)
-    router_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Router UUID
+    router_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Router UUID
 
     try:
         # Get Commands
@@ -500,7 +500,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **router_id** | **str**| Router UUID | 
+ **router_id** | **UUID**| Router UUID | 
 
 ### Return type
 
@@ -567,7 +567,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CloudRoutersApi(api_client)
-    router_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Router UUID
+    router_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Router UUID
     state = equinix.services.fabricv4.CloudRouterActionState() # CloudRouterActionState | Action state (optional)
 
     try:
@@ -586,7 +586,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **router_id** | **str**| Router UUID | 
+ **router_id** | **UUID**| Router UUID | 
  **state** | [**CloudRouterActionState**](.md)| Action state | [optional] 
 
 ### Return type
@@ -654,8 +654,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CloudRoutersApi(api_client)
-    router_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Router UUID
-    action_id = '457400f8-d360-11e9-bb65-2a2ae2dbcced' # str | Action UUID
+    router_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Router UUID
+    action_id = UUID('457400f8-d360-11e9-bb65-2a2ae2dbcced') # UUID | Action UUID
     state = equinix.services.fabricv4.CloudRouterActionState() # CloudRouterActionState | Action state (optional)
 
     try:
@@ -674,8 +674,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **router_id** | **str**| Router UUID | 
- **action_id** | **str**| Action UUID | 
+ **router_id** | **UUID**| Router UUID | 
+ **action_id** | **UUID**| Action UUID | 
  **state** | [**CloudRouterActionState**](.md)| Action state | [optional] 
 
 ### Return type
@@ -742,7 +742,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CloudRoutersApi(api_client)
-    router_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Cloud Router UUID
+    router_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Cloud Router UUID
 
     try:
         # Get Router
@@ -760,7 +760,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **router_id** | **str**| Cloud Router UUID | 
+ **router_id** | **UUID**| Cloud Router UUID | 
 
 ### Return type
 
@@ -824,8 +824,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CloudRoutersApi(api_client)
-    router_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Router UUID
-    command_id = '37c10edc-ba2e-4240-a850-8a48f9c47d00' # str | Command UUID
+    router_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Router UUID
+    command_id = UUID('37c10edc-ba2e-4240-a850-8a48f9c47d00') # UUID | Command UUID
 
     try:
         # Get Command
@@ -843,8 +843,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **router_id** | **str**| Router UUID | 
- **command_id** | **str**| Command UUID | 
+ **router_id** | **UUID**| Router UUID | 
+ **command_id** | **UUID**| Command UUID | 
 
 ### Return type
 
@@ -911,7 +911,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CloudRoutersApi(api_client)
-    router_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Router UUID
+    router_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Router UUID
     cloud_router_command_search_request = {"filter":{"and":[{"property":"/state","operator":"=","values":["SUCCEEDED"]}]},"pagination":{"offset":0,"limit":20},"sort":[{"direction":"DESC","property":"/changeLog/createdDateTime"}]} # CloudRouterCommandSearchRequest | 
 
     try:
@@ -930,7 +930,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **router_id** | **str**| Router UUID | 
+ **router_id** | **UUID**| Router UUID | 
  **cloud_router_command_search_request** | [**CloudRouterCommandSearchRequest**](CloudRouterCommandSearchRequest.md)|  | 
 
 ### Return type
@@ -998,7 +998,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CloudRoutersApi(api_client)
-    router_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Router UUID
+    router_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Router UUID
     route_table_entry_search_request = {"filter":{"and":[{"property":"/nextHop","operator":"=","values":["10.10.10.5"]}]},"pagination":{"offset":0,"limit":20},"sort":[{"direction":"DESC","property":"/changeLog/createdDateTime"}]} # RouteTableEntrySearchRequest | 
 
     try:
@@ -1017,7 +1017,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **router_id** | **str**| Router UUID | 
+ **router_id** | **UUID**| Router UUID | 
  **route_table_entry_search_request** | [**RouteTableEntrySearchRequest**](RouteTableEntrySearchRequest.md)|  | 
 
 ### Return type
@@ -1339,7 +1339,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CloudRoutersApi(api_client)
-    router_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Router UUID
+    router_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Router UUID
     cloud_router_actions_search_request = {"filter":{"and":[{"property":"/type","operator":"=","values":["ROUTE_TABLE_ENTRY_UPDATE"]}]},"pagination":{"offset":0,"limit":20},"sort":[{"direction":"DESC","property":"/changeLog/createdDateTime"}]} # CloudRouterActionsSearchRequest | 
 
     try:
@@ -1358,7 +1358,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **router_id** | **str**| Router UUID | 
+ **router_id** | **UUID**| Router UUID | 
  **cloud_router_actions_search_request** | [**CloudRouterActionsSearchRequest**](CloudRouterActionsSearchRequest.md)|  | 
 
 ### Return type
@@ -1426,7 +1426,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.CloudRoutersApi(api_client)
-    router_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Cloud Router UUID
+    router_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Cloud Router UUID
     cloud_router_change_operation = [{"op":"replace","path":"/package/code","value":"PREMIUM"}] # List[CloudRouterChangeOperation] | 
 
     try:
@@ -1445,7 +1445,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **router_id** | **str**| Cloud Router UUID | 
+ **router_id** | **UUID**| Cloud Router UUID | 
  **cloud_router_change_operation** | [**List[CloudRouterChangeOperation]**](CloudRouterChangeOperation.md)|  | 
 
 ### Return type

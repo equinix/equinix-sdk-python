@@ -6,7 +6,7 @@ Port associated with the connection.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** |  | [optional] 
+**uuid** | **UUID** |  | [optional] 
 **physical_port** | [**AccessPointPhysicalPortPrice**](AccessPointPhysicalPortPrice.md) |  | [optional] 
 **physical_port_quantity** | **int** |  | 
 

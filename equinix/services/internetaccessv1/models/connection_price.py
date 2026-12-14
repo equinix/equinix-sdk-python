@@ -13,25 +13,28 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.internetaccessv1.models.a_side_price import ASidePrice
 from equinix.services.internetaccessv1.models.connection_type import ConnectionType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ConnectionPrice(BaseModel):
     """
     ConnectionPrice
     """ # noqa: E501
-    uuid: Optional[StrictStr] = Field(default=None, description="Unique identifier assigned to the connection. Either the uuid or the remaining attributes must be supplied.")
+    uuid: Optional[UUID] = Field(default=None, description="Unique identifier assigned to the connection. Either the uuid or the remaining attributes must be supplied.")
     type: ConnectionType
     a_side: ASidePrice = Field(alias="aSide")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["uuid", "type", "aSide"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -43,8 +46,7 @@ class ConnectionPrice(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

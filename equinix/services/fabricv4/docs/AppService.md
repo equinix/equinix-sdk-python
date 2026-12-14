@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Resource URI | [optional] [readonly] 
 **type** | [**AppServiceType**](AppServiceType.md) |  | [default to AppServiceType.APP_SERVICE]
-**uuid** | **str** | Equinix-assigned access point identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned access point identifier | [optional] 
 **name** | **str** | Customer-provided App Service name | 
 **description** | **str** | Customer-provided App Service description | [optional] 
 **state** | [**AppServiceState**](AppServiceState.md) |  | [optional] 

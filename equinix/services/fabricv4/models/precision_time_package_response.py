@@ -21,6 +21,7 @@ from equinix.services.fabricv4.models.get_time_services_package_by_code_package_
 from equinix.services.fabricv4.models.precision_time_package_response_type import PrecisionTimePackageResponseType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PrecisionTimePackageResponse(BaseModel):
     """
@@ -42,7 +43,8 @@ class PrecisionTimePackageResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "type", "code", "bandwidth", "clientsPerSecondMax", "redundancySupported", "multiSubnetSupported", "accuracySlaUnit", "accuracySla", "accuracySlaMin", "accuracySlaMax", "changelog"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class PrecisionTimePackageResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

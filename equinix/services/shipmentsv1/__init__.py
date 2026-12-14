@@ -12,48 +12,93 @@
 
 __version__ = "0.23.0"
 
+# Define package exports
+__all__ = [
+    "ShipmentApi",
+    "ApiResponse",
+    "ApiClient",
+    "Configuration",
+    "OpenApiException",
+    "ApiTypeError",
+    "ApiValueError",
+    "ApiKeyError",
+    "ApiAttributeError",
+    "ApiException",
+    "Account",
+    "Attachment",
+    "Cage",
+    "ClientErrorType",
+    "ContactInfo",
+    "ContactInfoContactType",
+    "ContactInfoWorkPhonePrefToCall",
+    "GenericErrorType",
+    "GetLocation200Response",
+    "IbxLocation",
+    "IbxLocationCagesInner",
+    "InboundServiceDetail",
+    "InboundServiceDetailShipmentDetails",
+    "InboundServiceDetailShipmentDetailsCarrierName",
+    "InboundServiceDetailShipmentDetailsInboundType",
+    "InboundShipmentRequest",
+    "Location",
+    "OutboundServiceDetail",
+    "OutboundServiceDetailShipmentDetails",
+    "OutboundServiceDetailShipmentDetailsCarrierName",
+    "OutboundServiceDetailShipmentDetailsOutboundType",
+    "OutboundServiceDetailShipmentDetailsShipToAddress",
+    "OutboundShipmentRequest",
+    "PendingStorageOrderResponseInner",
+    "PendingStorageRequest",
+    "PendingStorageRequestShipmentDetailsInner",
+    "Price",
+    "PurchaseOrder",
+    "ServerErrorType",
+    "ShipmentOrderResponse",
+]
+
 # import apis into sdk package
-from equinix.services.shipmentsv1.api.shipment_api import ShipmentApi
+from equinix.services.shipmentsv1.api.shipment_api import ShipmentApi as ShipmentApi
 
 # import ApiClient
-from equinix.services.shipmentsv1.api_response import ApiResponse
-from equinix.services.shipmentsv1.api_client import ApiClient
-from equinix.services.shipmentsv1.configuration import Configuration
-from equinix.services.shipmentsv1.exceptions import OpenApiException
-from equinix.services.shipmentsv1.exceptions import ApiTypeError
-from equinix.services.shipmentsv1.exceptions import ApiValueError
-from equinix.services.shipmentsv1.exceptions import ApiKeyError
-from equinix.services.shipmentsv1.exceptions import ApiAttributeError
-from equinix.services.shipmentsv1.exceptions import ApiException
+from equinix.services.shipmentsv1.api_response import ApiResponse as ApiResponse
+from equinix.services.shipmentsv1.api_client import ApiClient as ApiClient
+from equinix.services.shipmentsv1.configuration import Configuration as Configuration
+from equinix.services.shipmentsv1.exceptions import OpenApiException as OpenApiException
+from equinix.services.shipmentsv1.exceptions import ApiTypeError as ApiTypeError
+from equinix.services.shipmentsv1.exceptions import ApiValueError as ApiValueError
+from equinix.services.shipmentsv1.exceptions import ApiKeyError as ApiKeyError
+from equinix.services.shipmentsv1.exceptions import ApiAttributeError as ApiAttributeError
+from equinix.services.shipmentsv1.exceptions import ApiException as ApiException
 
 # import models into sdk package
-from equinix.services.shipmentsv1.models.account import Account
-from equinix.services.shipmentsv1.models.attachment import Attachment
-from equinix.services.shipmentsv1.models.cage import Cage
-from equinix.services.shipmentsv1.models.client_error_type import ClientErrorType
-from equinix.services.shipmentsv1.models.contact_info import ContactInfo
-from equinix.services.shipmentsv1.models.contact_info_contact_type import ContactInfoContactType
-from equinix.services.shipmentsv1.models.contact_info_work_phone_pref_to_call import ContactInfoWorkPhonePrefToCall
-from equinix.services.shipmentsv1.models.generic_error_type import GenericErrorType
-from equinix.services.shipmentsv1.models.get_location200_response import GetLocation200Response
-from equinix.services.shipmentsv1.models.ibx_location import IbxLocation
-from equinix.services.shipmentsv1.models.ibx_location_cages_inner import IbxLocationCagesInner
-from equinix.services.shipmentsv1.models.inbound_service_detail import InboundServiceDetail
-from equinix.services.shipmentsv1.models.inbound_service_detail_shipment_details import InboundServiceDetailShipmentDetails
-from equinix.services.shipmentsv1.models.inbound_service_detail_shipment_details_carrier_name import InboundServiceDetailShipmentDetailsCarrierName
-from equinix.services.shipmentsv1.models.inbound_service_detail_shipment_details_inbound_type import InboundServiceDetailShipmentDetailsInboundType
-from equinix.services.shipmentsv1.models.inbound_shipment_request import InboundShipmentRequest
-from equinix.services.shipmentsv1.models.location import Location
-from equinix.services.shipmentsv1.models.outbound_service_detail import OutboundServiceDetail
-from equinix.services.shipmentsv1.models.outbound_service_detail_shipment_details import OutboundServiceDetailShipmentDetails
-from equinix.services.shipmentsv1.models.outbound_service_detail_shipment_details_carrier_name import OutboundServiceDetailShipmentDetailsCarrierName
-from equinix.services.shipmentsv1.models.outbound_service_detail_shipment_details_outbound_type import OutboundServiceDetailShipmentDetailsOutboundType
-from equinix.services.shipmentsv1.models.outbound_service_detail_shipment_details_ship_to_address import OutboundServiceDetailShipmentDetailsShipToAddress
-from equinix.services.shipmentsv1.models.outbound_shipment_request import OutboundShipmentRequest
-from equinix.services.shipmentsv1.models.pending_storage_order_response_inner import PendingStorageOrderResponseInner
-from equinix.services.shipmentsv1.models.pending_storage_request import PendingStorageRequest
-from equinix.services.shipmentsv1.models.pending_storage_request_shipment_details_inner import PendingStorageRequestShipmentDetailsInner
-from equinix.services.shipmentsv1.models.price import Price
-from equinix.services.shipmentsv1.models.purchase_order import PurchaseOrder
-from equinix.services.shipmentsv1.models.server_error_type import ServerErrorType
-from equinix.services.shipmentsv1.models.shipment_order_response import ShipmentOrderResponse
+from equinix.services.shipmentsv1.models.account import Account as Account
+from equinix.services.shipmentsv1.models.attachment import Attachment as Attachment
+from equinix.services.shipmentsv1.models.cage import Cage as Cage
+from equinix.services.shipmentsv1.models.client_error_type import ClientErrorType as ClientErrorType
+from equinix.services.shipmentsv1.models.contact_info import ContactInfo as ContactInfo
+from equinix.services.shipmentsv1.models.contact_info_contact_type import ContactInfoContactType as ContactInfoContactType
+from equinix.services.shipmentsv1.models.contact_info_work_phone_pref_to_call import ContactInfoWorkPhonePrefToCall as ContactInfoWorkPhonePrefToCall
+from equinix.services.shipmentsv1.models.generic_error_type import GenericErrorType as GenericErrorType
+from equinix.services.shipmentsv1.models.get_location200_response import GetLocation200Response as GetLocation200Response
+from equinix.services.shipmentsv1.models.ibx_location import IbxLocation as IbxLocation
+from equinix.services.shipmentsv1.models.ibx_location_cages_inner import IbxLocationCagesInner as IbxLocationCagesInner
+from equinix.services.shipmentsv1.models.inbound_service_detail import InboundServiceDetail as InboundServiceDetail
+from equinix.services.shipmentsv1.models.inbound_service_detail_shipment_details import InboundServiceDetailShipmentDetails as InboundServiceDetailShipmentDetails
+from equinix.services.shipmentsv1.models.inbound_service_detail_shipment_details_carrier_name import InboundServiceDetailShipmentDetailsCarrierName as InboundServiceDetailShipmentDetailsCarrierName
+from equinix.services.shipmentsv1.models.inbound_service_detail_shipment_details_inbound_type import InboundServiceDetailShipmentDetailsInboundType as InboundServiceDetailShipmentDetailsInboundType
+from equinix.services.shipmentsv1.models.inbound_shipment_request import InboundShipmentRequest as InboundShipmentRequest
+from equinix.services.shipmentsv1.models.location import Location as Location
+from equinix.services.shipmentsv1.models.outbound_service_detail import OutboundServiceDetail as OutboundServiceDetail
+from equinix.services.shipmentsv1.models.outbound_service_detail_shipment_details import OutboundServiceDetailShipmentDetails as OutboundServiceDetailShipmentDetails
+from equinix.services.shipmentsv1.models.outbound_service_detail_shipment_details_carrier_name import OutboundServiceDetailShipmentDetailsCarrierName as OutboundServiceDetailShipmentDetailsCarrierName
+from equinix.services.shipmentsv1.models.outbound_service_detail_shipment_details_outbound_type import OutboundServiceDetailShipmentDetailsOutboundType as OutboundServiceDetailShipmentDetailsOutboundType
+from equinix.services.shipmentsv1.models.outbound_service_detail_shipment_details_ship_to_address import OutboundServiceDetailShipmentDetailsShipToAddress as OutboundServiceDetailShipmentDetailsShipToAddress
+from equinix.services.shipmentsv1.models.outbound_shipment_request import OutboundShipmentRequest as OutboundShipmentRequest
+from equinix.services.shipmentsv1.models.pending_storage_order_response_inner import PendingStorageOrderResponseInner as PendingStorageOrderResponseInner
+from equinix.services.shipmentsv1.models.pending_storage_request import PendingStorageRequest as PendingStorageRequest
+from equinix.services.shipmentsv1.models.pending_storage_request_shipment_details_inner import PendingStorageRequestShipmentDetailsInner as PendingStorageRequestShipmentDetailsInner
+from equinix.services.shipmentsv1.models.price import Price as Price
+from equinix.services.shipmentsv1.models.purchase_order import PurchaseOrder as PurchaseOrder
+from equinix.services.shipmentsv1.models.server_error_type import ServerErrorType as ServerErrorType
+from equinix.services.shipmentsv1.models.shipment_order_response import ShipmentOrderResponse as ShipmentOrderResponse
+

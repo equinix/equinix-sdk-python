@@ -7,7 +7,7 @@ Equinix Fabric Logo Response Object
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** |  | [optional] 
-**uuid** | **str** |  | [optional] 
+**uuid** | **UUID** |  | [optional] 
 **type** | **str** | Type of logo | [optional] 
 **name** | **str** |  | [optional] 
 **description** | **str** |  | [optional] 

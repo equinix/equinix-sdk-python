@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | URI of the ASN resource | [optional] 
-**uuid** | **str** | Unique identifier of the ASN | 
+**uuid** | **UUID** | Unique identifier of the ASN | 
 
 ## Example
 

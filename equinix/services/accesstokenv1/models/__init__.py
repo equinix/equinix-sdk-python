@@ -8,9 +8,9 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.accesstokenv1.models.oauth2_refresh_token_request import Oauth2RefreshTokenRequest
 from equinix.services.accesstokenv1.models.oauth2_token_error_response import Oauth2TokenErrorResponse
 from equinix.services.accesstokenv1.models.oauth2_token_request import Oauth2TokenRequest
 from equinix.services.accesstokenv1.models.oauth2_token_response import Oauth2TokenResponse
+

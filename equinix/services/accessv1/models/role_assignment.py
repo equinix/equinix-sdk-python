@@ -20,15 +20,16 @@ from equinix.services.accessv1.models.role_assignment_assignment_scope import Ro
 from equinix.services.accessv1.models.role_assignment_principal import RoleAssignmentPrincipal
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RoleAssignment(BaseModel):
     """
     An assignment of a Role to a principal.
     """ # noqa: E501
-    role_assignment_id: Annotated[str, Field(strict=True)] = Field(description="Uniquely identifies an access policy within a project.", alias="roleAssignmentId")
-    project_id: Annotated[str, Field(strict=True)] = Field(description="Globally unique identifier of a project.", alias="projectId")
+    role_assignment_id: Annotated[str, Field(strict=True)] = Field(description="Immutable UUID of this RoleAssignment", alias="roleAssignmentId")
+    project_id: Annotated[str, Field(strict=True)] = Field(description="Id of the project that owns this assignment", alias="projectId")
     principal: RoleAssignmentPrincipal
-    role_id: Annotated[str, Field(strict=True)] = Field(description="Uniquely identifies an access policy within a project.", alias="roleId")
+    role_id: Annotated[str, Field(strict=True)] = Field(description="Id of the Role assigned to the principal", alias="roleId")
     role_name: StrictStr = Field(description="Name of the Role assigned to the principal", alias="roleName")
     assignment_scope: RoleAssignmentAssignmentScope = Field(alias="assignmentScope")
     additional_properties: Dict[str, Any] = {}
@@ -37,6 +38,9 @@ class RoleAssignment(BaseModel):
     @field_validator('role_assignment_id')
     def role_assignment_id_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^roleassignment:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$", value):
             raise ValueError(r"must validate the regular expression /^roleassignment:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/")
         return value
@@ -44,6 +48,9 @@ class RoleAssignment(BaseModel):
     @field_validator('project_id')
     def project_id_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^project:[0-9a-zA-Z](?![^:]*-$)(?![^:]*--)[0-9a-zA-Z-]{0,35}$", value):
             raise ValueError(r"must validate the regular expression /^project:[0-9a-zA-Z](?![^:]*-$)(?![^:]*--)[0-9a-zA-Z-]{0,35}$/")
         return value
@@ -51,12 +58,16 @@ class RoleAssignment(BaseModel):
     @field_validator('role_id')
     def role_id_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^role:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$", value):
             raise ValueError(r"must validate the regular expression /^role:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -68,8 +79,7 @@ class RoleAssignment(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

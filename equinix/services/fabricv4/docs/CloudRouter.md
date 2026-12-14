@@ -1,27 +1,26 @@
 # CloudRouter
 
-Fabric Cloud Router object
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**href** | **str** | Cloud Routers URI | [optional] [readonly] 
-**uuid** | **str** | Equinix-assigned access point identifier | [optional] 
-**name** | **str** | Customer-provided Cloud Router name | [optional] 
-**state** | [**CloudRouterAccessPointState**](CloudRouterAccessPointState.md) |  | [optional] 
-**equinix_asn** | **int** | Equinix ASN | [optional] 
-**connections_count** | **int** | Number of connections associated with this Access point | [optional] 
-**marketplace_subscription** | [**MarketplaceSubscription**](MarketplaceSubscription.md) |  | [optional] 
-**change_log** | [**Changelog**](Changelog.md) |  | [optional] 
-**change** | [**CloudRouterChange**](CloudRouterChange.md) |  | [optional] 
 **type** | [**CloudRouterPostRequestBaseType**](CloudRouterPostRequestBaseType.md) |  | [optional] 
+**name** | **str** | Customer-provided Cloud Router name | [optional] 
 **location** | [**SimplifiedLocationWithoutIBX**](SimplifiedLocationWithoutIBX.md) |  | [optional] 
 **package** | [**CloudRouterPostRequestPackage**](CloudRouterPostRequestPackage.md) |  | [optional] 
 **order** | [**Order**](Order.md) |  | [optional] 
 **project** | [**Project**](Project.md) |  | [optional] 
 **account** | [**SimplifiedAccount**](SimplifiedAccount.md) |  | [optional] 
 **notifications** | [**List[SimplifiedNotification]**](SimplifiedNotification.md) | Preferences for notifications on connection configuration or status changes | [optional] 
+**marketplace_subscription** | [**MarketplaceSubscription**](MarketplaceSubscription.md) |  | [optional] 
+**href** | **str** | Cloud Routers URI | [optional] [readonly] 
+**uuid** | **UUID** | Equinix-assigned access point identifier | [optional] 
+**state** | [**CloudRouterAccessPointState**](CloudRouterAccessPointState.md) |  | [optional] 
+**equinix_asn** | **int** | Equinix ASN | [optional] 
+**connections_count** | **int** | Number of connections associated with this Access point | [optional] 
+**change_log** | [**Changelog**](Changelog.md) |  | [optional] 
+**change** | [**CloudRouterChange**](CloudRouterChange.md) |  | [optional] 
 
 ## Example
 

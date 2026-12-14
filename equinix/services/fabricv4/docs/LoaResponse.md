@@ -7,7 +7,7 @@ Loa Response
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | URI of this LOA resource. | [optional] 
-**uuid** | **str** | Unique identifier of this LOA. | [optional] 
+**uuid** | **UUID** | Unique identifier of this LOA. | [optional] 
 **type** | [**LoaType**](LoaType.md) |  | [optional] 
 **name** | **str** | A short, descriptive name for this LOA | [optional] 
 **description** | **str** | Additional context about this LOA | [optional] 

@@ -7,7 +7,7 @@ Stream object
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Stream Alert Rule URI | [optional] [readonly] 
-**uuid** | **str** | Equinix-assigned access point identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned access point identifier | [optional] 
 **type** | [**StreamAlertRuleType**](StreamAlertRuleType.md) |  | [optional] 
 **name** | **str** | Customer-provided stream alert rule name | [optional] 
 **description** | **str** | Customer-provided stream alert rule description | [optional] 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Resource URI | [optional] [readonly] 
 **type** | [**AppServiceType**](AppServiceType.md) |  | [optional] [default to AppServiceType.APP_SERVICE]
-**uuid** | **str** | Equinix-assigned access point identifier | 
+**uuid** | **UUID** | Equinix-assigned access point identifier | 
 **geo_scope** | **str** | Geo scope for the App Service | 
 **destination_ip** | **str** | Target IP for forwarding API requests | 
 **attachment_status** | [**AppLinkAttachState**](AppLinkAttachState.md) |  | [optional] 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Connection URI | [optional] [readonly] 
 **type** | **str** | Connection Type. | [optional] 
-**uuid** | **str** | Connection UUID. | [optional] 
+**uuid** | **UUID** | Connection UUID. | [optional] 
 **a_side** | [**VirtualConnectionSide**](VirtualConnectionSide.md) |  | [optional] 
 **z_side** | [**VirtualConnectionSide**](VirtualConnectionSide.md) |  | [optional] 
 

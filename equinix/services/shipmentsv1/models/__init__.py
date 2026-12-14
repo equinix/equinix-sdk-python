@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.shipmentsv1.models.account import Account
 from equinix.services.shipmentsv1.models.attachment import Attachment
@@ -40,3 +39,4 @@ from equinix.services.shipmentsv1.models.price import Price
 from equinix.services.shipmentsv1.models.purchase_order import PurchaseOrder
 from equinix.services.shipmentsv1.models.server_error_type import ServerErrorType
 from equinix.services.shipmentsv1.models.shipment_order_response import ShipmentOrderResponse
+

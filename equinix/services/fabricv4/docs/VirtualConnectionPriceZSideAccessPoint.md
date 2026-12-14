@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** |  | [optional] 
+**uuid** | **UUID** |  | [optional] 
 **type** | [**VirtualConnectionPriceAccessPointType**](VirtualConnectionPriceAccessPointType.md) |  | [optional] 
 **location** | [**PriceLocation**](PriceLocation.md) |  | [optional] 
 **port** | [**VirtualConnectionPriceASideAccessPointPort**](VirtualConnectionPriceASideAccessPointPort.md) |  | [optional] 

@@ -6,7 +6,7 @@ Preferences and settings for a virtual port connected to an internet service pro
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Unique identifier assigned to the virtual port. Either the uuid or the remaining attributes must be supplied. | [optional] 
+**uuid** | **UUID** | Unique identifier assigned to the virtual port. Either the uuid or the remaining attributes must be supplied. | [optional] 
 **type** | [**VirtualPortType**](VirtualPortType.md) |  | [optional] 
 **location** | [**VirtualPortLocation**](VirtualPortLocation.md) |  | [optional] 
 **lag** | [**LinkAggregationGroup**](LinkAggregationGroup.md) |  | [optional] 

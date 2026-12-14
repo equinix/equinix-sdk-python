@@ -138,7 +138,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.LoasApi(api_client)
-    loa_id = '29cc7878-54e3-4e1a-8651-87a61354bac2' # str | Loa UUID
+    loa_id = UUID('29cc7878-54e3-4e1a-8651-87a61354bac2') # UUID | Loa UUID
     create_loa_note = {"comments":"LOA under review by our team. Expected response within 2 business days."} # CreateLoaNote | 
 
     try:
@@ -157,7 +157,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **loa_id** | **str**| Loa UUID | 
+ **loa_id** | **UUID**| Loa UUID | 
  **create_loa_note** | [**CreateLoaNote**](CreateLoaNote.md)|  | 
 
 ### Return type
@@ -223,8 +223,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.LoasApi(api_client)
-    loa_id = '29cc7878-54e3-4e1a-8651-87a61354bac2' # str | Loa UUID
-    action_id = '30cc7878-54e3-4e1a-8651-87a61354bad4' # str | Action UUID
+    loa_id = UUID('29cc7878-54e3-4e1a-8651-87a61354bac2') # UUID | Loa UUID
+    action_id = UUID('30cc7878-54e3-4e1a-8651-87a61354bad4') # UUID | Action UUID
 
     try:
         # Get Loa Action by Action ID
@@ -242,8 +242,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **loa_id** | **str**| Loa UUID | 
- **action_id** | **str**| Action UUID | 
+ **loa_id** | **UUID**| Loa UUID | 
+ **action_id** | **UUID**| Action UUID | 
 
 ### Return type
 
@@ -308,7 +308,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.LoasApi(api_client)
-    loa_id = '29cc7878-54e3-4e1a-8651-87a61354bac2' # str | Loa UUID
+    loa_id = UUID('29cc7878-54e3-4e1a-8651-87a61354bac2') # UUID | Loa UUID
 
     try:
         # Get Loa
@@ -326,7 +326,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **loa_id** | **str**| Loa UUID | 
+ **loa_id** | **UUID**| Loa UUID | 
 
 ### Return type
 
@@ -391,7 +391,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.LoasApi(api_client)
-    loa_id = '29cc7878-54e3-4e1a-8651-87a61354bac2' # str | Loa UUID
+    loa_id = UUID('29cc7878-54e3-4e1a-8651-87a61354bac2') # UUID | Loa UUID
 
     try:
         # Get Loa Consumers
@@ -409,7 +409,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **loa_id** | **str**| Loa UUID | 
+ **loa_id** | **UUID**| Loa UUID | 
 
 ### Return type
 
@@ -474,7 +474,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.LoasApi(api_client)
-    loa_id = '29cc7878-54e3-4e1a-8651-87a61354bac2' # str | Loa UUID
+    loa_id = UUID('29cc7878-54e3-4e1a-8651-87a61354bac2') # UUID | Loa UUID
 
     try:
         # Get Loa Notes
@@ -492,7 +492,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **loa_id** | **str**| Loa UUID | 
+ **loa_id** | **UUID**| Loa UUID | 
 
 ### Return type
 
@@ -558,7 +558,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.LoasApi(api_client)
-    loa_id = '29cc7878-54e3-4e1a-8651-87a61354bac2' # str | Loa UUID
+    loa_id = UUID('29cc7878-54e3-4e1a-8651-87a61354bac2') # UUID | Loa UUID
     loa_action_request = {"type":"LOA_ISSUER_AUTHORIZATION","data":{"demarcationPoint":{"patchPanelId":"CP:Demarc:1259684","patchPanelPortA":23,"patchPanelPortB":23,"connectorType":"SC"},"expirationDateTime":"2026-08-07T07:00:00Z"}} # LoaActionRequest | 
 
     try:
@@ -577,7 +577,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **loa_id** | **str**| Loa UUID | 
+ **loa_id** | **UUID**| Loa UUID | 
  **loa_action_request** | [**LoaActionRequest**](LoaActionRequest.md)|  | 
 
 ### Return type
@@ -728,7 +728,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.LoasApi(api_client)
-    loa_id = '29cc7878-54e3-4e1a-8651-87a61354bac2' # str | Loa UUID
+    loa_id = UUID('29cc7878-54e3-4e1a-8651-87a61354bac2') # UUID | Loa UUID
     loa_action_search_request = {"filter":{"and":[{"property":"/type","operator":"=","values":["LOA_REQUESTOR_ACCEPTANCE"]}]},"pagination":{"limit":25,"offset":0},"sort":[{"property":"/changeLog/createdDateTime","direction":"DESC"}]} # LoaActionSearchRequest | 
 
     try:
@@ -747,7 +747,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **loa_id** | **str**| Loa UUID | 
+ **loa_id** | **UUID**| Loa UUID | 
  **loa_action_search_request** | [**LoaActionSearchRequest**](LoaActionSearchRequest.md)|  | 
 
 ### Return type
@@ -814,7 +814,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.LoasApi(api_client)
-    loa_id = '29cc7878-54e3-4e1a-8651-87a61354bac2' # str | Loa UUID
+    loa_id = UUID('29cc7878-54e3-4e1a-8651-87a61354bac2') # UUID | Loa UUID
     loa_replace_operation = [{"op":"replace","path":"/demarcationPoint/patchPanelId","value":"CP:Demarc:1259685"}] # List[LoaReplaceOperation] | 
 
     try:
@@ -833,7 +833,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **loa_id** | **str**| Loa UUID | 
+ **loa_id** | **UUID**| Loa UUID | 
  **loa_replace_operation** | [**List[LoaReplaceOperation]**](LoaReplaceOperation.md)|  | 
 
 ### Return type

@@ -16,11 +16,13 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.internetaccessv2.models.change_log import ChangeLog
 from equinix.services.internetaccessv2.models.routing_protocol_ipv4 import RoutingProtocolIpv4
 from equinix.services.internetaccessv2.models.routing_protocol_ipv6 import RoutingProtocolIpv6
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RoutingProtocolReadModelBase(BaseModel):
     """
@@ -28,7 +30,7 @@ class RoutingProtocolReadModelBase(BaseModel):
     """ # noqa: E501
     tags: Optional[List[StrictStr]] = None
     href: Optional[StrictStr] = Field(default=None, description="Routing protocol URI")
-    uuid: Optional[StrictStr] = Field(default=None, description="Routing protocol identifier")
+    uuid: Optional[UUID] = Field(default=None, description="Routing protocol identifier")
     type: StrictStr = Field(description="Allowed values: - BGP - DIRECT - STATIC ")
     name: StrictStr = Field(description="Name of the routing protocol instance.")
     description: Optional[StrictStr] = Field(default=None, description="Description of the routing protocol instance")
@@ -39,7 +41,8 @@ class RoutingProtocolReadModelBase(BaseModel):
     __properties: ClassVar[List[str]] = ["tags", "href", "uuid", "type", "name", "description", "ipv4", "ipv6", "changeLog"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +54,7 @@ class RoutingProtocolReadModelBase(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

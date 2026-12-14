@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **description** | **str** | Description of the service instance  | [optional] 
 **bandwidth** | **int** | Service bandwidth in Mbps  | 
 **min_bandwidth_commit** | **int** | Service min bandwidth commit in Mbps  | [optional] 
-**uuid** | **str** |  | 
+**uuid** | **UUID** |  | 
 **account** | [**CustomerBillingAccount**](CustomerBillingAccount.md) |  | [optional] 
 **billing** | [**BillingType**](BillingType.md) |  | [default to BillingType.FIXED]
 **change_log** | [**ServiceChangeLog**](ServiceChangeLog.md) |  | [optional] 

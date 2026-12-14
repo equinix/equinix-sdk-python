@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **reference_number** | **str** |  | [optional] 
 **signature** | [**OrderSignature**](OrderSignature.md) |  | [optional] 
 **href** | **str** | Order URI | 
-**uuid** | **str** |  | 
+**uuid** | **UUID** |  | 
 **type** | [**ServiceOrderType**](ServiceOrderType.md) |  | 
 **status** | [**ServiceOrderStatus**](ServiceOrderStatus.md) |  | 
 **change_log** | [**ChangeLog**](ChangeLog.md) |  | 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** |  | [optional] 
 **type** | [**CloudRouterCommandType**](CloudRouterCommandType.md) |  | [optional] 
-**uuid** | **str** |  | [optional] 
+**uuid** | **UUID** |  | [optional] 
 **name** | **str** | Customer-provided Cloud Router name | [optional] 
 **description** | **str** |  | [optional] 
 **state** | [**CloudRouterCommandState**](CloudRouterCommandState.md) |  | [optional] 

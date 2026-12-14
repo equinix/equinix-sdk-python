@@ -16,6 +16,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from equinix.services.internetaccessv1.models.physical_port import PhysicalPort
 from equinix.services.internetaccessv1.models.port_connectivity_source import PortConnectivitySource
 from equinix.services.internetaccessv1.models.port_encapsulation import PortEncapsulation
@@ -24,6 +25,7 @@ from equinix.services.internetaccessv1.models.port_location import PortLocation
 from equinix.services.internetaccessv1.models.port_type import PortType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Port(BaseModel):
     """
@@ -31,7 +33,7 @@ class Port(BaseModel):
     """ # noqa: E501
     tags: Optional[List[StrictStr]] = None
     type: PortType
-    uuid: Optional[StrictStr] = None
+    uuid: Optional[UUID] = None
     name: Optional[StrictStr] = Field(default=None, description="Name of the port provided by the client ")
     description: Optional[StrictStr] = Field(default=None, description="Description of the port provided by the client ")
     bandwidth: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Entity bandwidth in Mbps ")
@@ -44,7 +46,8 @@ class Port(BaseModel):
     __properties: ClassVar[List[str]] = ["tags", "type", "uuid", "name", "description", "bandwidth", "encapsulation", "location", "lag", "connectivitySource", "physicalPorts"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -56,8 +59,7 @@ class Port(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

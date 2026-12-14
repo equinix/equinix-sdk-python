@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Resource URI | [optional] [readonly] 
 **type** | [**AppDomainType**](AppDomainType.md) |  | [default to AppDomainType.APP_DOMAIN]
-**uuid** | **str** | Equinix-assigned access point identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned access point identifier | [optional] 
 **name** | **str** | Customer-provided App Domain name | 
 **description** | **str** | Customer-provided App Domain description | [optional] 
 **state** | [**AppDomainState**](AppDomainState.md) |  | [optional] 

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **direct_ipv4** | [**DirectConnectionIpv4**](DirectConnectionIpv4.md) |  | [optional] 
 **direct_ipv6** | [**DirectConnectionIpv6**](DirectConnectionIpv6.md) |  | [optional] 
 **href** | **str** | Routing Protocol URI | [optional] 
-**uuid** | **str** | Routing protocol identifier | [optional] 
+**uuid** | **UUID** | Routing protocol identifier | [optional] 
 **state** | [**RoutingProtocolBGPDataState**](RoutingProtocolBGPDataState.md) |  | [optional] 
 **operation** | [**RoutingProtocolOperation**](RoutingProtocolOperation.md) |  | [optional] 
 **change** | [**RoutingProtocolChange**](RoutingProtocolChange.md) |  | [optional] 

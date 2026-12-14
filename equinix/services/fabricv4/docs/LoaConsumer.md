@@ -7,7 +7,7 @@ Associated consumer response
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Consumer URI | [optional] 
-**uuid** | **str** | Consumer Identifier | [optional] 
+**uuid** | **UUID** | Consumer Identifier | [optional] 
 **type** | [**LoaProductType**](LoaProductType.md) |  | [optional] 
 **change_log** | [**LoaChangelog**](LoaChangelog.md) |  | [optional] 
 

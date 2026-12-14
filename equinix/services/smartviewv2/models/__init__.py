@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.smartviewv2.models.alarm import Alarm
 from equinix.services.smartviewv2.models.alarm_asset_details import AlarmAssetDetails
@@ -203,3 +202,4 @@ from equinix.services.smartviewv2.models.value_with_unit_double_humidity_unit_un
 from equinix.services.smartviewv2.models.value_with_unit_double_temperature_unit import ValueWithUnitDoubleTemperatureUnit
 from equinix.services.smartviewv2.models.value_with_unit_double_temperature_unit_unit import ValueWithUnitDoubleTemperatureUnitUnit
 from equinix.services.smartviewv2.models.webhook_channel_configuration import WebhookChannelConfiguration
+

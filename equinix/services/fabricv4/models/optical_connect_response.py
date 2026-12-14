@@ -15,6 +15,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.changelog import Changelog
 from equinix.services.fabricv4.models.optical_connect_a_side_response import OpticalConnectASideResponse
 from equinix.services.fabricv4.models.optical_connect_notification import OpticalConnectNotification
@@ -29,13 +30,14 @@ from equinix.services.fabricv4.models.optical_connect_z_side_response import Opt
 from equinix.services.fabricv4.models.simplified_account import SimplifiedAccount
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class OpticalConnectResponse(BaseModel):
     """
     Optical Metro Connect connection with its current state and the resolved         physical termination points at both ends.
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="URI of this Optical Connect resource.")
-    uuid: Optional[StrictStr] = Field(default=None, description="Unique identifier of this Optical Connect.")
+    uuid: Optional[UUID] = Field(default=None, description="Unique identifier of this Optical Connect.")
     type: Optional[OpticalConnectResponseType] = None
     name: Optional[StrictStr] = Field(default=None, description="Equinix-assigned name, derived from the account number and the two IBX locations. ")
     state: Optional[OpticalConnectState] = None
@@ -54,7 +56,8 @@ class OpticalConnectResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "uuid", "type", "name", "state", "bandwidth", "connectionDestinationType", "pathType", "bmmrType", "redundancy", "aSide", "zSide", "order", "account", "notifications", "changeLog"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -66,8 +69,7 @@ class OpticalConnectResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Service Profile Action URI | [optional] [readonly] 
 **type** | **str** | Action type. Example values: PROFILE_UPDATE_ACCEPTANCE, PROFILE_UPDATE_REJECTION | [optional] 
-**uuid** | **str** | Equinix-assigned action identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned action identifier | [optional] 
 **comments** | **str** | Action comments | [optional] 
 **change_log** | [**Changelog**](Changelog.md) |  | [optional] 
 

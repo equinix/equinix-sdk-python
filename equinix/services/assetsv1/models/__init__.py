@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.assetsv1.models.additional_details import AdditionalDetails
 from equinix.services.assetsv1.models.asset import Asset
@@ -28,3 +27,4 @@ from equinix.services.assetsv1.models.page_info_sorts_inner import PageInfoSorts
 from equinix.services.assetsv1.models.reference_link import ReferenceLink
 from equinix.services.assetsv1.models.search_assets_sorts_parameter_inner import SearchAssetsSortsParameterInner
 from equinix.services.assetsv1.models.search_assets_source_parameter_inner import SearchAssetsSourceParameterInner
+

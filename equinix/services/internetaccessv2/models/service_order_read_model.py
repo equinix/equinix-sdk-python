@@ -16,6 +16,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.internetaccessv2.models.change_log import ChangeLog
 from equinix.services.internetaccessv2.models.contact_item import ContactItem
 from equinix.services.internetaccessv2.models.order_signature import OrderSignature
@@ -24,6 +25,7 @@ from equinix.services.internetaccessv2.models.service_order_type import ServiceO
 from equinix.services.internetaccessv2.models.service_purchase_order import ServicePurchaseOrder
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ServiceOrderReadModel(BaseModel):
     """
@@ -34,7 +36,7 @@ class ServiceOrderReadModel(BaseModel):
     reference_number: Optional[StrictStr] = Field(default=None, alias="referenceNumber")
     signature: Optional[OrderSignature] = None
     href: StrictStr = Field(description="Order URI")
-    uuid: StrictStr
+    uuid: UUID
     type: ServiceOrderType
     status: ServiceOrderStatus
     change_log: ChangeLog = Field(alias="changeLog")
@@ -43,7 +45,8 @@ class ServiceOrderReadModel(BaseModel):
     __properties: ClassVar[List[str]] = ["contacts", "purchaseOrder", "referenceNumber", "signature", "href", "uuid", "type", "status", "changeLog", "number"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +58,7 @@ class ServiceOrderReadModel(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -6,7 +6,7 @@ Change interface
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Digital LOA document identifier. | [optional] 
+**uuid** | **UUID** | Digital LOA document identifier. | [optional] 
 **href** | **str** | Digital LOA document URI. | [optional] 
 **type** | [**ChangeType**](ChangeType.md) |  | [optional] 
 

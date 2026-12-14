@@ -10,11 +10,11 @@ from setuptools import setup, find_packages  # noqa: H301
 # http://pypi.python.org/pypi/setuptools
 NAME = "equinix"
 VERSION = open('version').read()
-PYTHON_REQUIRES = ">=3.7"
+PYTHON_REQUIRES = ">=3.9"
 REQUIRES = [
     "urllib3 >=2.2.2, <3.0.0",
     "python-dateutil",
-    "pydantic >= 2",
+    "pydantic >= 2.11",
     "typing-extensions >= 4.7.1",
 ]
 

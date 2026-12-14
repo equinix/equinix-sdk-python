@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Ip block URI | [optional] 
-**uuid** | **str** |  | [optional] 
+**uuid** | **UUID** |  | [optional] 
 **type** | [**IpBlockReadModelType**](IpBlockReadModelType.md) |  | 
 **prefix** | **str** | Subnet prefix | [optional] 
 **prefix_length** | **int** | Determines the size of ip subnet | [optional] 

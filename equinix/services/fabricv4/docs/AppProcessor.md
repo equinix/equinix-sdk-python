@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Resource URI | [optional] [readonly] 
 **type** | [**AppProcessorType**](AppProcessorType.md) |  | [default to AppProcessorType.APP_PROCESSOR]
-**uuid** | **str** | Equinix-assigned access point identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned access point identifier | [optional] 
 **name** | **str** | Customer-provided App Processor name | 
 **description** | **str** | Customer-provided App Processor description | [optional] 
 **state** | [**AppProcessorState**](AppProcessorState.md) |  | [optional] 

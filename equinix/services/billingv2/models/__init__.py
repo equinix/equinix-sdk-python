@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.billingv2.models.additional_details_of_the_product_inner import AdditionalDetailsOfTheProductInner
 from equinix.services.billingv2.models.address_details import AddressDetails
@@ -51,3 +50,4 @@ from equinix.services.billingv2.models.tax_info import TaxInfo
 from equinix.services.billingv2.models.terms_of_use_items import TermsOfUseItems
 from equinix.services.billingv2.models.terms_of_use_items_period import TermsOfUseItemsPeriod
 from equinix.services.billingv2.models.terms_of_use_items_type import TermsOfUseItemsType
+

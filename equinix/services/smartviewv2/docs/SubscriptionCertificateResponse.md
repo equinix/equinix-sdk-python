@@ -7,7 +7,7 @@ Subscription Certificate Response
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **channel_type** | [**GetCertificateChannelTypeParameter**](GetCertificateChannelTypeParameter.md) |  | [optional] 
-**certificate_base64** | **bytearray** | Base64-encoded certificate | [optional] 
+**certificate_base64** | **bytes** | Base64-encoded certificate | [optional] 
 **expiry_date** | **datetime** | The date and time when the certificate expires. | [optional] 
 
 ## Example

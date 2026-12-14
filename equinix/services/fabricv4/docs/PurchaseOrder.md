@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **amount** | **str** | Purchase Order amount. | [optional] 
 **start_date** | **date** | Date the Purchase Order takes effect. | [optional] 
 **end_date** | **date** | Date the Purchase Order expires. | [optional] 
-**attachment_id** | **str** | Identifier of the uploaded purchase order document. | [optional] 
+**attachment_id** | **UUID** | Identifier of the uploaded purchase order document. | [optional] 
 **type** | [**PurchaseOrderType**](PurchaseOrderType.md) |  | [optional] 
 
 ## Example

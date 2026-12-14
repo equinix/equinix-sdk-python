@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **project** | [**Project**](Project.md) |  | [optional] 
 **notifications** | [**List[SimplifiedNotification]**](SimplifiedNotification.md) | Preferences for notifications on network configuration or status changes | 
 **href** | **str** | Network URI | [readonly] 
-**uuid** | **str** | Equinix-assigned network identifier | 
+**uuid** | **UUID** | Equinix-assigned network identifier | 
 **state** | [**NetworkState**](NetworkState.md) |  | 
 **connections_count** | **float** | number of connections created on the network | [optional] 
 **account** | [**SimplifiedAccount**](SimplifiedAccount.md) |  | [optional] 

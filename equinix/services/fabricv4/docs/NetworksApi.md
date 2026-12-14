@@ -138,7 +138,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.NetworksApi(api_client)
-    network_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Network UUID
+    network_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Network UUID
 
     try:
         # Delete Network By ID
@@ -156,7 +156,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **network_id** | **str**| Network UUID | 
+ **network_id** | **UUID**| Network UUID | 
 
 ### Return type
 
@@ -220,7 +220,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.NetworksApi(api_client)
-    network_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Network UUID
+    network_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Network UUID
 
     try:
         # Get Connections
@@ -238,7 +238,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **network_id** | **str**| Network UUID | 
+ **network_id** | **UUID**| Network UUID | 
 
 ### Return type
 
@@ -302,7 +302,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.NetworksApi(api_client)
-    network_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Network UUID
+    network_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Network UUID
 
     try:
         # Get Network By ID
@@ -320,7 +320,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **network_id** | **str**| Network UUID | 
+ **network_id** | **UUID**| Network UUID | 
 
 ### Return type
 
@@ -383,8 +383,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.NetworksApi(api_client)
-    network_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Network UUID
-    change_id = '6d500177-9404-41f2-99e8-2bf1a84d8db5' # str | Network Change UUID
+    network_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Network UUID
+    change_id = UUID('6d500177-9404-41f2-99e8-2bf1a84d8db5') # UUID | Network Change UUID
 
     try:
         # Get Change By ID
@@ -402,8 +402,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **network_id** | **str**| Network UUID | 
- **change_id** | **str**| Network Change UUID | 
+ **network_id** | **UUID**| Network UUID | 
+ **change_id** | **UUID**| Network Change UUID | 
 
 ### Return type
 
@@ -467,7 +467,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.NetworksApi(api_client)
-    network_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Network UUID
+    network_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Network UUID
 
     try:
         # Get Network Changes
@@ -485,7 +485,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **network_id** | **str**| Network UUID | 
+ **network_id** | **UUID**| Network UUID | 
 
 ### Return type
 
@@ -633,7 +633,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.NetworksApi(api_client)
-    network_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Network UUID
+    network_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Network UUID
     network_change_operation = [{"op":"replace","path":"/name","value":"NewName"}] # List[NetworkChangeOperation] | 
 
     try:
@@ -652,7 +652,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **network_id** | **str**| Network UUID | 
+ **network_id** | **UUID**| Network UUID | 
  **network_change_operation** | [**List[NetworkChangeOperation]**](NetworkChangeOperation.md)|  | 
 
 ### Return type

@@ -14,7 +14,7 @@ import json
 import pprint
 import re  # noqa: F401
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
-from typing import Any, Optional
+from typing import Optional
 from typing_extensions import Annotated
 from typing import Union, Any, List, Set, TYPE_CHECKING, Optional, Dict
 from typing_extensions import Literal, Self
@@ -32,7 +32,7 @@ class GeneralPermissionSetRefPermissionSet(BaseModel):
     # data type: str
     anyof_schema_2_validator: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Uniquely identifies a managed permission set globally.")
     # data type: str
-    anyof_schema_3_validator: Optional[Any] = None
+    anyof_schema_3_validator: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Equinix resource name, a universally unique identifier for a resource across all clouds, regions, and   services. Formatted as   \"ern:&lt;cloudId&gt;:&lt;serviceId&gt;:&lt;regionId&gt;:&lt;projectId&gt;:&lt;resourceType&gt;:&lt;resourceId&gt;\".")
     if TYPE_CHECKING:
         actual_instance: Optional[Union[str]] = None
     else:

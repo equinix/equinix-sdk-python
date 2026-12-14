@@ -7,7 +7,7 @@ Schedule of a Cross Connect.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Schedule URI. | [optional] [readonly] 
-**uuid** | **str** | Schedule Identifier. | [optional] [readonly] 
+**uuid** | **UUID** | Schedule Identifier. | [optional] [readonly] 
 **type** | [**CrossConnectScheduleResponseType**](CrossConnectScheduleResponseType.md) |  | [optional] 
 **code** | [**ScheduleType**](ScheduleType.md) |  | [optional] [readonly] 
 **state** | [**CrossConnectScheduleState**](CrossConnectScheduleState.md) |  | [optional] [readonly] 

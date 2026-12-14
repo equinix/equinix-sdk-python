@@ -6,7 +6,7 @@ Cloud Router reference for App Link
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Cloud Router UUID | 
+**uuid** | **UUID** | Cloud Router UUID | 
 
 ## Example
 

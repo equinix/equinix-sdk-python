@@ -7,7 +7,7 @@ Cross Connect Note.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Note URI. | [optional] [readonly] 
-**uuid** | **str** | Note Identifier. | [optional] [readonly] 
+**uuid** | **UUID** | Note Identifier. | [optional] [readonly] 
 **type** | [**CrossConnectNoteResponseType**](CrossConnectNoteResponseType.md) |  | [optional] 
 **source** | [**CrossConnectNoteResponseSource**](CrossConnectNoteResponseSource.md) |  | [optional] 
 **comments** | **str** | Note comments. | [optional] [readonly] 

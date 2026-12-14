@@ -6,10 +6,10 @@ An assignment of a Role to a principal.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**role_assignment_id** | **str** | Uniquely identifies an access policy within a project. | 
-**project_id** | **str** | Globally unique identifier of a project. | 
+**role_assignment_id** | **str** | Immutable UUID of this RoleAssignment | 
+**project_id** | **str** | Id of the project that owns this assignment | 
 **principal** | [**RoleAssignmentPrincipal**](RoleAssignmentPrincipal.md) |  | 
-**role_id** | **str** | Uniquely identifies an access policy within a project. | 
+**role_id** | **str** | Id of the Role assigned to the principal | 
 **role_name** | **str** | Name of the Role assigned to the principal | 
 **assignment_scope** | [**RoleAssignmentAssignmentScope**](RoleAssignmentAssignmentScope.md) |  | 
 

@@ -7,7 +7,7 @@ LOA Reference for Cross Connect. Provide either uuid or digitalLoaId.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | LOA URI. | [optional] [readonly] 
-**uuid** | **str** | LOA Identifier - Attachment UUID or LOA UUID. | [optional] 
+**uuid** | **UUID** | LOA Identifier - Attachment UUID or LOA UUID. | [optional] 
 
 ## Example
 

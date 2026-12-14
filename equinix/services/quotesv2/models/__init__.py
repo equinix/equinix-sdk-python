@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.quotesv2.models.contacts import Contacts
 from equinix.services.quotesv2.models.contacts_details import ContactsDetails
@@ -33,3 +32,4 @@ from equinix.services.quotesv2.models.quote_response_base_sub_channel import Quo
 from equinix.services.quotesv2.models.terms_of_use_details import TermsOfUseDetails
 from equinix.services.quotesv2.models.terms_of_use_details_period import TermsOfUseDetailsPeriod
 from equinix.services.quotesv2.models.terms_of_use_details_type import TermsOfUseDetailsType
+

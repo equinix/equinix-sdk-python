@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.workvisitsv2.models.attachment import Attachment
 from equinix.services.workvisitsv2.models.cages_details import CagesDetails
@@ -36,3 +35,4 @@ from equinix.services.workvisitsv2.models.workvisit_create import WorkvisitCreat
 from equinix.services.workvisitsv2.models.workvisit_create_contacts_inner import WorkvisitCreateContactsInner
 from equinix.services.workvisitsv2.models.workvisit_create_details import WorkvisitCreateDetails
 from equinix.services.workvisitsv2.models.workvisits_additional_info import WorkvisitsAdditionalInfo
+

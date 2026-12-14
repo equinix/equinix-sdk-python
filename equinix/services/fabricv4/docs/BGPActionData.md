@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Routing Protocol URI | [optional] 
-**uuid** | **str** | Routing protocol identifier | [optional] 
+**uuid** | **UUID** | Routing protocol identifier | [optional] 
 **type** | [**BGPActions**](BGPActions.md) |  | [optional] 
 **description** | **str** | BGP action description | [optional] 
 **state** | [**BGPActionStates**](BGPActionStates.md) |  | [optional] 

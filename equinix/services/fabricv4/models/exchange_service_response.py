@@ -15,6 +15,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.exchange_service_additional_info import ExchangeServiceAdditionalInfo
 from equinix.services.fabricv4.models.exchange_service_notification import ExchangeServiceNotification
 from equinix.services.fabricv4.models.exchange_service_order import ExchangeServiceOrder
@@ -28,13 +29,14 @@ from equinix.services.fabricv4.models.simplified_account import SimplifiedAccoun
 from equinix.services.fabricv4.models.simplified_location import SimplifiedLocation
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ExchangeServiceResponse(BaseModel):
     """
     ExchangeServiceResponse
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Internet Exchange Service URI")
-    uuid: Optional[StrictStr] = Field(default=None, description="Internet Exchange Service identifier")
+    uuid: Optional[UUID] = Field(default=None, description="Internet Exchange Service identifier")
     type: Optional[ExchangeServiceResponseType] = ExchangeServiceResponseType.IX
     name: Optional[StrictStr] = Field(default=None, description="Name")
     bandwidth: Optional[StrictInt] = Field(default=None, description="bandwidth in Mbps")
@@ -53,7 +55,8 @@ class ExchangeServiceResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "uuid", "type", "name", "bandwidth", "description", "state", "location", "publicPeeringConnection", "routingProtocol", "order", "project", "account", "notifications", "changelog", "additionalInfo"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -65,8 +68,7 @@ class ExchangeServiceResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

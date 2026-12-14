@@ -7,7 +7,7 @@ Link Protocol response
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | LinkProtocol URI | [optional] [readonly] 
-**uuid** | **str** | Equinix-assigned network identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned network identifier | [optional] 
 **state** | [**LinkProtocolState**](LinkProtocolState.md) |  | [optional] 
 **type** | [**LinkProtocolRequestType**](LinkProtocolRequestType.md) |  | [optional] 
 **vlan_tag** | **int** |  | [optional] 

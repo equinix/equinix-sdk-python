@@ -6,7 +6,7 @@ Virtual Connection Product configuration
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Either uuid or rest of attributes are required | [optional] 
+**uuid** | **UUID** | Either uuid or rest of attributes are required | [optional] 
 **type** | [**VirtualConnectionPriceConnectionType**](VirtualConnectionPriceConnectionType.md) |  | [optional] 
 **bandwidth** | **int** |  | [optional] 
 **a_side** | [**VirtualConnectionPriceASide**](VirtualConnectionPriceASide.md) |  | [optional] 

@@ -19,6 +19,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from equinix.services.networkedgev1.models.device_upgrade_details_response_status import DeviceUpgradeDetailsResponseStatus
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DeviceUpgradeDetailsResponse(BaseModel):
     """
@@ -34,7 +35,8 @@ class DeviceUpgradeDetailsResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["uuid", "virtualDeviceUuid", "status", "requestedDateTime", "completiondDateTime", "requestedBy"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class DeviceUpgradeDetailsResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

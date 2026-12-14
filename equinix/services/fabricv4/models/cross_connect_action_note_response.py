@@ -16,23 +16,26 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from equinix.services.fabricv4.models.cross_connect_parent_note import CrossConnectParentNote
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CrossConnectActionNoteResponse(BaseModel):
     """
     Note the action applies to.
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Note URI.")
-    uuid: Optional[StrictStr] = Field(default=None, description="Note Identifier.")
+    uuid: Optional[UUID] = Field(default=None, description="Note Identifier.")
     parent_note: Optional[CrossConnectParentNote] = Field(default=None, description="The note this note is responding to. Returned when the note was added in response to an Equinix note. ", alias="parentNote")
     comments: Optional[Annotated[str, Field(strict=True, max_length=4000)]] = Field(default=None, description="Note comments.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["href", "uuid", "parentNote", "comments"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +47,7 @@ class CrossConnectActionNoteResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

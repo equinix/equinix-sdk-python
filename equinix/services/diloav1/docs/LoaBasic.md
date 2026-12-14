@@ -7,7 +7,7 @@ Created Digital Letter of Authorization
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **token** | **str** | User-friendly Digital LOA document identifier. | [optional] 
-**uuid** | **str** | Digital LOA document identifier. | [optional] 
+**uuid** | **UUID** | Digital LOA document identifier. | [optional] 
 **state** | [**State**](State.md) |  | [optional] 
 **draft** | **bool** | Default: false | [optional] 
 **change_log** | [**ChangeLog**](ChangeLog.md) |  | [optional] 

@@ -7,7 +7,7 @@ Cloud router actions response object
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | [**CloudRouterActionType**](CloudRouterActionType.md) |  | 
-**uuid** | **str** |  | 
+**uuid** | **UUID** |  | 
 **description** | **str** |  | [optional] 
 **state** | [**CloudRouterActionState**](CloudRouterActionState.md) |  | 
 **change_log** | [**Changelog**](Changelog.md) |  | 

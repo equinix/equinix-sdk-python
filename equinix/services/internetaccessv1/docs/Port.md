@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **tags** | **List[str]** |  | [optional] 
 **type** | [**PortType**](PortType.md) |  | 
-**uuid** | **str** |  | [optional] 
+**uuid** | **UUID** |  | [optional] 
 **name** | **str** | Name of the port provided by the client  | [optional] 
 **description** | **str** | Description of the port provided by the client  | [optional] 
 **bandwidth** | **int** | Entity bandwidth in Mbps  | [optional] 

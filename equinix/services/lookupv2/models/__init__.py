@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.lookupv2.models.accounts import Accounts
 from equinix.services.lookupv2.models.cage_details import CageDetails
@@ -32,3 +31,4 @@ from equinix.services.lookupv2.models.patch_panel_response import PatchPanelResp
 from equinix.services.lookupv2.models.protocol_types import ProtocolTypes
 from equinix.services.lookupv2.models.provider import Provider
 from equinix.services.lookupv2.models.user_port_details import UserPortDetails
+

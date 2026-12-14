@@ -17,14 +17,16 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Union
 from typing_extensions import Annotated
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Attachment(BaseModel):
     """
     Attachment meta data
     """ # noqa: E501
-    attachment_id: StrictStr = Field(description="Unique Identifier for the attachment", alias="attachmentId")
+    attachment_id: UUID = Field(description="Unique Identifier for the attachment", alias="attachmentId")
     attachment_name: StrictStr = Field(description="File name of the attachment", alias="attachmentName")
     attachment_type: StrictStr = Field(description="Extension of the document", alias="attachmentType")
     attachment_size: Union[Annotated[float, Field(lt=1E+9, strict=True, ge=0)], Annotated[int, Field(lt=1000000000, strict=True, ge=0)]] = Field(description="size of the attachment in bytes", alias="attachmentSize")
@@ -35,7 +37,8 @@ class Attachment(BaseModel):
     __properties: ClassVar[List[str]] = ["attachmentId", "attachmentName", "attachmentType", "attachmentSize", "createdDate", "createdBy", "lastUpdatedDate"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +50,7 @@ class Attachment(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

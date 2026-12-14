@@ -7,8 +7,8 @@ Document the action applies to.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | URI to the attachment resource. | [optional] [readonly] 
-**uuid** | **str** | Attachment resource Identifier. | [optional] [readonly] 
-**attachment_id** | **str** | Attachment Identifier. | [optional] [readonly] 
+**uuid** | **UUID** | Attachment resource Identifier. | [optional] [readonly] 
+**attachment_id** | **UUID** | Attachment Identifier. | [optional] [readonly] 
 
 ## Example
 

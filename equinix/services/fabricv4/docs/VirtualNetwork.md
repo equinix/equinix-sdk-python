@@ -7,7 +7,7 @@ Virtual Network Information
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | The Canonical URL at which the resource resides. | [optional] [readonly] 
-**uuid** | **str** | Equinix-assigned Virtual Network identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned Virtual Network identifier | [optional] 
 
 ## Example
 

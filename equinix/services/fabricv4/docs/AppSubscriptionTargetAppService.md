@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Resource URI | [optional] [readonly] 
 **type** | **str** | App Service Type | [optional] 
-**uuid** | **str** | Equinix-assigned access point identifier | 
+**uuid** | **UUID** | Equinix-assigned access point identifier | 
 
 ## Example
 

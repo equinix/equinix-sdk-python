@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **href** | **str** | Precision Time Service URI. | 
 **type** | [**PrecisionTimeServiceResponseType**](PrecisionTimeServiceResponseType.md) |  | 
 **name** | **str** | Precision Time Service Name. | [optional] 
-**uuid** | **str** | Precision Time Service UUID. | 
+**uuid** | **UUID** | Precision Time Service UUID. | 
 **state** | [**PrecisionTimeServiceResponseState**](PrecisionTimeServiceResponseState.md) |  | 
 **operation** | [**TimeServiceOperation**](TimeServiceOperation.md) |  | [optional] 
 **package** | [**PrecisionTimePackagePostResponse**](PrecisionTimePackagePostResponse.md) |  | 

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Service URL path | 
 **type** | [**InternetAccessServiceType**](InternetAccessServiceType.md) |  | 
-**uuid** | **str** | Unique identifier for the EIA Service | 
+**uuid** | **UUID** | Unique identifier for the EIA Service | 
 **name** | **str** | The name of the EIA Service | 
 **bandwidth** | **int** | Bandwidth of the service | [optional] 
 **bandwidth_commit** | **int** | Minimum bandwidth commit for burst billing variant of the service | [optional] 
