@@ -34,26 +34,26 @@ from pydantic_core import to_jsonable_python
 
 class CloudRouter(BaseModel):
     """
-    CloudRouter
+    Fabric Cloud Router object
     """ # noqa: E501
-    type: Optional[CloudRouterPostRequestBaseType] = None
+    href: Optional[StrictStr] = Field(default=None, description="Cloud Routers URI")
+    uuid: Optional[UUID] = Field(default=None, description="Equinix-assigned access point identifier")
     name: Optional[StrictStr] = Field(default=None, description="Customer-provided Cloud Router name")
+    state: Optional[CloudRouterAccessPointState] = None
+    equinix_asn: Optional[StrictInt] = Field(default=None, description="Equinix ASN", alias="equinixAsn")
+    connections_count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Number of connections associated with this Access point", alias="connectionsCount")
+    marketplace_subscription: Optional[MarketplaceSubscription] = Field(default=None, alias="marketplaceSubscription")
+    change_log: Optional[Changelog] = Field(default=None, alias="changeLog")
+    change: Optional[CloudRouterChange] = None
+    type: Optional[CloudRouterPostRequestBaseType] = None
     location: Optional[SimplifiedLocationWithoutIBX] = None
     package: Optional[CloudRouterPostRequestPackage] = None
     order: Optional[Order] = None
     project: Optional[Project] = None
     account: Optional[SimplifiedAccount] = None
     notifications: Optional[List[SimplifiedNotification]] = Field(default=None, description="Preferences for notifications on connection configuration or status changes")
-    marketplace_subscription: Optional[MarketplaceSubscription] = Field(default=None, alias="marketplaceSubscription")
-    href: Optional[StrictStr] = Field(default=None, description="Cloud Routers URI")
-    uuid: Optional[UUID] = Field(default=None, description="Equinix-assigned access point identifier")
-    state: Optional[CloudRouterAccessPointState] = None
-    equinix_asn: Optional[StrictInt] = Field(default=None, description="Equinix ASN", alias="equinixAsn")
-    connections_count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Number of connections associated with this Access point", alias="connectionsCount")
-    change_log: Optional[Changelog] = Field(default=None, alias="changeLog")
-    change: Optional[CloudRouterChange] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["type", "name", "location", "package", "order", "project", "account", "notifications", "marketplaceSubscription", "href", "uuid", "state", "equinixAsn", "connectionsCount", "changeLog", "change"]
+    __properties: ClassVar[List[str]] = ["type", "name", "location", "package", "order", "project", "account", "notifications", "marketplaceSubscription"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -123,12 +123,6 @@ class CloudRouter(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of marketplace_subscription
         if self.marketplace_subscription:
             _dict['marketplaceSubscription'] = self.marketplace_subscription.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of change_log
-        if self.change_log:
-            _dict['changeLog'] = self.change_log.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of change
-        if self.change:
-            _dict['change'] = self.change.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -154,14 +148,7 @@ class CloudRouter(BaseModel):
             "project": Project.from_dict(obj["project"]) if obj.get("project") is not None else None,
             "account": SimplifiedAccount.from_dict(obj["account"]) if obj.get("account") is not None else None,
             "notifications": [SimplifiedNotification.from_dict(_item) for _item in obj["notifications"]] if obj.get("notifications") is not None else None,
-            "marketplaceSubscription": MarketplaceSubscription.from_dict(obj["marketplaceSubscription"]) if obj.get("marketplaceSubscription") is not None else None,
-            "href": obj.get("href"),
-            "uuid": obj.get("uuid"),
-            "state": obj.get("state"),
-            "equinixAsn": obj.get("equinixAsn"),
-            "connectionsCount": obj.get("connectionsCount"),
-            "changeLog": Changelog.from_dict(obj["changeLog"]) if obj.get("changeLog") is not None else None,
-            "change": CloudRouterChange.from_dict(obj["change"]) if obj.get("change") is not None else None
+            "marketplaceSubscription": MarketplaceSubscription.from_dict(obj["marketplaceSubscription"]) if obj.get("marketplaceSubscription") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

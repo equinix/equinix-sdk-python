@@ -39,8 +39,13 @@ from pydantic_core import to_jsonable_python
 
 class ServiceProfile(BaseModel):
     """
-    ServiceProfile
+    Service Profile is a software definition for a named provider service and it's network connectivity requirements. This includes the basic marketing information and one or more sets of access points (a set per each access point type) fulfilling the provider service. 
     """ # noqa: E501
+    state: Optional[ServiceProfileStateEnum] = None
+    account: Optional[SimplifiedAccount] = None
+    project: Optional[Project] = None
+    change: Optional[ServiceProfileChange] = None
+    change_log: Optional[Changelog] = Field(default=None, alias="changeLog")
     href: Optional[StrictStr] = Field(default=None, description="Service Profile URI response attribute")
     type: Optional[ServiceProfileTypeEnum] = None
     name: Optional[Annotated[str, Field(strict=True, max_length=50)]] = Field(default=None, description="Customer-assigned service profile name")
@@ -60,13 +65,8 @@ class ServiceProfile(BaseModel):
     self_profile: Optional[StrictBool] = Field(default=None, description="response attribute indicates whether the profile belongs to the same organization as the api-invoker.", alias="selfProfile")
     project_id: Optional[StrictStr] = Field(default=None, alias="projectId")
     last_mile_config: Optional[ServiceProfileLastMileConfig] = Field(default=None, alias="lastMileConfig")
-    state: Optional[ServiceProfileStateEnum] = None
-    account: Optional[SimplifiedAccount] = None
-    project: Optional[Project] = None
-    change: Optional[ServiceProfileChange] = None
-    change_log: Optional[Changelog] = Field(default=None, alias="changeLog")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["href", "type", "name", "uuid", "description", "notifications", "tags", "visibility", "allowedEmails", "accessPointTypeConfigs", "customFields", "marketingInfo", "ports", "virtualDevices", "metros", "environments", "selfProfile", "projectId", "lastMileConfig", "state", "account", "project", "change", "changeLog"]
+    __properties: ClassVar[List[str]] = ["href", "type", "name", "uuid", "description", "notifications", "tags", "visibility", "allowedEmails", "accessPointTypeConfigs", "customFields", "marketingInfo", "ports", "virtualDevices", "metros", "environments", "selfProfile", "projectId", "lastMileConfig"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -168,18 +168,6 @@ class ServiceProfile(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of last_mile_config
         if self.last_mile_config:
             _dict['lastMileConfig'] = self.last_mile_config.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of account
-        if self.account:
-            _dict['account'] = self.account.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of project
-        if self.project:
-            _dict['project'] = self.project.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of change
-        if self.change:
-            _dict['change'] = self.change.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of change_log
-        if self.change_log:
-            _dict['changeLog'] = self.change_log.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -215,12 +203,7 @@ class ServiceProfile(BaseModel):
             "environments": [ProviderEnvironment.from_dict(_item) for _item in obj["environments"]] if obj.get("environments") is not None else None,
             "selfProfile": obj.get("selfProfile"),
             "projectId": obj.get("projectId"),
-            "lastMileConfig": ServiceProfileLastMileConfig.from_dict(obj["lastMileConfig"]) if obj.get("lastMileConfig") is not None else None,
-            "state": obj.get("state"),
-            "account": SimplifiedAccount.from_dict(obj["account"]) if obj.get("account") is not None else None,
-            "project": Project.from_dict(obj["project"]) if obj.get("project") is not None else None,
-            "change": ServiceProfileChange.from_dict(obj["change"]) if obj.get("change") is not None else None,
-            "changeLog": Changelog.from_dict(obj["changeLog"]) if obj.get("changeLog") is not None else None
+            "lastMileConfig": ServiceProfileLastMileConfig.from_dict(obj["lastMileConfig"]) if obj.get("lastMileConfig") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

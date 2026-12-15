@@ -1,19 +1,20 @@
 # RouteAggregationRulesChangeData
 
+Current state of latest Route Aggregation Rules change
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Uniquely identifies a change | 
-**type** | [**RouteAggregationRulesChangeType**](RouteAggregationRulesChangeType.md) |  | 
-**href** | **str** | Route Aggregation Change URI | [optional] 
 **status** | [**CloudRouterChangeStatus**](CloudRouterChangeStatus.md) |  | [optional] 
 **created_by** | **str** | Created by User Key | [optional] 
 **created_date_time** | **datetime** | Set when change flow starts | [optional] 
 **updated_by** | **str** | Updated by User Key | [optional] 
 **updated_date_time** | **datetime** | Set when change object is updated | [optional] 
 **data** | [**RouteAggregationRulesChangeOperation**](RouteAggregationRulesChangeOperation.md) |  | [optional] 
+**uuid** | **str** | Uniquely identifies a change | 
+**type** | [**RouteAggregationRulesChangeType**](RouteAggregationRulesChangeType.md) |  | 
+**href** | **str** | Route Aggregation Change URI | [optional] 
 
 ## Example
 

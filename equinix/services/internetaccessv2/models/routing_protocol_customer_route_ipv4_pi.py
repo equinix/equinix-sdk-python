@@ -98,7 +98,7 @@ class RoutingProtocolCustomerRouteIpv4PI(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "importPolicy": obj.get("importPolicy") if obj.get("importPolicy") is not None else 'PI',
+            "importPolicy": obj.get("importPolicy"),
             "prefix": obj.get("prefix")
         })
         # store additional fields in additional_properties

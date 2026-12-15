@@ -25,11 +25,8 @@ from pydantic_core import to_jsonable_python
 
 class RoutingProtocolChangeData(BaseModel):
     """
-    RoutingProtocolChangeData
+    Current state of latest Routing Protocol change
     """ # noqa: E501
-    uuid: StrictStr = Field(description="Uniquely identifies a change")
-    type: RoutingProtocolChangeType
-    href: Optional[StrictStr] = Field(default=None, description="Routing Protocol Change URI")
     status: Optional[CloudRouterChangeStatus] = None
     created_by: Optional[StrictStr] = Field(default=None, description="Created by User Key", alias="createdBy")
     created_date_time: Optional[datetime] = Field(default=None, description="Set when change flow starts", alias="createdDateTime")
@@ -37,8 +34,11 @@ class RoutingProtocolChangeData(BaseModel):
     updated_date_time: Optional[datetime] = Field(default=None, description="Set when change object is updated", alias="updatedDateTime")
     information: Optional[StrictStr] = Field(default=None, description="Additional information")
     data: Optional[RoutingProtocolChangeOperation] = None
+    uuid: StrictStr = Field(description="Uniquely identifies a change")
+    type: RoutingProtocolChangeType
+    href: Optional[StrictStr] = Field(default=None, description="Routing Protocol Change URI")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["uuid", "type", "href", "status", "createdBy", "createdDateTime", "updatedBy", "updatedDateTime", "information", "data"]
+    __properties: ClassVar[List[str]] = ["uuid", "type", "href"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,9 +81,6 @@ class RoutingProtocolChangeData(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of data
-        if self.data:
-            _dict['data'] = self.data.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -103,14 +100,7 @@ class RoutingProtocolChangeData(BaseModel):
         _obj = cls.model_validate({
             "uuid": obj.get("uuid"),
             "type": obj.get("type"),
-            "href": obj.get("href"),
-            "status": obj.get("status"),
-            "createdBy": obj.get("createdBy"),
-            "createdDateTime": obj.get("createdDateTime"),
-            "updatedBy": obj.get("updatedBy"),
-            "updatedDateTime": obj.get("updatedDateTime"),
-            "information": obj.get("information"),
-            "data": RoutingProtocolChangeOperation.from_dict(obj["data"]) if obj.get("data") is not None else None
+            "href": obj.get("href")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

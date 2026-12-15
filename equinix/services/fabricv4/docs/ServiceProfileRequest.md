@@ -1,15 +1,17 @@
 # ServiceProfileRequest
 
+Service Profile is a software definition for a named provider service and it's network connectivity requirements. This includes the basic marketing information and one or more sets of access points (a set per each access point type) fulfilling the provider service. 
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**project** | [**Project**](Project.md) |  | [optional] 
 **href** | **str** | Service Profile URI response attribute | [optional] [readonly] 
-**type** | [**ServiceProfileTypeEnum**](ServiceProfileTypeEnum.md) |  | [optional] 
-**name** | **str** | Customer-assigned service profile name | [optional] 
+**type** | [**ServiceProfileTypeEnum**](ServiceProfileTypeEnum.md) |  | 
+**name** | **str** | Customer-assigned service profile name | 
 **uuid** | **UUID** | Equinix-assigned service profile identifier | [optional] 
-**description** | **str** | User-provided service description should be of maximum length 375 | [optional] 
+**description** | **str** | User-provided service description should be of maximum length 375 | 
 **notifications** | [**List[SimplifiedNotification]**](SimplifiedNotification.md) | Recipients of notifications on service profile change | [optional] 
 **tags** | **List[str]** |  | [optional] 
 **visibility** | [**ServiceProfileVisibilityEnum**](ServiceProfileVisibilityEnum.md) |  | [optional] 
@@ -24,7 +26,6 @@ Name | Type | Description | Notes
 **self_profile** | **bool** | response attribute indicates whether the profile belongs to the same organization as the api-invoker. | [optional] [readonly] 
 **project_id** | **str** |  | [optional] 
 **last_mile_config** | [**ServiceProfileLastMileConfig**](ServiceProfileLastMileConfig.md) |  | [optional] 
-**project** | [**Project**](Project.md) |  | [optional] 
 
 ## Example
 

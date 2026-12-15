@@ -1,13 +1,11 @@
 # RouteFilterChangeData
 
+Current state of latest route filter change
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Uniquely identifies a change | 
-**type** | [**RouteFiltersChangeType**](RouteFiltersChangeType.md) |  | 
-**href** | **str** | Route filter change URI | [optional] 
 **status** | [**CloudRouterChangeStatus**](CloudRouterChangeStatus.md) |  | [optional] 
 **created_by** | **str** | Created by user key | [optional] 
 **created_date_time** | **datetime** | Set when change flow starts | [optional] 
@@ -15,6 +13,9 @@ Name | Type | Description | Notes
 **updated_date_time** | **datetime** | Set when change object is updated | [optional] 
 **information** | **str** | Additional information | [optional] 
 **data** | [**RouteFiltersChangeOperation**](RouteFiltersChangeOperation.md) |  | [optional] 
+**uuid** | **str** | Uniquely identifies a change | 
+**type** | [**RouteFiltersChangeType**](RouteFiltersChangeType.md) |  | 
+**href** | **str** | Route filter change URI | [optional] 
 
 ## Example
 

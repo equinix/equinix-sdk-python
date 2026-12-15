@@ -1,13 +1,11 @@
 # RoutingProtocolChangeData
 
+Current state of latest Routing Protocol change
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Uniquely identifies a change | 
-**type** | [**RoutingProtocolChangeType**](RoutingProtocolChangeType.md) |  | 
-**href** | **str** | Routing Protocol Change URI | [optional] 
 **status** | [**CloudRouterChangeStatus**](CloudRouterChangeStatus.md) |  | [optional] 
 **created_by** | **str** | Created by User Key | [optional] 
 **created_date_time** | **datetime** | Set when change flow starts | [optional] 
@@ -15,6 +13,9 @@ Name | Type | Description | Notes
 **updated_date_time** | **datetime** | Set when change object is updated | [optional] 
 **information** | **str** | Additional information | [optional] 
 **data** | [**RoutingProtocolChangeOperation**](RoutingProtocolChangeOperation.md) |  | [optional] 
+**uuid** | **str** | Uniquely identifies a change | 
+**type** | [**RoutingProtocolChangeType**](RoutingProtocolChangeType.md) |  | 
+**href** | **str** | Routing Protocol Change URI | [optional] 
 
 ## Example
 
