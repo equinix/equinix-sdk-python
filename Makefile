@@ -16,6 +16,14 @@ OPENAPI_GENERATOR=${CRI} run --rm -u ${CURRENT_UID}:${CURRENT_GID} -v $(CURDIR):
 SPEC_BASE_DIR=spec/services
 CODE_BASE_DIR=equinix/services
 
+# Common templates are in TEMPLATE_BASE_DIR. A service can replace a common template with a file of
+# the same relative path in TEMPLATE_SERVICE_BASE_DIR/<service>/. Code generation merges both into
+# a temporary directory for each service, and the generator reads that directory.
+# New services must use the common templates.
+TEMPLATE_BASE_DIR=templates
+TEMPLATE_SERVICE_BASE_DIR=templates/services
+TEMPLATE_BUILD_DIR=build/templates
+
 # Each service has a settings file at config/services/<service>.mk.
 # The per-service targets read it when you set "service". For example: make service=fabricv4 generate
 SERVICE_CONFIG_DIR=config/services
@@ -58,6 +66,8 @@ ifneq ($(NEEDS_SERVICE),)
   PACKAGE_NAME=${service}
   QUALIFIED_PACKAGE_NAME=equinix.services.${PACKAGE_NAME}
   CODE_DIR=${CODE_BASE_DIR}/${PACKAGE_NAME}
+  SERVICE_TEMPLATE_DIR=${TEMPLATE_SERVICE_BASE_DIR}/${PACKAGE_NAME}
+  MERGED_TEMPLATE_DIR=${TEMPLATE_BUILD_DIR}/${PACKAGE_NAME}
   SPEC_FETCHED_DIR=${SPEC_BASE_DIR}/${PACKAGE_NAME}/oas3.fetched
   SPEC_PATCH_DIR=${SPEC_BASE_DIR}/${PACKAGE_NAME}/patches
   SPEC_PATCHED_DIR=${SPEC_BASE_DIR}/${PACKAGE_NAME}/oas3.patched
@@ -138,7 +148,13 @@ patch-post:
 clean:
 	rm -rf $(CODE_DIR)
 
+# Build the template directory for the service: the common templates first, then the
+# service-specific templates on top. A service file replaces the common file with the same path.
 codegen:
+	rm -rf ${MERGED_TEMPLATE_DIR}
+	mkdir -p ${MERGED_TEMPLATE_DIR}
+	find ${TEMPLATE_BASE_DIR} -mindepth 1 -maxdepth 1 ! -name services -exec cp -R {} ${MERGED_TEMPLATE_DIR}/ \;
+	if [ -d ${SERVICE_TEMPLATE_DIR} ]; then cp -R ${SERVICE_TEMPLATE_DIR}/. ${MERGED_TEMPLATE_DIR}/; fi
 	${OPENAPI_GENERATOR} generate -g python \
 		--package-name ${QUALIFIED_PACKAGE_NAME} \
 		${CODEGEN_EXTRA_ARGS} \
@@ -147,7 +163,7 @@ codegen:
 		--git-user-id ${GIT_ORG} \
 		--git-repo-id ${GIT_REPO} \
 		-c config/openapi-generator.json \
-		-t templates \
+		-t ${MERGED_TEMPLATE_DIR} \
 		-o . \
 		-i ${SPEC_INPUT_DIR}/${SPEC_FILE}
 

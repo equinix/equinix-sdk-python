@@ -82,9 +82,9 @@ If initial generation fails, you may need to change the shared templates (in `te
 
 This repo uses [`openapi-generator`](https://github.com/OpenAPITools/openapi-generator) to generate Python code.  When necessary, we can provide custom templates to the generator in order to change the generated code.
 
-All services share one set of templates, in `templates/`.  The repo does not support templates for a single service.  The generate step passes `templates/` to the generator for every service, and the generator uses its built-in templates for any file that is not in the directory.  A change to a template changes the generated code of every service, so regenerate all services and review the result.  Templates that are known to the generator can be seen here: https://github.com/OpenAPITools/openapi-generator/tree/master/modules/openapi-generator/src/main/resources/python
+The common templates are in `templates/`.  Every service uses them.  A service can have its own templates in `templates/services/<service>/`.  A file there replaces the common template with the same relative path for that service only.  No service has its own templates today.  New services must use the common templates.  The generate step merges the two directories into `build/templates/<service>`, which the repo does not commit, and passes that directory to the generator.  The generator uses its built-in templates for any file that is in neither place.  A change to a common template changes the generated code of every service, so regenerate all services and review the result.  Templates that are known to the generator can be seen here: https://github.com/OpenAPITools/openapi-generator/tree/master/modules/openapi-generator/src/main/resources/python
 
-To change the generated code for one service only, use an output patch in `patches/services/<service>/`.
+To change the generated code for one service only, prefer an output patch in `patches/services/<service>/`.  Use a service-specific template only when a patch cannot do the job.
 
 Before changing a template, review [the `openapi-generator` docs for templating](https://openapi-generator.tech/docs/templating).
 
