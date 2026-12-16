@@ -72,7 +72,7 @@ jobs:
 
       # The test suite loads env.json from the repo root. The file holds placeholder credentials and the Folly URL.
       - name: Write test data
-        run: cp tests/folly/env.json env.json
+        run: cp tests/folly/test-data.json env.json
 
       # The Internet Access test needs a 201 from POST /internetAccessServices. The spec documents only 202, and Folly sends only documented codes.
       - name: Run integration tests
