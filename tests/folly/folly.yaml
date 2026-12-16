@@ -1,0 +1,84 @@
+# Folly configuration for the Fabric integration tests in tests/services/fabricv4.
+# Start Folly with:
+#   folly serve --out <specs directory> --config tests/folly/folly.yaml
+# The tests read fixed identifiers (for example the LOA c30a9284-...). The `fixed`
+# entries below answer with the data that those tests assert on.
+tokens:
+  - operation: POST /oauth2/v1/token
+
+fixed:
+  # Cross connects
+  - operation: GET /fabric/v4/crossConnects/{crossConnectId}
+    body: { uuid: 47a8bc62-501c-4e07-a852-536ef472a6a8 }
+  - operation: POST /fabric/v4/crossConnects/search
+    body:
+      pagination: { offset: 0, limit: 100, total: 1 }
+      data: [{ uuid: 47a8bc62-501c-4e07-a852-536ef472a6a8 }]
+  - operation: GET /fabric/v4/crossConnects/{crossConnectId}/schedules
+    body:
+      pagination: { offset: 0, limit: 100, total: 1 }
+      data: [{ uuid: 847fdc96-4c4f-4015-b90f-a8f126d3ecd2 }]
+  - operation: GET /fabric/v4/crossConnects/{crossConnectId}/services
+    body: { pagination: { offset: 0, limit: 100, total: 0 }, data: [] }
+  - operation: GET /fabric/v4/crossConnects/{crossConnectId}/attachments
+    body: { pagination: { offset: 0, limit: 100, total: 0 }, data: [] }
+  - operation: GET /fabric/v4/crossConnects/{crossConnectId}/notes
+    body:
+      pagination: { offset: 0, limit: 100, total: 1 }
+      data: [{ uuid: a74388c5-a1f7-42c0-961a-09eb037ff447 }]
+  - operation: POST /fabric/v4/crossConnects/{crossConnectId}/actions/search
+    body:
+      pagination: { offset: 0, limit: 100, total: 1 }
+      data: [{ uuid: 90a89c56-44ce-4f66-902c-0f96813095f3 }]
+  - operation: GET /fabric/v4/crossConnects/{crossConnectId}/actions/{actionId}
+    body: { uuid: 90a89c56-44ce-4f66-902c-0f96813095f3 }
+  - operation: POST /fabric/v4/crossConnectSchedules/search
+    body:
+      pagination: { offset: 0, limit: 100, total: 1 }
+      data: [{ uuid: 847fdc96-4c4f-4015-b90f-a8f126d3ecd2 }]
+
+  # Internet exchange
+  - operation: GET /fabric/v4/exchangeServices/{exchangeServiceId}
+    body: { uuid: 01a0428c-5b8c-7d62-8b16-20487363af77 }
+  - operation: POST /fabric/v4/exchangeServices/search
+    body:
+      pagination: { offset: 0, limit: 100, total: 1 }
+      data: [{ uuid: 01a0428c-5b8c-7d62-8b16-20487363af77 }]
+
+  # LOA
+  - operation: GET /fabric/v4/loas/{loaId}
+    body: { uuid: c30a9284-b685-403e-bc0b-77e3d6070408 }
+  - operation: POST /fabric/v4/loas/search
+    body:
+      pagination: { offset: 0, limit: 100, total: 1 }
+      data: [{ uuid: c30a9284-b685-403e-bc0b-77e3d6070408 }]
+  # The test sends a name that is a literal string (it is not an f-string).
+  - operation: PATCH /fabric/v4/loas/{loaId}
+    body: { uuid: c30a9284-b685-403e-bc0b-77e3d6070408, name: "AccDep_{utils.get_random_vlan_number()}" }
+  - operation: POST /fabric/v4/loas/{loaId}/notes
+    status: 201
+    body: { uuid: a2ed6261-1c14-4896-b77b-f3f10fc99243, comments: note created by tests }
+  - operation: GET /fabric/v4/loas/{loaId}/notes
+    body:
+      pagination: { offset: 0, limit: 100, total: 1 }
+      data: [{ uuid: a2ed6261-1c14-4896-b77b-f3f10fc99243, comments: note created by tests }]
+  - operation: POST /fabric/v4/loas/{loaId}/actions
+    status: 202
+    body: { uuid: 13a7b3b2-c48e-4053-ab8d-0cfe19b90585, type: LOA_COPY_LINK }
+  - operation: POST /fabric/v4/loas/{loaId}/actions/search
+    body:
+      pagination: { offset: 0, limit: 100, total: 1 }
+      data: [{ uuid: 13a7b3b2-c48e-4053-ab8d-0cfe19b90585 }]
+  - operation: GET /fabric/v4/loas/{loaId}/actions/{actionId}
+    body: { uuid: 13a7b3b2-c48e-4053-ab8d-0cfe19b90585 }
+  - operation: GET /fabric/v4/loas/{loaId}/consumers
+    body: { pagination: { offset: 0, limit: 100, total: 0 }, data: [] }
+
+  # Optical metro connect
+  - operation: GET /fabric/v4/opticalConnects/{opticalConnectId}
+    body: { uuid: cd1eee2a-ec46-47f4-a313-d18e6d21fa88 }
+  - operation: POST /fabric/v4/opticalConnects/search
+    body:
+      pagination: { offset: 0, limit: 100, total: 1 }
+      data: [{ uuid: cd1eee2a-ec46-47f4-a313-d18e6d21fa88 }]
+

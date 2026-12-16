@@ -1,0 +1,90 @@
+name: Fabric integration tests (Folly)
+
+# Runs the Fabric integration tests against Folly (https://github.com/equinix-labs/folly),
+# a mock of the Equinix APIs. No credentials and no live API are needed.
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/folly-integration-tests.yaml"
+      - "equinix/services/fabricv4/**"
+      - "tests/**"
+      - "run_fabric_tests.sh"
+      - "pytest.ini"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: folly-integration-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FOLLY_URL: http://127.0.0.1:4010
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the SDK
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check out Folly
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: equinix-labs/folly
+          ref: 5352776dacbbefaeed2d767440bc30a399a12363
+          path: folly
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: folly/.nvmrc
+
+      - name: Install and build Folly
+        working-directory: folly
+        run: |
+          npm ci
+          npm run build
+
+      # The specs come from the Equinix API catalog. Folly needs the Fabric API and the token API.
+      - name: Download the API descriptions
+        working-directory: folly
+        run: node dist/cli.js sync --out specs --only fabricv4,accesstokenv1
+
+      - name: Start Folly
+        working-directory: folly
+        run: |
+          nohup node dist/cli.js serve --out specs --config "$GITHUB_WORKSPACE/tests/folly/folly.yaml" > "$RUNNER_TEMP/folly.log" 2>&1 &
+          curl --fail --silent --retry 30 --retry-delay 1 --retry-all-errors "$FOLLY_URL/__folly/health"
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      - name: Install SDK and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+          python -m pip install -r tests/requirements.txt
+
+      # The test suite loads env.json from the repo root. The file holds placeholder credentials and the Folly URL.
+      - name: Write test data
+        run: cp tests/folly/env.json env.json
+
+      # The Internet Access test needs a 201 from POST /internetAccessServices. The spec documents only 202, and Folly sends only documented codes.
+      - name: Run integration tests
+        run: ./run_fabric_tests.sh --ignore=tests/services/fabricv4/test_internet_access_api.py
+
+      - name: Upload reports and Folly log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: folly-test-reports
+          path: |
+            reports/
+            ${{ runner.temp }}/folly.log
+          if-no-files-found: warn
+          retention-days: 14
