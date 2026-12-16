@@ -7,7 +7,7 @@ Colo Access Point
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | [**ServiceProfileAccessPointCOLOType**](ServiceProfileAccessPointCOLOType.md) |  | 
-**uuid** | **str** |  | 
+**uuid** | **UUID** |  | 
 **location** | [**SimplifiedLocation**](SimplifiedLocation.md) |  | [optional] 
 **seller_region** | **str** |  | [optional] 
 **seller_region_description** | **str** |  | [optional] 

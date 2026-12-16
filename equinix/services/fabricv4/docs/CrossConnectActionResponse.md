@@ -7,7 +7,7 @@ Cross Connect Action Response.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Action URI. | [optional] [readonly] 
-**uuid** | **str** | Action Identifier. | [optional] [readonly] 
+**uuid** | **UUID** | Action Identifier. | [optional] [readonly] 
 **type** | [**CrossConnectActionType**](CrossConnectActionType.md) |  | [optional] [readonly] 
 **state** | [**CrossConnectActionState**](CrossConnectActionState.md) |  | [optional] [readonly] 
 **data** | [**CrossConnectActionResponseData**](CrossConnectActionResponseData.md) |  | [optional] [readonly] 

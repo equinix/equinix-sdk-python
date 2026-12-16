@@ -6,7 +6,7 @@ Current state of latest Routing Protocol change
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **str** | Current outcome of the change flow | [optional] 
+**status** | [**CloudRouterChangeStatus**](CloudRouterChangeStatus.md) |  | [optional] 
 **created_by** | **str** | Created by User Key | [optional] 
 **created_date_time** | **datetime** | Set when change flow starts | [optional] 
 **updated_by** | **str** | Updated by User Key | [optional] 

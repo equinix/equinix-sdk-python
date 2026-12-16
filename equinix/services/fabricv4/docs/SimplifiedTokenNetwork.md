@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | url to entity | [optional] 
-**uuid** | **str** | Network Identifier | [optional] 
+**uuid** | **UUID** | Network Identifier | [optional] 
 **type** | [**SimplifiedTokenNetworkType**](SimplifiedTokenNetworkType.md) |  | [optional] 
 **name** | **str** | Network Name | [optional] 
 **scope** | [**SimplifiedTokenNetworkScope**](SimplifiedTokenNetworkScope.md) |  | [optional] 

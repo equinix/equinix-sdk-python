@@ -15,9 +15,11 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.virtual_connection_side import VirtualConnectionSide
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class VirtualConnectionTimeServiceResponse(BaseModel):
     """
@@ -25,14 +27,15 @@ class VirtualConnectionTimeServiceResponse(BaseModel):
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Connection URI")
     type: Optional[StrictStr] = Field(default=None, description="Connection Type.")
-    uuid: Optional[StrictStr] = Field(default=None, description="Connection UUID.")
+    uuid: Optional[UUID] = Field(default=None, description="Connection UUID.")
     a_side: Optional[VirtualConnectionSide] = Field(default=None, alias="aSide")
     z_side: Optional[VirtualConnectionSide] = Field(default=None, alias="zSide")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["href", "type", "uuid", "aSide", "zSide"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +47,7 @@ class VirtualConnectionTimeServiceResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

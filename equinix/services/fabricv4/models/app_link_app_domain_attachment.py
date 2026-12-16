@@ -15,11 +15,13 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.app_domain_type import AppDomainType
 from equinix.services.fabricv4.models.app_link_attach_state import AppLinkAttachState
 from equinix.services.fabricv4.models.changelog import Changelog
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AppLinkAppDomainAttachment(BaseModel):
     """
@@ -27,7 +29,7 @@ class AppLinkAppDomainAttachment(BaseModel):
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Resource URI")
     type: Optional[AppDomainType] = AppDomainType.APP_DOMAIN
-    uuid: StrictStr = Field(description="Equinix-assigned access point identifier")
+    uuid: UUID = Field(description="Equinix-assigned access point identifier")
     name: Optional[StrictStr] = Field(default=None, description="Customer-provided App Domain name")
     attachment_status: Optional[AppLinkAttachState] = Field(default=None, alias="attachmentStatus")
     change_log: Optional[Changelog] = Field(default=None, alias="changeLog")
@@ -35,7 +37,8 @@ class AppLinkAppDomainAttachment(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "type", "uuid", "name", "attachmentStatus", "changeLog"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +50,7 @@ class AppLinkAppDomainAttachment(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

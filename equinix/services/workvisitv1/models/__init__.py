@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.workvisitv1.models.account import Account
 from equinix.services.workvisitv1.models.attachment import Attachment
@@ -33,3 +32,4 @@ from equinix.services.workvisitv1.models.service_detail_schedule import ServiceD
 from equinix.services.workvisitv1.models.time_zone_enum import TimeZoneEnum
 from equinix.services.workvisitv1.models.visitor import Visitor
 from equinix.services.workvisitv1.models.work_visit_request import WorkVisitRequest
+

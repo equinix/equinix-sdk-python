@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**connection** | **str** |  | [optional] 
+**connection** | **UUID** |  | [optional] 
 **equinix_peer_ips** | **List[str]** | Peering IP addresses in Version 6 (IPv6)  | [optional] 
 **equinix_vrrpip** | **str** | Virtual router group IP addresses in Version 6 (IPv6)  | [optional] 
 

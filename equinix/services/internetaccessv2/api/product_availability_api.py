@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Equinix Internet Access API
     Contact: api-support@equinix.com
@@ -7,6 +5,7 @@
 
     Do not edit the class manually.
 """  # noqa: E501
+
 
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt

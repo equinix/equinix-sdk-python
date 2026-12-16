@@ -6,7 +6,7 @@ IP Block Product configuration
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Either uuid or rest of attributes are required | [optional] 
+**uuid** | **UUID** | Either uuid or rest of attributes are required | [optional] 
 **type** | [**IpBlockType**](IpBlockType.md) |  | [optional] 
 **prefix_length** | **int** |  | [optional] 
 **location** | [**PriceLocation**](PriceLocation.md) |  | [optional] 

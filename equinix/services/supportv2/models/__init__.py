@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.supportv2.models.attachment import Attachment
 from equinix.services.supportv2.models.attachment_source import AttachmentSource
@@ -62,3 +61,4 @@ from equinix.services.supportv2.models.ticket_response import TicketResponse
 from equinix.services.supportv2.models.ticket_response_type import TicketResponseType
 from equinix.services.supportv2.models.type_of_the_contact import TypeOfTheContact
 from equinix.services.supportv2.models.unauthorized_error_inner import UnauthorizedErrorInner
+

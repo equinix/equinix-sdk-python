@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Service identifier | 
+**uuid** | **UUID** | Service identifier | 
 
 ## Example
 

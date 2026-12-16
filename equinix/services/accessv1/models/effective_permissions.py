@@ -20,6 +20,7 @@ from equinix.services.accessv1.models.effective_permissions_permissions_inner im
 from equinix.services.accessv1.models.list_grants_access_policy_id_parameter_one_of import ListGrantsAccessPolicyIdParameterOneOf
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class EffectivePermissions(BaseModel):
     """
@@ -36,6 +37,9 @@ class EffectivePermissions(BaseModel):
     @field_validator('principal_id')
     def principal_id_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^principal:([0-9a-zA-Z](?![^:]*-$)(?![^:]*--)[0-9a-zA-Z-]{0,35}:_?[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?:.{1,200}|service:[a-zA-Z][a-zA-Z0-9]{0,49}\/[a-zA-Z][a-zA-Z0-9]{0,49})$", value):
             raise ValueError(r"must validate the regular expression /^principal:([0-9a-zA-Z](?![^:]*-$)(?![^:]*--)[0-9a-zA-Z-]{0,35}:_?[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?:.{1,200}|service:[a-zA-Z][a-zA-Z0-9]{0,49}\/[a-zA-Z][a-zA-Z0-9]{0,49})$/")
         return value
@@ -43,6 +47,9 @@ class EffectivePermissions(BaseModel):
     @field_validator('project_id')
     def project_id_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^project:[0-9a-zA-Z](?![^:]*-$)(?![^:]*--)[0-9a-zA-Z-]{0,35}$", value):
             raise ValueError(r"must validate the regular expression /^project:[0-9a-zA-Z](?![^:]*-$)(?![^:]*--)[0-9a-zA-Z-]{0,35}$/")
         return value
@@ -50,12 +57,16 @@ class EffectivePermissions(BaseModel):
     @field_validator('service_id')
     def service_id_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^service:[a-zA-Z][a-zA-Z0-9]{0,49}\/[a-zA-Z][a-zA-Z0-9]{0,49}$", value):
             raise ValueError(r"must validate the regular expression /^service:[a-zA-Z][a-zA-Z0-9]{0,49}\/[a-zA-Z][a-zA-Z0-9]{0,49}$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -67,8 +78,7 @@ class EffectivePermissions(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -15,16 +15,18 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from uuid import UUID
 from equinix.services.fabricv4.models.simplified_location import SimplifiedLocation
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SimplifiedMetadataEntity(BaseModel):
     """
     Configuration details for port used at the access point.
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="url to entity")
-    uuid: Optional[StrictStr] = Field(default=None, description="Equinix assigned Identifier")
+    uuid: Optional[UUID] = Field(default=None, description="Equinix assigned Identifier")
     type: Optional[StrictStr] = Field(default=None, description="Type of Port")
     cvp_id: Optional[StrictInt] = Field(default=None, description="Customer virtual port Id", alias="cvpId")
     bandwidth: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Port Bandwidth")
@@ -37,7 +39,8 @@ class SimplifiedMetadataEntity(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "uuid", "type", "cvpId", "bandwidth", "portName", "encapsulationProtocolType", "accountName", "priority", "location"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +52,7 @@ class SimplifiedMetadataEntity(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

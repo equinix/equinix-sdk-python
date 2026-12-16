@@ -7,7 +7,7 @@ The scope this assignment applies to, usually a specific Project or Organization
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | 
-**type** | **str** | Type of object that defines the scope of a role assignment (e.g. PROJECT, ORGANIZATION). | 
+**type** | **str** | Type of object refered to by assignmentScope id | 
 **name** | **str** | Name of object refered to by assignmentScope id | [optional] 
 **parent** | [**RoleAssignmentAssignmentScopeParent**](RoleAssignmentAssignmentScopeParent.md) |  | [optional] 
 

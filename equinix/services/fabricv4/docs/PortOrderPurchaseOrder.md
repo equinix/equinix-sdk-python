@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **amount** | **str** | purchase order amount | [optional] 
 **start_date** | **str** |  | [optional] 
 **end_date** | **str** |  | [optional] 
-**attachment_id** | **str** |  | [optional] 
+**attachment_id** | **UUID** |  | [optional] 
 **selection_type** | [**PortOrderPurchaseOrderSelectionType**](PortOrderPurchaseOrderSelectionType.md) |  | [optional] 
 **type** | [**PortOrderPurchaseOrderType**](PortOrderPurchaseOrderType.md) |  | [optional] 
 

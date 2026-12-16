@@ -52,7 +52,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.PortsApi(api_client)
-    port_id = 'port_id_example' # str | Port UUID
+    port_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Port UUID
     bulk_physical_port = {"data":[{"type":"XF_PHYSICAL_PORT","demarcationPoint":{"ibx":"AM1","cabinetUniqueSpaceId":"AM1:02:032575:0105","cageUniqueSpaceId":"AM1:02:032575","patchPanel":"PP:0105:1260379","patchPanelPortA":"14","patchPanelPortB":"15","connectorType":"LC"},"account":{"accountNumber":17829},"order":{"purchaseOrder":{"number":"156576","amount":"10","startDate":"2018-06-11T22:25:52.206Z","endDate":"2018-07-11T22:25:52.206Z","type":"NEW"},"signature":{"signatory":"DELEGATE","delegate":{"firstName":"John","lastName":"Doe","email":"john.doe@company.com"}}},"notifications":[{"registeredUsers":["jaguarsuser-port-order"],"type":"NOTIFICATION"}]},{"type":"XF_PHYSICAL_PORT","account":{"accountNumber":17829},"demarcationPoint":{"ibx":"AM1","cabinetUniqueSpaceId":"AM1:02:032575:0105","cageUniqueSpaceId":"AM1:02:032575","patchPanel":"PP:0105:1260379","patchPanelPortA":"16","patchPanelPortB":"17","connectorType":"LC"},"order":{"purchaseOrder":{"number":"156576","amount":"10","startDate":"2018-06-11T22:25:52.206Z","endDate":"2018-07-11T22:25:52.206Z","type":"NEW"},"signature":{"signatory":"DELEGATE","delegate":{"firstName":"John","lastName":"Doe","email":"john.doe@company.com"}}},"notifications":[{"registeredUsers":["jaguarsuser-port-order"],"type":"NOTIFICATION"}]}]} # BulkPhysicalPort | 
 
     try:
@@ -71,7 +71,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **port_id** | **str**| Port UUID | 
+ **port_id** | **UUID**| Port UUID | 
  **bulk_physical_port** | [**BulkPhysicalPort**](BulkPhysicalPort.md)|  | 
 
 ### Return type
@@ -221,7 +221,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.PortsApi(api_client)
-    port_id = 'port_id_example' # str | Port UUID
+    port_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Port UUID
     dry_run = False # bool | option to verify that API calls will succeed (optional) (default to False)
 
     try:
@@ -240,7 +240,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **port_id** | **str**| Port UUID | 
+ **port_id** | **UUID**| Port UUID | 
  **dry_run** | **bool**| option to verify that API calls will succeed | [optional] [default to False]
 
 ### Return type
@@ -305,7 +305,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.PortsApi(api_client)
-    port_id = 'port_id_example' # str | Port UUID
+    port_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Port UUID
 
     try:
         # Get Port by ID
@@ -323,7 +323,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **port_id** | **str**| Port UUID | 
+ **port_id** | **UUID**| Port UUID | 
 
 ### Return type
 
@@ -468,7 +468,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.PortsApi(api_client)
-    port_uuid = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Port UUID
+    port_uuid = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Port UUID
     offset = 1 # int | offset (optional)
     limit = 10 # int | number of records to fetch (optional)
 
@@ -488,7 +488,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **port_uuid** | **str**| Port UUID | 
+ **port_uuid** | **UUID**| Port UUID | 
  **offset** | **int**| offset | [optional] 
  **limit** | **int**| number of records to fetch | [optional] 
 
@@ -636,7 +636,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.PortsApi(api_client)
-    port_id = 'port_id_example' # str | Port UUID
+    port_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Port UUID
     port_change_operation = [{"op":"replace","path":"/name","value":"1234-ibx-port"}] # List[PortChangeOperation] | 
     dry_run = False # bool | option to verify that API calls will succeed (optional) (default to False)
 
@@ -656,7 +656,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **port_id** | **str**| Port UUID | 
+ **port_id** | **UUID**| Port UUID | 
  **port_change_operation** | [**List[PortChangeOperation]**](PortChangeOperation.md)|  | 
  **dry_run** | **bool**| option to verify that API calls will succeed | [optional] [default to False]
 

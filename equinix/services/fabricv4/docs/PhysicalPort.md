@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **account** | [**SimplifiedAccount**](SimplifiedAccount.md) |  | [optional] 
 **interface_speed** | **int** | Physical Port Speed in Mbps | [optional] 
 **interface_type** | **str** | Physical Port Interface Type | [optional] 
-**uuid** | **str** | Equinix assigned response attribute for physical port identifier | [optional] 
+**uuid** | **UUID** | Equinix assigned response attribute for physical port identifier | [optional] 
 **tether** | [**PortTether**](PortTether.md) |  | [optional] 
 **demarcation_point** | [**PortDemarcationPoint**](PortDemarcationPoint.md) |  | [optional] 
 **notifications** | [**List[PortNotification]**](PortNotification.md) | Notification preferences | [optional] 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Environment action URI | [optional] [readonly] 
 **type** | [**EnvironmentActionTypeEnum**](EnvironmentActionTypeEnum.md) |  | [optional] 
-**uuid** | **str** | Equinix-assigned action identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned action identifier | [optional] 
 **state** | [**EnvironmentActionStateEnum**](EnvironmentActionStateEnum.md) |  | [optional] 
 **key_details** | [**ActivationKeyDetails**](ActivationKeyDetails.md) |  | [optional] 
 **change_log** | [**Changelog**](Changelog.md) |  | [optional] 

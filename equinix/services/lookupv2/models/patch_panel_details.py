@@ -22,6 +22,7 @@ from equinix.services.lookupv2.models.patch_panel_details_type import PatchPanel
 from equinix.services.lookupv2.models.user_port_details import UserPortDetails
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PatchPanelDetails(BaseModel):
     """
@@ -49,7 +50,8 @@ class PatchPanelDetails(BaseModel):
     __properties: ClassVar[List[str]] = ["patchPanelId", "ibx", "cageId", "cabinetId", "accountNumber", "accountName", "dedicatedMediaType", "preWired", "type", "ifcEnabled", "rackLocations", "installLocations", "installationRequired", "circuitAvailable", "availablePorts", "connectionServices", "usedPortsDetails", "provisioningType"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -61,8 +63,7 @@ class PatchPanelDetails(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

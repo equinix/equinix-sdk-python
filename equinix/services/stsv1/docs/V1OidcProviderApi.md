@@ -254,7 +254,7 @@ Name | Type | Description  | Notes
  **project_id** | **str**| Globally unique identifier of a project. Callers may URL encode this value. | 
  **include_suspended** | **bool**| When true, include suspended OIDC providers in the results. | [optional] 
  **page_token** | **str**| Opaque token identifying the page of results to retrieve. | [optional] 
- **page_size** | **int**| Maximum number of results to return per page. | [optional] 
+ **page_size** | [**int**](.md)| Maximum number of results to return per page. | [optional] 
 
 ### Return type
 

@@ -401,7 +401,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     api_instance = equinix.services.fabricv4.RouteFilterRulesApi(api_client)
     route_filter_id = '695a8471-6595-4ac6-a2f4-b3d96ed3a59d' # str | Route Filters Id
     route_filter_rule_id = '65b025ef-022b-4180-85cf-82cfc1ab655b' # str | Route  Filter  Rules Id
-    change_id = '6d500177-9404-41f2-99e8-2bf1a84d8db5' # str | Route Filter Rule Change UUID
+    change_id = UUID('6d500177-9404-41f2-99e8-2bf1a84d8db5') # UUID | Route Filter Rule Change UUID
 
     try:
         # Get Change By ID
@@ -421,7 +421,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **route_filter_id** | **str**| Route Filters Id | 
  **route_filter_rule_id** | **str**| Route  Filter  Rules Id | 
- **change_id** | **str**| Route Filter Rule Change UUID | 
+ **change_id** | **UUID**| Route Filter Rule Change UUID | 
 
 ### Return type
 

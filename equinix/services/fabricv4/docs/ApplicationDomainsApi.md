@@ -133,7 +133,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationDomainsApi(api_client)
-    app_domain_id = '20f3ef8e-d670-4236-86fa-bb0038adcfc3' # str | App Domain UUID
+    app_domain_id = UUID('20f3ef8e-d670-4236-86fa-bb0038adcfc3') # UUID | App Domain UUID
 
     try:
         # Delete Domain
@@ -151,7 +151,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_domain_id** | **str**| App Domain UUID | 
+ **app_domain_id** | **UUID**| App Domain UUID | 
 
 ### Return type
 
@@ -216,7 +216,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationDomainsApi(api_client)
-    app_domain_id = '20f3ef8e-d670-4236-86fa-bb0038adcfc3' # str | App Domain UUID
+    app_domain_id = UUID('20f3ef8e-d670-4236-86fa-bb0038adcfc3') # UUID | App Domain UUID
 
     try:
         # Get Domain
@@ -234,7 +234,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_domain_id** | **str**| App Domain UUID | 
+ **app_domain_id** | **UUID**| App Domain UUID | 
 
 ### Return type
 
@@ -301,7 +301,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationDomainsApi(api_client)
-    app_domain_id = '20f3ef8e-d670-4236-86fa-bb0038adcfc3' # str | App Domain UUID
+    app_domain_id = UUID('20f3ef8e-d670-4236-86fa-bb0038adcfc3') # UUID | App Domain UUID
     offset = 1 # int | offset (optional)
     limit = 10 # int | number of records to fetch (optional)
     state = [equinix.services.fabricv4.AppLinkState()] # List[AppLinkState] | Filter attached App Links by one or more lifecycle states. (optional)
@@ -324,7 +324,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_domain_id** | **str**| App Domain UUID | 
+ **app_domain_id** | **UUID**| App Domain UUID | 
  **offset** | **int**| offset | [optional] 
  **limit** | **int**| number of records to fetch | [optional] 
  **state** | [**List[AppLinkState]**](AppLinkState.md)| Filter attached App Links by one or more lifecycle states. | [optional] 
@@ -479,7 +479,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationDomainsApi(api_client)
-    app_domain_id = '20f3ef8e-d670-4236-86fa-bb0038adcfc3' # str | App Domain UUID
+    app_domain_id = UUID('20f3ef8e-d670-4236-86fa-bb0038adcfc3') # UUID | App Domain UUID
     app_domain_change_operation = [{"op":"replace","path":"/description","value":"Updated Atlassian Domain"}] # List[AppDomainChangeOperation] | 
 
     try:
@@ -498,7 +498,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_domain_id** | **str**| App Domain UUID | 
+ **app_domain_id** | **UUID**| App Domain UUID | 
  **app_domain_change_operation** | [**List[AppDomainChangeOperation]**](AppDomainChangeOperation.md)|  | 
 
 ### Return type

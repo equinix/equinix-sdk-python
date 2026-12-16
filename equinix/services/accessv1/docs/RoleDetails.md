@@ -6,7 +6,7 @@ A named set of Role Actions that can be granted to a principal.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**role_id** | **str** | Uniquely identifies an access policy within a project. | 
+**role_id** | **str** | Immutable UUID of this Role | 
 **name** | **str** |  | 
 **description** | **str** |  | 
 **assignment_scope_types** | **List[str]** | This Role may be assigned to a scope of any of these types. | 

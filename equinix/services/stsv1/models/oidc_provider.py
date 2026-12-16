@@ -20,6 +20,7 @@ from equinix.services.stsv1.models.oidc_provider_jwks import OIDCProviderJwks
 from equinix.services.stsv1.models.provider_status import ProviderStatus
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class OIDCProvider(BaseModel):
     """
@@ -32,7 +33,7 @@ class OIDCProvider(BaseModel):
     issuer_location: Annotated[str, Field(min_length=1, strict=True, max_length=2048)] = Field(description="The OIDC issuer location URL.", alias="issuerLocation")
     name: Annotated[str, Field(min_length=2, strict=True, max_length=100)] = Field(description="A human-friendly name for the identity provider.")
     created_at: Annotated[str, Field(strict=True)] = Field(description="A string timestamp indicating when the resource was created. Formatted like: \"2025-02-12T17:24:19.033772087Z\"", alias="createdAt")
-    issuer_uri: Annotated[str, Field(strict=True)] = Field(description="An OIDC Issuer URI", alias="issuerUri")
+    issuer_uri: Annotated[str, Field(strict=True)] = Field(description="The value of the `iss` claim as returned by this provider. Must be unique within the root project.", alias="issuerUri")
     rev: Annotated[str, Field(strict=True)] = Field(description="An opaque string that represents the revision of a given resource. Each time the resource is updated, this value   changes.")
     updated_by: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="A string indicating the principal who last invoked an operation to update the resource.", alias="updatedBy")
     status: ProviderStatus
@@ -45,6 +46,9 @@ class OIDCProvider(BaseModel):
     @field_validator('idp_id')
     def idp_id_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^idp:[a-zA-Z](?![^:]*-$)(?![^:]*--)[a-zA-Z0-9-]{0,49}$", value):
             raise ValueError(r"must validate the regular expression /^idp:[a-zA-Z](?![^:]*-$)(?![^:]*--)[a-zA-Z0-9-]{0,49}$/")
         return value
@@ -55,6 +59,9 @@ class OIDCProvider(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -62,6 +69,9 @@ class OIDCProvider(BaseModel):
     @field_validator('created_by')
     def created_by_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -69,6 +79,9 @@ class OIDCProvider(BaseModel):
     @field_validator('created_at')
     def created_at_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -76,6 +89,9 @@ class OIDCProvider(BaseModel):
     @field_validator('issuer_uri')
     def issuer_uri_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^https:\/\/[a-zA-Z0-9-.]+(:[1-9][0-9]{0,4})?((?:[-a-zA-Z0-9$_.+!*\'(),\/]|%[0-9a-fA-F]{2})+)?$", value):
             raise ValueError(r"must validate the regular expression /^https:\/\/[a-zA-Z0-9-.]+(:[1-9][0-9]{0,4})?((?:[-a-zA-Z0-9$_.+!*'(),\/]|%[0-9a-fA-F]{2})+)?$/")
         return value
@@ -83,6 +99,9 @@ class OIDCProvider(BaseModel):
     @field_validator('rev')
     def rev_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -93,12 +112,16 @@ class OIDCProvider(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -110,8 +133,7 @@ class OIDCProvider(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

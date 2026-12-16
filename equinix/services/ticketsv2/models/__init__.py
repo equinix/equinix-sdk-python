@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.ticketsv2.models.attachment import Attachment
 from equinix.services.ticketsv2.models.billing0010_xxxx import BILLING0010XXXX
@@ -50,3 +49,4 @@ from equinix.services.ticketsv2.models.tickets_create_contacts_inner import Tick
 from equinix.services.ticketsv2.models.tickets_details import TicketsDetails
 from equinix.services.ticketsv2.models.tickets_modify import TicketsModify
 from equinix.services.ticketsv2.models.tickets_status import TicketsStatus
+

@@ -15,11 +15,13 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.app_subscription_state import AppSubscriptionState
 from equinix.services.fabricv4.models.app_subscription_type import AppSubscriptionType
 from equinix.services.fabricv4.models.simplified_account import SimplifiedAccount
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AppServiceAttachedAppSubscription(BaseModel):
     """
@@ -27,14 +29,15 @@ class AppServiceAttachedAppSubscription(BaseModel):
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Resource URI")
     type: AppSubscriptionType
-    uuid: StrictStr = Field(description="Equinix-assigned access point identifier")
+    uuid: UUID = Field(description="Equinix-assigned access point identifier")
     state: AppSubscriptionState
     account: Optional[SimplifiedAccount] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["href", "type", "uuid", "state", "account"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +49,7 @@ class AppServiceAttachedAppSubscription(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

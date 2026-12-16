@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Route filter URI | [optional] 
 **type** | [**RouteFiltersBaseType**](RouteFiltersBaseType.md) |  | [optional] 
-**uuid** | **str** | Route filter identifier | [optional] 
+**uuid** | **UUID** | Route filter identifier | [optional] 
 **name** | **str** |  | [optional] 
 **description** | **str** | Customer-provided connection description | [optional] 
 **change** | [**RouteFiltersChange**](RouteFiltersChange.md) |  | [optional] 

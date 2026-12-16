@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **as_override_enabled** | **bool** | Enable AS number override | [optional] 
 **bfd** | [**RoutingProtocolBFD**](RoutingProtocolBFD.md) |  | [optional] 
 **href** | **str** | Routing Protocol URI | [optional] 
-**uuid** | **str** | Routing protocol identifier | [optional] 
+**uuid** | **UUID** | Routing protocol identifier | [optional] 
 **state** | [**RoutingProtocolBGPDataState**](RoutingProtocolBGPDataState.md) |  | [optional] 
 **operation** | [**RoutingProtocolOperation**](RoutingProtocolOperation.md) |  | [optional] 
 **change** | [**RoutingProtocolChange**](RoutingProtocolChange.md) |  | [optional] 

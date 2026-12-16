@@ -64,8 +64,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
-    app_domain_id = '20f3ef8e-d670-4236-86fa-bb0038adcfc3' # str | App Domain UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
+    app_domain_id = UUID('20f3ef8e-d670-4236-86fa-bb0038adcfc3') # UUID | App Domain UUID
 
     try:
         # Attach Domain to Link
@@ -83,8 +83,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
- **app_domain_id** | **str**| App Domain UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
+ **app_domain_id** | **UUID**| App Domain UUID | 
 
 ### Return type
 
@@ -150,8 +150,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
-    app_processor_id = '90ee425c-9988-454c-96d9-1128bc16350f' # str | App Processor UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
+    app_processor_id = UUID('90ee425c-9988-454c-96d9-1128bc16350f') # UUID | App Processor UUID
     app_link_attach_processor_request = {"config":"bW9kZWxfbGlzdDoKICAtIG1vZGVsX25hbWU6IGdwdC00bwogICA..."} # AppLinkAttachProcessorRequest | 
 
     try:
@@ -170,8 +170,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
- **app_processor_id** | **str**| App Processor UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
+ **app_processor_id** | **UUID**| App Processor UUID | 
  **app_link_attach_processor_request** | [**AppLinkAttachProcessorRequest**](AppLinkAttachProcessorRequest.md)|  | 
 
 ### Return type
@@ -239,8 +239,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
-    app_service_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | App Service UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
+    app_service_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | App Service UUID
     app_link_attach_service_request = {"geoScope":"GLOBAL","destinationIp":"10.10.1.110"} # AppLinkAttachServiceRequest | 
 
     try:
@@ -259,8 +259,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
- **app_service_id** | **str**| App Service UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
+ **app_service_id** | **UUID**| App Service UUID | 
  **app_link_attach_service_request** | [**AppLinkAttachServiceRequest**](AppLinkAttachServiceRequest.md)|  | 
 
 ### Return type
@@ -409,7 +409,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
 
     try:
         # Delete Link
@@ -427,7 +427,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
 
 ### Return type
 
@@ -492,8 +492,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
-    app_domain_id = '20f3ef8e-d670-4236-86fa-bb0038adcfc3' # str | App Domain UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
+    app_domain_id = UUID('20f3ef8e-d670-4236-86fa-bb0038adcfc3') # UUID | App Domain UUID
 
     try:
         # Detach Domain from Link
@@ -511,8 +511,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
- **app_domain_id** | **str**| App Domain UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
+ **app_domain_id** | **UUID**| App Domain UUID | 
 
 ### Return type
 
@@ -577,8 +577,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
-    app_processor_id = '90ee425c-9988-454c-96d9-1128bc16350f' # str | App Processor UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
+    app_processor_id = UUID('90ee425c-9988-454c-96d9-1128bc16350f') # UUID | App Processor UUID
 
     try:
         # Detach App Processor from App Link
@@ -596,8 +596,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
- **app_processor_id** | **str**| App Processor UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
+ **app_processor_id** | **UUID**| App Processor UUID | 
 
 ### Return type
 
@@ -662,8 +662,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
-    app_service_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | App Service UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
+    app_service_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | App Service UUID
 
     try:
         # Detach Service from Link
@@ -681,8 +681,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
- **app_service_id** | **str**| App Service UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
+ **app_service_id** | **UUID**| App Service UUID | 
 
 ### Return type
 
@@ -747,7 +747,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
 
     try:
         # Get Link
@@ -765,7 +765,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
 
 ### Return type
 
@@ -829,8 +829,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
-    app_domain_id = '20f3ef8e-d670-4236-86fa-bb0038adcfc3' # str | App Domain UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
+    app_domain_id = UUID('20f3ef8e-d670-4236-86fa-bb0038adcfc3') # UUID | App Domain UUID
 
     try:
         # Get Attached Domain for Link
@@ -848,8 +848,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
- **app_domain_id** | **str**| App Domain UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
+ **app_domain_id** | **UUID**| App Domain UUID | 
 
 ### Return type
 
@@ -916,7 +916,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
     offset = 1 # int | offset (optional)
     limit = 10 # int | number of records to fetch (optional)
     attachment_status = [equinix.services.fabricv4.AppLinkAttachState()] # List[AppLinkAttachState] | Filter attached App Domains by one or more attachment lifecycle states. (optional)
@@ -939,7 +939,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
  **offset** | **int**| offset | [optional] 
  **limit** | **int**| number of records to fetch | [optional] 
  **attachment_status** | [**List[AppLinkAttachState]**](AppLinkAttachState.md)| Filter attached App Domains by one or more attachment lifecycle states. | [optional] 
@@ -1009,8 +1009,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
-    app_processor_id = '90ee425c-9988-454c-96d9-1128bc16350f' # str | App Processor UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
+    app_processor_id = UUID('90ee425c-9988-454c-96d9-1128bc16350f') # UUID | App Processor UUID
 
     try:
         # Get attached App Processor for App Link
@@ -1028,8 +1028,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
- **app_processor_id** | **str**| App Processor UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
+ **app_processor_id** | **UUID**| App Processor UUID | 
 
 ### Return type
 
@@ -1096,7 +1096,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
     offset = 1 # int | offset (optional)
     limit = 10 # int | number of records to fetch (optional)
     attachment_status = [equinix.services.fabricv4.AppLinkAttachState()] # List[AppLinkAttachState] | Filter attached App Processors by one or more attachment lifecycle states. (optional)
@@ -1119,7 +1119,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
  **offset** | **int**| offset | [optional] 
  **limit** | **int**| number of records to fetch | [optional] 
  **attachment_status** | [**List[AppLinkAttachState]**](AppLinkAttachState.md)| Filter attached App Processors by one or more attachment lifecycle states. | [optional] 
@@ -1189,8 +1189,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
-    app_service_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | App Service UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
+    app_service_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | App Service UUID
 
     try:
         # Get Attached Service for Link
@@ -1208,8 +1208,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
- **app_service_id** | **str**| App Service UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
+ **app_service_id** | **UUID**| App Service UUID | 
 
 ### Return type
 
@@ -1276,7 +1276,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
     offset = 1 # int | offset (optional)
     limit = 10 # int | number of records to fetch (optional)
     attachment_status = [equinix.services.fabricv4.AppLinkAttachState()] # List[AppLinkAttachState] | Filter attached App Services by one or more attachment lifecycle states. (optional)
@@ -1299,7 +1299,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
  **offset** | **int**| offset | [optional] 
  **limit** | **int**| number of records to fetch | [optional] 
  **attachment_status** | [**List[AppLinkAttachState]**](AppLinkAttachState.md)| Filter attached App Services by one or more attachment lifecycle states. | [optional] 
@@ -1454,7 +1454,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
     app_link_attach_domain_search_request = {"filter":{"and":[{"property":"/attachmentStatus","operator":"=","values":["ATTACHED"]}]},"pagination":{"offset":0,"limit":20},"sort":[{"direction":"DESC","property":"/changeLog/createdDateTime"}]} # AppLinkAttachDomainSearchRequest | 
 
     try:
@@ -1473,7 +1473,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
  **app_link_attach_domain_search_request** | [**AppLinkAttachDomainSearchRequest**](AppLinkAttachDomainSearchRequest.md)|  | 
 
 ### Return type
@@ -1540,7 +1540,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
     app_link_attach_processor_search_request = {"filter":{"and":[{"property":"/attachmentStatus","operator":"=","values":["ATTACHED"]}]},"pagination":{"offset":0,"limit":20},"sort":[{"direction":"DESC","property":"/changeLog/createdDateTime"}]} # AppLinkAttachProcessorSearchRequest | 
 
     try:
@@ -1559,7 +1559,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
  **app_link_attach_processor_search_request** | [**AppLinkAttachProcessorSearchRequest**](AppLinkAttachProcessorSearchRequest.md)|  | 
 
 ### Return type
@@ -1626,7 +1626,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
     app_link_attach_service_search_request = {"filter":{"and":[{"property":"/attachmentStatus","operator":"=","values":["ATTACHED"]}]},"pagination":{"offset":0,"limit":20},"sort":[{"direction":"DESC","property":"/changeLog/createdDateTime"}]} # AppLinkAttachServiceSearchRequest | 
 
     try:
@@ -1645,7 +1645,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
  **app_link_attach_service_search_request** | [**AppLinkAttachServiceSearchRequest**](AppLinkAttachServiceSearchRequest.md)|  | 
 
 ### Return type
@@ -1712,7 +1712,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
     app_link_change_operation = [{"op":"replace","path":"/name","value":"Updated Atlassian App Link"}] # List[AppLinkChangeOperation] | 
 
     try:
@@ -1731,7 +1731,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
  **app_link_change_operation** | [**List[AppLinkChangeOperation]**](AppLinkChangeOperation.md)|  | 
 
 ### Return type
@@ -1799,8 +1799,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationLinksApi(api_client)
-    app_link_id = '23cd19ab-d3bb-478b-9f25-bd12a3af1914' # str | App Link UUID
-    app_service_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | App Service UUID
+    app_link_id = UUID('23cd19ab-d3bb-478b-9f25-bd12a3af1914') # UUID | App Link UUID
+    app_service_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | App Service UUID
     app_link_app_service_attachment_change_operation = [{"op":"replace","path":"/destinationIp","value":"10.10.1.120"}] # List[AppLinkAppServiceAttachmentChangeOperation] | 
 
     try:
@@ -1819,8 +1819,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_link_id** | **str**| App Link UUID | 
- **app_service_id** | **str**| App Service UUID | 
+ **app_link_id** | **UUID**| App Link UUID | 
+ **app_service_id** | **UUID**| App Service UUID | 
  **app_link_app_service_attachment_change_operation** | [**List[AppLinkAppServiceAttachmentChangeOperation]**](AppLinkAppServiceAttachmentChangeOperation.md)|  | 
 
 ### Return type

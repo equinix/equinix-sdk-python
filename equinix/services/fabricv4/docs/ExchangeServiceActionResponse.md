@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | [**ExchangeServiceActionRequestType**](ExchangeServiceActionRequestType.md) |  | 
 **href** | **str** | Internet Exchange Service Action URI | [optional] 
-**uuid** | **str** | Action identifier | [optional] 
+**uuid** | **UUID** | Action identifier | [optional] 
 **description** | **str** | Action description | [optional] 
 **state** | [**ExchangeServiceActionResponseAllOfState**](ExchangeServiceActionResponseAllOfState.md) |  | [optional] 
 **changelog** | [**PlatformChangelog**](PlatformChangelog.md) |  | [optional] 

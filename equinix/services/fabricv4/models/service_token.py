@@ -16,6 +16,7 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.changelog import Changelog
 from equinix.services.fabricv4.models.project import Project
 from equinix.services.fabricv4.models.service_token_connection import ServiceTokenConnection
@@ -25,6 +26,7 @@ from equinix.services.fabricv4.models.simplified_account import SimplifiedAccoun
 from equinix.services.fabricv4.models.simplified_notification import SimplifiedNotification
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ServiceToken(BaseModel):
     """
@@ -33,7 +35,7 @@ class ServiceToken(BaseModel):
     type: Optional[ServiceTokenType] = None
     href: Optional[StrictStr] = Field(default=None, description="An absolute URL that is the subject of the link's context.")
     expiry: Optional[StrictInt] = None
-    uuid: Optional[StrictStr] = Field(default=None, description="Equinix-assigned service token identifier")
+    uuid: Optional[UUID] = Field(default=None, description="Equinix-assigned service token identifier")
     issuer_side: Optional[StrictStr] = Field(default=None, description="information about token side", alias="issuerSide")
     name: Optional[StrictStr] = Field(default=None, description="Customer-provided service token name")
     description: Optional[StrictStr] = Field(default=None, description="Customer-provided service token description")
@@ -48,7 +50,8 @@ class ServiceToken(BaseModel):
     __properties: ClassVar[List[str]] = ["type", "href", "expiry", "uuid", "issuerSide", "name", "description", "expirationDateTime", "connection", "state", "notifications", "account", "changelog", "project"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -60,8 +63,7 @@ class ServiceToken(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

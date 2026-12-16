@@ -6,7 +6,7 @@ Attachment meta data
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**attachment_id** | **str** | Unique Identifier for the attachment | 
+**attachment_id** | **UUID** | Unique Identifier for the attachment | 
 **attachment_name** | **str** | File name of the attachment | 
 **attachment_type** | **str** | Extension of the document | 
 **attachment_size** | **float** | size of the attachment in bytes | 

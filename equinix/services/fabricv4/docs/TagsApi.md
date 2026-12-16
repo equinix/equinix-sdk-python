@@ -129,7 +129,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.TagsApi(api_client)
-    uuid = 'uuid_example' # str | UUID of the Tag
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | UUID of the Tag
 
     try:
         # Get Tag
@@ -147,7 +147,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **str**| UUID of the Tag | 
+ **uuid** | **UUID**| UUID of the Tag | 
 
 ### Return type
 

@@ -23,17 +23,17 @@ class SearchSimpleExpressionOperator(str, Enum):
     allowed enum values
     """
     EQUAL = '='
-    EXCLAMATION_EQUAL = '!='
+    NOT_EQUAL = '!='
     IN = 'IN'
     NOT_IN = 'NOT IN'
     LIKE = 'LIKE'
     ILIKE = 'ILIKE'
     BETWEEN = 'BETWEEN'
     GREATER_THAN = '>'
-    GREATER_THAN_EQUAL = '>='
+    GREATER_THAN_OR_EQUAL_TO = '>='
     LESS_THAN = '<'
-    LESS_THAN_EQUAL = '<='
-    TILDE_STAR = '~*'
+    LESS_THAN_OR_EQUAL_TO = '<='
+    CASE_INSENSITIVE_REGEX = '~*'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

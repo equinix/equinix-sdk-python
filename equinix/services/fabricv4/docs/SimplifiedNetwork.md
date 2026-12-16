@@ -7,7 +7,7 @@ Network specification
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Network URI | [optional] [readonly] 
-**uuid** | **str** | Equinix-assigned network identifier | 
+**uuid** | **UUID** | Equinix-assigned network identifier | 
 **name** | **str** | Customer-assigned network name | [optional] 
 **state** | [**NetworkState**](NetworkState.md) |  | [optional] 
 **account** | [**SimplifiedAccount**](SimplifiedAccount.md) |  | [optional] 

@@ -15,6 +15,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.changelog import Changelog
 from equinix.services.fabricv4.models.project import Project
 from equinix.services.fabricv4.models.simplified_account import SimplifiedAccount
@@ -23,13 +24,14 @@ from equinix.services.fabricv4.models.stream_state import StreamState
 from equinix.services.fabricv4.models.stream_type import StreamType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Stream(BaseModel):
     """
     Stream object
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Stream URI")
-    uuid: Optional[StrictStr] = Field(default=None, description="Equinix-assigned access point identifier")
+    uuid: Optional[UUID] = Field(default=None, description="Equinix-assigned access point identifier")
     type: Optional[StreamType] = None
     name: Optional[StrictStr] = Field(default=None, description="Customer-provided stream name")
     description: Optional[StrictStr] = Field(default=None, description="Customer-provided stream description")
@@ -45,7 +47,8 @@ class Stream(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "uuid", "type", "name", "description", "project", "account", "notifications", "state", "assetsCount", "streamSubscriptionsCount", "alertRulesCount", "changeLog"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,8 +60,7 @@ class Stream(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -74,7 +74,7 @@ with equinix.services.accessv1.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page_token** | **str**| Opaque token identifying the page of results to retrieve. | [optional] 
- **page_size** | **int**| Maximum number of results to return per page. | [optional] 
+ **page_size** | [**int**](.md)| Maximum number of results to return per page. | [optional] 
  **project_id** | **str**| Globally unique identifier of a project. Mutually exclusive with projectErn. | [optional] 
  **project_ern** | **str**| Equinix Resource Name of a project. Mutually exclusive with projectId. | [optional] 
 
@@ -168,7 +168,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **project_id** | **str**| Globally unique identifier of a project. Callers may URL encode this value. | 
  **page_token** | **str**| Opaque token identifying the page of results to retrieve. | [optional] 
- **page_size** | **int**| Maximum number of results to return per page. | [optional] 
+ **page_size** | [**int**](.md)| Maximum number of results to return per page. | [optional] 
  **project_ern** | **str**| Equinix Resource Name of a project. Mutually exclusive with projectId. | [optional] 
 
 ### Return type

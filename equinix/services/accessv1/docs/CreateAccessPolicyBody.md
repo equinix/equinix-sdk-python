@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **tags** | **Dict[str, str]** | Additional user-controlled data about this resource. | 
 **description** | **str** |  | [optional] 
 **permissions** | [**List[UserRectSetInner]**](UserRectSetInner.md) | A set of permissions, each of which may be an inline permission, a permission set reference,   or a foreign access policy reference. | 
-**intersect** | **object** | Entries must appear in both the &#x60;intersect&#x60; field and the &#x60;permissions&#x60; to be in the                 results from this permission object. | [optional] 
+**intersect** | [**List[UserRectSetInner]**](UserRectSetInner.md) | Entries must appear in both the &#x60;intersect&#x60; field and the &#x60;permissions&#x60; to be in the                 results from this permission object. | [optional] 
 **subtract** | [**List[InlinePermission]**](InlinePermission.md) | Entries in the &#x60;subtract&#x60; field are not included in the results from this permission                object. | [optional] 
 **access_policy_id** | **str** | Uniquely identifies an access policy within a project. | 
 **allow_bad_refs** | [**CreateAccessPolicyBodyAllowBadRefs**](CreateAccessPolicyBodyAllowBadRefs.md) |  | [optional] 

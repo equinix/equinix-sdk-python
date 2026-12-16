@@ -16,18 +16,20 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.network_change_operation import NetworkChangeOperation
 from equinix.services.fabricv4.models.network_change_status import NetworkChangeStatus
 from equinix.services.fabricv4.models.network_change_type import NetworkChangeType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class NetworkChange(BaseModel):
     """
     Current state of latest network change
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Network URI")
-    uuid: Optional[StrictStr] = Field(default=None, description="Uniquely identifies a change")
+    uuid: Optional[UUID] = Field(default=None, description="Uniquely identifies a change")
     type: Optional[NetworkChangeType] = None
     status: Optional[NetworkChangeStatus] = None
     created_date_time: Optional[datetime] = Field(default=None, description="Set when change flow starts", alias="createdDateTime")
@@ -37,7 +39,8 @@ class NetworkChange(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "uuid", "type", "status", "createdDateTime", "updatedDateTime", "data"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +52,7 @@ class NetworkChange(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

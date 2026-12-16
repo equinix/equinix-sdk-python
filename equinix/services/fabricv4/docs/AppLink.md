@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Resource URI | [optional] [readonly] 
 **type** | [**AppLinkType**](AppLinkType.md) |  | [default to AppLinkType.APP_LINK]
-**uuid** | **str** | Equinix-assigned access point identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned access point identifier | [optional] 
 **name** | **str** | Customer-provided App Link name | 
 **description** | **str** | Customer-provided App Link description | [optional] 
 **state** | [**AppLinkState**](AppLinkState.md) |  | [optional] 

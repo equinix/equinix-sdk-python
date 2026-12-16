@@ -16,9 +16,11 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.loa_note_details_type import LoaNoteDetailsType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class LoaNoteDetails(BaseModel):
     """
@@ -26,14 +28,15 @@ class LoaNoteDetails(BaseModel):
     """ # noqa: E501
     type: Optional[LoaNoteDetailsType] = None
     href: Optional[StrictStr] = Field(default=None, description="URI to note resource.")
-    uuid: Optional[StrictStr] = Field(default=None, description="Unique identifier of this note.")
+    uuid: Optional[UUID] = Field(default=None, description="Unique identifier of this note.")
     comments: Optional[StrictStr] = Field(default=None, description="Content of the note as submitted by the user.")
     created_date_time: Optional[datetime] = Field(default=None, description="Date and time when the note was created.", alias="createdDateTime")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["type", "href", "uuid", "comments", "createdDateTime"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +48,7 @@ class LoaNoteDetails(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -133,7 +133,7 @@ configuration = equinix.services.internetaccessv1.Configuration(
 with equinix.services.internetaccessv1.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.internetaccessv1.EIAServiceApi(api_client)
-    service_id = '919ac898-a4b9-4f9d-b684-aa09ddc65b1b' # str | Service identifier
+    service_id = UUID('919ac898-a4b9-4f9d-b684-aa09ddc65b1b') # UUID | Service identifier
     dry_run = true # bool | Setting this parameter to true will perform only request validation without actually deleting the service (optional)
 
     try:
@@ -152,7 +152,7 @@ with equinix.services.internetaccessv1.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_id** | **str**| Service identifier | 
+ **service_id** | **UUID**| Service identifier | 
  **dry_run** | **bool**| Setting this parameter to true will perform only request validation without actually deleting the service | [optional] 
 
 ### Return type
@@ -219,7 +219,7 @@ configuration = equinix.services.internetaccessv1.Configuration(
 with equinix.services.internetaccessv1.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.internetaccessv1.EIAServiceApi(api_client)
-    service_uuid = '919ac898-a4b9-4f9d-b684-aa09ddc65b1b' # str | Service identifier
+    service_uuid = UUID('919ac898-a4b9-4f9d-b684-aa09ddc65b1b') # UUID | Service identifier
 
     try:
         # Get Equinix Internet Access Service details
@@ -237,7 +237,7 @@ with equinix.services.internetaccessv1.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_uuid** | **str**| Service identifier | 
+ **service_uuid** | **UUID**| Service identifier | 
 
 ### Return type
 

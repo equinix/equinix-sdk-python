@@ -7,9 +7,9 @@ Virtual Device Point
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | [**ServiceProfileAccessPointVDType**](ServiceProfileAccessPointVDType.md) |  | 
-**uuid** | **str** |  | 
+**uuid** | **UUID** |  | 
 **location** | [**SimplifiedLocation**](SimplifiedLocation.md) |  | [optional] 
-**interface_uuid** | **str** |  | [optional] 
+**interface_uuid** | **UUID** |  | [optional] 
 
 ## Example
 

@@ -9,7 +9,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.internetaccessv2.models.a_side import ASide
 from equinix.services.internetaccessv2.models.a_side_service import ASideService
@@ -123,3 +122,4 @@ from equinix.services.internetaccessv2.models.sort import Sort
 from equinix.services.internetaccessv2.models.sort_direction import SortDirection
 from equinix.services.internetaccessv2.models.taggable import Taggable
 from equinix.services.internetaccessv2.models.use_case import UseCase
+

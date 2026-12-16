@@ -134,7 +134,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.PrecisionTimeServicesApi(api_client)
-    service_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Service UUID
+    service_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Service UUID
 
     try:
         # Delete Time Service by ID
@@ -152,7 +152,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_id** | **str**| Service UUID | 
+ **service_id** | **UUID**| Service UUID | 
 
 ### Return type
 
@@ -218,7 +218,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.PrecisionTimeServicesApi(api_client)
-    service_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Service UUID
+    service_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Service UUID
     precision_time_service_request = {"type":"NTP","name":"EPT-Standard-Service","connections":[{"uuid":"06dbb0e3-e55d-4090-8aff-fc5654abaad0"}],"package":{"code":"NTP_STANDARD"},"ipv4":{"primary":"192.168.0.2","secondary":"192.168.0.3","networkMask":"255.255.255.255","defaultGateway":"192.167.0.1"}} # PrecisionTimeServiceRequest | 
 
     try:
@@ -237,7 +237,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_id** | **str**| Service UUID | 
+ **service_id** | **UUID**| Service UUID | 
  **precision_time_service_request** | [**PrecisionTimeServiceRequest**](PrecisionTimeServiceRequest.md)|  | 
 
 ### Return type
@@ -304,7 +304,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.PrecisionTimeServicesApi(api_client)
-    service_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Service UUID
+    service_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Service UUID
 
     try:
         # Get Time Service by ID
@@ -322,7 +322,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_id** | **str**| Service UUID | 
+ **service_id** | **UUID**| Service UUID | 
 
 ### Return type
 
@@ -388,7 +388,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.PrecisionTimeServicesApi(api_client)
-    service_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Service UUID
+    service_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Service UUID
 
     try:
         # Get Connection Links
@@ -406,7 +406,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_id** | **str**| Service UUID | 
+ **service_id** | **UUID**| Service UUID | 
 
 ### Return type
 
@@ -555,7 +555,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.PrecisionTimeServicesApi(api_client)
-    service_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Service UUID
+    service_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Service UUID
     precision_time_change_operation = [{"op":"replace","path":"/name","value":"Updated-Service-Name"}] # List[PrecisionTimeChangeOperation] | 
 
     try:
@@ -574,7 +574,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_id** | **str**| Service UUID | 
+ **service_id** | **UUID**| Service UUID | 
  **precision_time_change_operation** | [**List[PrecisionTimeChangeOperation]**](PrecisionTimeChangeOperation.md)|  | 
 
 ### Return type

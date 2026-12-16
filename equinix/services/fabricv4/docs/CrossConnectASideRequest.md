@@ -6,7 +6,7 @@ A-Side connection details.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**demarcation_point** | [**CrossConnectASideRequestDemarcationPoint**](CrossConnectASideRequestDemarcationPoint.md) |  | [optional] 
+**demarcation_point** | [**CrossConnectDemarcationPoint**](CrossConnectDemarcationPoint.md) |  | [optional] 
 
 ## Example
 

@@ -7,7 +7,7 @@ Digital Letter of Authorization
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **token** | **str** | User-friendly Digital LOA document identifier. | [optional] 
-**uuid** | **str** | Digital LOA document identifier. | [optional] 
+**uuid** | **UUID** | Digital LOA document identifier. | [optional] 
 **state** | [**State**](State.md) |  | [optional] 
 **products** | [**List[Product]**](Product.md) | Specification of services that the given LOA document is valid for. | [optional] 
 **requestor** | [**Party**](Party.md) |  | [optional] 

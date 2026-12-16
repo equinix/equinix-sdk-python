@@ -18,18 +18,20 @@ from typing import Any, ClassVar, Dict, Optional
 from equinix.services.accessv1.models.create_role_assignment_input_assignment_scope_parent import CreateRoleAssignmentInputAssignmentScopeParent
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateRoleAssignmentInputAssignmentScope(BaseModel):
     """
     The scope this assignment applies to, usually a specific Project or Organization.
     """ # noqa: E501
     id: StrictStr
-    type: StrictStr = Field(description="Type of object that defines the scope of a role assignment (e.g. PROJECT, ORGANIZATION).")
+    type: StrictStr = Field(description="Type of object refered to by assignmentScope id; must be one of the types allowed by the Role")
     parent: Optional[CreateRoleAssignmentInputAssignmentScopeParent] = None
     __properties: ClassVar[List[str]] = ["id", "type", "parent"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -41,8 +43,7 @@ class CreateRoleAssignmentInputAssignmentScope(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

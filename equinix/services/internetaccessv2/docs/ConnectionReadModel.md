@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** |  | 
+**uuid** | **UUID** |  | 
 **href** | **str** | Connection URI | 
 **type** | [**ConnectionType**](ConnectionType.md) |  | [optional] 
 **a_side** | [**ASide**](ASide.md) |  | 

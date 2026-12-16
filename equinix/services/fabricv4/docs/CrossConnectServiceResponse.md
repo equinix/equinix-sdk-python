@@ -7,7 +7,7 @@ Service ordered alongside the Cross Connect.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Service URI. | [optional] [readonly] 
-**uuid** | **str** | Service Identifier. | [optional] [readonly] 
+**uuid** | **UUID** | Service Identifier. | [optional] [readonly] 
 **type** | [**CrossConnectServiceType**](CrossConnectServiceType.md) |  | [optional] [readonly] 
 **state** | [**CrossConnectServiceState**](CrossConnectServiceState.md) |  | [optional] [readonly] 
 **device** | [**PatchEquipmentResponse**](PatchEquipmentResponse.md) | Patch equipment device details. Returned for the XC_PATCH_EQUIPMENT service. | [optional] [readonly] 

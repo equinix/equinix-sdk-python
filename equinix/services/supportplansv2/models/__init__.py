@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.supportplansv2.models.assignment import Assignment
 from equinix.services.supportplansv2.models.assignment_status import AssignmentStatus
@@ -19,3 +18,4 @@ from equinix.services.supportplansv2.models.support_plan_response import Support
 from equinix.services.supportplansv2.models.supports import Supports
 from equinix.services.supportplansv2.models.supports_plan_frequency import SupportsPlanFrequency
 from equinix.services.supportplansv2.models.supports_status import SupportsStatus
+

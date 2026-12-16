@@ -130,7 +130,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.InternetAccessServicesApi(api_client)
-    uuid = 'uuid_example' # str | UUID of the EIA Service
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | UUID of the EIA Service
 
     try:
         # Delete Internet Access Service by ID
@@ -148,7 +148,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **str**| UUID of the EIA Service | 
+ **uuid** | **UUID**| UUID of the EIA Service | 
 
 ### Return type
 
@@ -210,7 +210,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.InternetAccessServicesApi(api_client)
-    uuid = 'uuid_example' # str | UUID of the EIA Service
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | UUID of the EIA Service
 
     try:
         # Get Internet Access Service by ID
@@ -228,7 +228,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **str**| UUID of the EIA Service | 
+ **uuid** | **UUID**| UUID of the EIA Service | 
 
 ### Return type
 
@@ -290,7 +290,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.InternetAccessServicesApi(api_client)
-    uuid = 'uuid_example' # str | UUID of the EIA Service
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | UUID of the EIA Service
     internet_access_patch_operation_update = [{"op":"add","path":"/routingProtocol/customerRoutes","value":{"ipBlock":{"uuid":"fd8c5042-b553-4d5e-a2ac-c73bf6d4fd92"}}},{"op":"remove","path":"/routingProtocol/customerRoutes[@.ipBlock.uuid=ad8c5042-b553-4d5e-a2ac-c73bf6d4fd91]"}] # List[InternetAccessPatchOperationUpdate] | 
 
     try:
@@ -309,7 +309,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **str**| UUID of the EIA Service | 
+ **uuid** | **UUID**| UUID of the EIA Service | 
  **internet_access_patch_operation_update** | [**List[InternetAccessPatchOperationUpdate]**](InternetAccessPatchOperationUpdate.md)|  | 
 
 ### Return type

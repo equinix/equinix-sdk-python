@@ -15,6 +15,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.app_subscription_change import AppSubscriptionChange
 from equinix.services.fabricv4.models.app_subscription_source import AppSubscriptionSource
 from equinix.services.fabricv4.models.app_subscription_state import AppSubscriptionState
@@ -24,6 +25,7 @@ from equinix.services.fabricv4.models.changelog import Changelog
 from equinix.services.fabricv4.models.project import Project
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AppSubscription(BaseModel):
     """
@@ -31,7 +33,7 @@ class AppSubscription(BaseModel):
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Resource URI")
     type: AppSubscriptionType
-    uuid: Optional[StrictStr] = Field(default=None, description="Equinix-assigned access point identifier")
+    uuid: Optional[UUID] = Field(default=None, description="Equinix-assigned access point identifier")
     source: AppSubscriptionSource
     target: AppSubscriptionTarget
     state: Optional[AppSubscriptionState] = None
@@ -42,7 +44,8 @@ class AppSubscription(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "type", "uuid", "source", "target", "state", "project", "changeLog", "change"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +57,7 @@ class AppSubscription(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

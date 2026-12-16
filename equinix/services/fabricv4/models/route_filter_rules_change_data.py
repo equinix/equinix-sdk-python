@@ -14,18 +14,20 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from equinix.services.fabricv4.models.cloud_router_change_status import CloudRouterChangeStatus
 from equinix.services.fabricv4.models.route_filter_rules_change_operation import RouteFilterRulesChangeOperation
 from equinix.services.fabricv4.models.route_filter_rules_change_type import RouteFilterRulesChangeType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RouteFilterRulesChangeData(BaseModel):
     """
     Current state of latest route filter rules change
     """ # noqa: E501
-    status: Optional[StrictStr] = Field(default=None, description="Current outcome of the change flow")
+    status: Optional[CloudRouterChangeStatus] = None
     created_by: Optional[StrictStr] = Field(default=None, description="Created by User Key", alias="createdBy")
     created_date_time: Optional[datetime] = Field(default=None, description="Set when change flow starts", alias="createdDateTime")
     updated_by: Optional[StrictStr] = Field(default=None, description="Updated by User Key", alias="updatedBy")
@@ -37,18 +39,9 @@ class RouteFilterRulesChangeData(BaseModel):
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["uuid", "type", "href"]
 
-    @field_validator('status')
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['COMPLETED', 'FAILED', 'REQUESTED']):
-            raise ValueError("must be one of enum values ('COMPLETED', 'FAILED', 'REQUESTED')")
-        return value
-
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -60,8 +53,7 @@ class RouteFilterRulesChangeData(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

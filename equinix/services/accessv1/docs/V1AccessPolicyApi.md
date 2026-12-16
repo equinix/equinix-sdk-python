@@ -700,7 +700,7 @@ Name | Type | Description  | Notes
  **project_id** | [**ListGrantsProjectIdParameter**](.md)| Globally unique identifier of a project. Callers may URL encode this value. Use &#x60;*&#x60; here to indicate that accessPolicyId is an ERN. | 
  **access_policy_id** | [**ListGrantsAccessPolicyIdParameter**](.md)|  Callers may URL encode this value. When passing an ERN, callers *must* URL encode this value. | 
  **page_token** | **str**| Opaque token identifying the page of results to retrieve. | [optional] 
- **page_size** | **int**| Maximum number of results to return per page. | [optional] 
+ **page_size** | [**int**](.md)| Maximum number of results to return per page. | [optional] 
 
 ### Return type
 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Resource URI | [optional] 
 **type** | [**AppLinkCloudRouterType**](AppLinkCloudRouterType.md) |  | [optional] 
-**uuid** | **str** | Cloud Router UUID | [optional] 
+**uuid** | **UUID** | Cloud Router UUID | [optional] 
 
 ## Example
 

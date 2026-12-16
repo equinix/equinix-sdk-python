@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Connection URI | [optional] 
 **type** | [**ConnectionType**](ConnectionType.md) |  | [optional] 
-**uuid** | **str** | Route Aggregation identifier | [optional] 
+**uuid** | **UUID** | Route Aggregation identifier | [optional] 
 **name** | **str** |  | [optional] 
 
 ## Example

@@ -46,7 +46,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.LogosApi(api_client)
-    logo = None # bytearray | Logo image file
+    logo = None # bytes | Logo image file
     name = 'name_example' # str | Name of the Logo
     description = 'description_example' # str | Description of the logo
     type = 'type_example' # str | Type of logo
@@ -67,7 +67,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **logo** | **bytearray**| Logo image file | 
+ **logo** | **bytes**| Logo image file | 
  **name** | **str**| Name of the Logo | 
  **description** | **str**| Description of the logo | 
  **type** | **str**| Type of logo | 
@@ -134,7 +134,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.LogosApi(api_client)
-    uuid = 'uuid_example' # str | UUID of the Logo
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | UUID of the Logo
 
     try:
         # Delete Logo
@@ -152,7 +152,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **str**| UUID of the Logo | 
+ **uuid** | **UUID**| UUID of the Logo | 
 
 ### Return type
 
@@ -180,7 +180,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_logo_by_uuid**
-> bytearray get_logo_by_uuid(uuid)
+> bytes get_logo_by_uuid(uuid)
 
 Get Logo
 
@@ -215,7 +215,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.LogosApi(api_client)
-    uuid = 'uuid_example' # str | UUID of the Logo
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | UUID of the Logo
 
     try:
         # Get Logo
@@ -233,11 +233,11 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **str**| UUID of the Logo | 
+ **uuid** | **UUID**| UUID of the Logo | 
 
 ### Return type
 
-**bytearray**
+**bytes**
 
 ### Authorization
 

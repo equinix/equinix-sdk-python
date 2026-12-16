@@ -15,6 +15,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.changelog import Changelog
 from equinix.services.fabricv4.models.link import Link
 from equinix.services.fabricv4.models.network_operation import NetworkOperation
@@ -26,13 +27,14 @@ from equinix.services.fabricv4.models.simplified_location import SimplifiedLocat
 from equinix.services.fabricv4.models.simplified_network_change import SimplifiedNetworkChange
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SimplifiedNetwork(BaseModel):
     """
     Network specification
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Network URI")
-    uuid: StrictStr = Field(description="Equinix-assigned network identifier")
+    uuid: UUID = Field(description="Equinix-assigned network identifier")
     name: Optional[StrictStr] = Field(default=None, description="Customer-assigned network name")
     state: Optional[NetworkState] = None
     account: Optional[SimplifiedAccount] = None
@@ -47,7 +49,8 @@ class SimplifiedNetwork(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "uuid", "name", "state", "account", "change", "operation", "changeLog", "links", "type", "scope", "location"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -59,8 +62,7 @@ class SimplifiedNetwork(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

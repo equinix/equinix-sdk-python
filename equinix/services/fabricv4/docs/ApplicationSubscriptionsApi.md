@@ -131,7 +131,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationSubscriptionsApi(api_client)
-    app_subscription_id = '20f3ef8e-d670-4236-86fa-bb0038adcfc3' # str | App Subscription UUID
+    app_subscription_id = UUID('20f3ef8e-d670-4236-86fa-bb0038adcfc3') # UUID | App Subscription UUID
 
     try:
         # Delete Subscription
@@ -149,7 +149,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_subscription_id** | **str**| App Subscription UUID | 
+ **app_subscription_id** | **UUID**| App Subscription UUID | 
 
 ### Return type
 
@@ -214,7 +214,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationSubscriptionsApi(api_client)
-    app_subscription_id = '20f3ef8e-d670-4236-86fa-bb0038adcfc3' # str | App Subscription UUID
+    app_subscription_id = UUID('20f3ef8e-d670-4236-86fa-bb0038adcfc3') # UUID | App Subscription UUID
 
     try:
         # Get Subscription
@@ -232,7 +232,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_subscription_id** | **str**| App Subscription UUID | 
+ **app_subscription_id** | **UUID**| App Subscription UUID | 
 
 ### Return type
 
@@ -381,7 +381,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationSubscriptionsApi(api_client)
-    app_subscription_id = '20f3ef8e-d670-4236-86fa-bb0038adcfc3' # str | App Subscription UUID
+    app_subscription_id = UUID('20f3ef8e-d670-4236-86fa-bb0038adcfc3') # UUID | App Subscription UUID
     app_subscription_change_operation = [{"op":"add","path":"/source/ipSubnets","value":["192.168.200.0/24"]}] # List[AppSubscriptionChangeOperation] | 
 
     try:
@@ -400,7 +400,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_subscription_id** | **str**| App Subscription UUID | 
+ **app_subscription_id** | **UUID**| App Subscription UUID | 
  **app_subscription_change_operation** | [**List[AppSubscriptionChangeOperation]**](AppSubscriptionChangeOperation.md)|  | 
 
 ### Return type

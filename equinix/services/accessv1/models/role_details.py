@@ -19,12 +19,13 @@ from typing_extensions import Annotated
 from equinix.services.accessv1.models.role_details_permissions_inner import RoleDetailsPermissionsInner
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RoleDetails(BaseModel):
     """
     A named set of Role Actions that can be granted to a principal.
     """ # noqa: E501
-    role_id: Annotated[str, Field(strict=True)] = Field(description="Uniquely identifies an access policy within a project.", alias="roleId")
+    role_id: Annotated[str, Field(strict=True)] = Field(description="Immutable UUID of this Role", alias="roleId")
     name: StrictStr
     description: Optional[StrictStr]
     assignment_scope_types: List[StrictStr] = Field(description="This Role may be assigned to a scope of any of these types.", alias="assignmentScopeTypes")
@@ -34,12 +35,16 @@ class RoleDetails(BaseModel):
     @field_validator('role_id')
     def role_id_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^role:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$", value):
             raise ValueError(r"must validate the regular expression /^role:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +56,7 @@ class RoleDetails(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

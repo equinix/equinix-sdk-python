@@ -6,7 +6,7 @@ Product interface
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Product identifier. | 
+**uuid** | **UUID** | Product identifier. | 
 **type** | [**ProductType**](ProductType.md) |  | 
 **cross_connect** | [**CrossConnect**](CrossConnect.md) |  | 
 

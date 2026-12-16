@@ -141,9 +141,9 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamsApi(api_client)
-    asset_id = '757400f8-d360-11e9-bb65-2a2ae2dbcce6' # str | asset UUID
+    asset_id = UUID('757400f8-d360-11e9-bb65-2a2ae2dbcce6') # UUID | asset UUID
     asset = equinix.services.fabricv4.Asset() # Asset | asset
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
 
     try:
         # Detach Asset
@@ -161,9 +161,9 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **asset_id** | **str**| asset UUID | 
+ **asset_id** | **UUID**| asset UUID | 
  **asset** | [**Asset**](.md)| asset | 
- **stream_id** | **str**| Stream UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
 
 ### Return type
 
@@ -228,7 +228,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamsApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
 
     try:
         # Delete Stream
@@ -246,7 +246,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
 
 ### Return type
 
@@ -311,8 +311,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamsApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
-    device_id = '8a9b7c6d-1e2f-4a3b-9c4d-5e6f7a8b9c0d' # str | Network Edge Device UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
+    device_id = UUID('8a9b7c6d-1e2f-4a3b-9c4d-5e6f7a8b9c0d') # UUID | Network Edge Device UUID
 
     try:
         # Detach Network Edge Device
@@ -330,8 +330,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
- **device_id** | **str**| Network Edge Device UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
+ **device_id** | **UUID**| Network Edge Device UUID | 
 
 ### Return type
 
@@ -397,9 +397,9 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamsApi(api_client)
-    asset_id = '757400f8-d360-11e9-bb65-2a2ae2dbcce6' # str | asset UUID
+    asset_id = UUID('757400f8-d360-11e9-bb65-2a2ae2dbcce6') # UUID | asset UUID
     asset = equinix.services.fabricv4.Asset() # Asset | asset
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
 
     try:
         # Get Asset
@@ -417,9 +417,9 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **asset_id** | **str**| asset UUID | 
+ **asset_id** | **UUID**| asset UUID | 
  **asset** | [**Asset**](.md)| asset | 
- **stream_id** | **str**| Stream UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
 
 ### Return type
 
@@ -484,7 +484,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamsApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
 
     try:
         # Get Stream
@@ -502,7 +502,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
 
 ### Return type
 
@@ -567,8 +567,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamsApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
-    device_id = '8a9b7c6d-1e2f-4a3b-9c4d-5e6f7a8b9c0d' # str | Network Edge Device UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
+    device_id = UUID('8a9b7c6d-1e2f-4a3b-9c4d-5e6f7a8b9c0d') # UUID | Network Edge Device UUID
 
     try:
         # Get Network Edge Device
@@ -586,8 +586,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
- **device_id** | **str**| Network Edge Device UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
+ **device_id** | **UUID**| Network Edge Device UUID | 
 
 ### Return type
 
@@ -905,9 +905,9 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamsApi(api_client)
-    asset_id = '757400f8-d360-11e9-bb65-2a2ae2dbcce6' # str | asset UUID
+    asset_id = UUID('757400f8-d360-11e9-bb65-2a2ae2dbcce6') # UUID | asset UUID
     asset = equinix.services.fabricv4.Asset() # Asset | asset
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
     stream_asset_put_request = {"metricsEnabled":false} # StreamAssetPutRequest | 
 
     try:
@@ -926,9 +926,9 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **asset_id** | **str**| asset UUID | 
+ **asset_id** | **UUID**| asset UUID | 
  **asset** | [**Asset**](.md)| asset | 
- **stream_id** | **str**| Stream UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
  **stream_asset_put_request** | [**StreamAssetPutRequest**](StreamAssetPutRequest.md)|  | 
 
 ### Return type
@@ -996,7 +996,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamsApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
     stream_put_request = {"name":"splunk1","description":"subscription 1"} # StreamPutRequest | 
 
     try:
@@ -1015,7 +1015,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
  **stream_put_request** | [**StreamPutRequest**](StreamPutRequest.md)|  | 
 
 ### Return type
@@ -1084,8 +1084,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamsApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
-    device_id = '8a9b7c6d-1e2f-4a3b-9c4d-5e6f7a8b9c0d' # str | Network Edge Device UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
+    device_id = UUID('8a9b7c6d-1e2f-4a3b-9c4d-5e6f7a8b9c0d') # UUID | Network Edge Device UUID
     stream_device_put_request = {"metricsEnabled":true,"interfaces":[{"id":3},{"id":5}]} # StreamDevicePutRequest | 
 
     try:
@@ -1104,8 +1104,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
- **device_id** | **str**| Network Edge Device UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
+ **device_id** | **UUID**| Network Edge Device UUID | 
  **stream_device_put_request** | [**StreamDevicePutRequest**](StreamDevicePutRequest.md)|  | 
 
 ### Return type

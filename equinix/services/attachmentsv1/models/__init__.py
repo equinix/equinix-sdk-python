@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.attachmentsv1.models.attachment import Attachment
 from equinix.services.attachmentsv1.models.create_attachment_purpose_parameter import CreateAttachmentPurposeParameter
@@ -19,3 +18,4 @@ from equinix.services.attachmentsv1.models.page import Page
 from equinix.services.attachmentsv1.models.records import Records
 from equinix.services.attachmentsv1.models.reference_link import ReferenceLink
 from equinix.services.attachmentsv1.models.status import Status
+

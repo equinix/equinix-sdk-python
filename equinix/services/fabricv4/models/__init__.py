@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.fabricv4.models.access_point import AccessPoint
 from equinix.services.fabricv4.models.access_point_role import AccessPointRole
@@ -370,7 +369,6 @@ from equinix.services.fabricv4.models.create_loa import CreateLoa
 from equinix.services.fabricv4.models.create_loa_note import CreateLoaNote
 from equinix.services.fabricv4.models.cross_connect_a_side_demarcation_point import CrossConnectASideDemarcationPoint
 from equinix.services.fabricv4.models.cross_connect_a_side_request import CrossConnectASideRequest
-from equinix.services.fabricv4.models.cross_connect_a_side_request_demarcation_point import CrossConnectASideRequestDemarcationPoint
 from equinix.services.fabricv4.models.cross_connect_a_side_response import CrossConnectASideResponse
 from equinix.services.fabricv4.models.cross_connect_account import CrossConnectAccount
 from equinix.services.fabricv4.models.cross_connect_action_attachment_response import CrossConnectActionAttachmentResponse
@@ -985,6 +983,7 @@ from equinix.services.fabricv4.models.routing_protocol_change_operation_op impor
 from equinix.services.fabricv4.models.routing_protocol_change_type import RoutingProtocolChangeType
 from equinix.services.fabricv4.models.routing_protocol_connection import RoutingProtocolConnection
 from equinix.services.fabricv4.models.routing_protocol_data import RoutingProtocolData
+from equinix.services.fabricv4.models.routing_protocol_data_type import RoutingProtocolDataType
 from equinix.services.fabricv4.models.routing_protocol_direct_data import RoutingProtocolDirectData
 from equinix.services.fabricv4.models.routing_protocol_direct_data_type import RoutingProtocolDirectDataType
 from equinix.services.fabricv4.models.routing_protocol_direct_type import RoutingProtocolDirectType
@@ -1221,3 +1220,4 @@ from equinix.services.fabricv4.models.virtual_port_price import VirtualPortPrice
 from equinix.services.fabricv4.models.virtual_port_redundancy import VirtualPortRedundancy
 from equinix.services.fabricv4.models.virtual_port_service_type import VirtualPortServiceType
 from equinix.services.fabricv4.models.virtual_port_type import VirtualPortType
+

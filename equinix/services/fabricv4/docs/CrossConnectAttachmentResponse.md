@@ -7,10 +7,10 @@ Document attached to a Cross Connect.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | URI to the attachment resource. | [optional] [readonly] 
-**uuid** | **str** | Attachment resource Identifier. | [optional] [readonly] 
+**uuid** | **UUID** | Attachment resource Identifier. | [optional] [readonly] 
 **type** | [**CrossConnectAttachmentResponseType**](CrossConnectAttachmentResponseType.md) |  | [optional] 
 **source** | [**CrossConnectAttachmentResponseSource**](CrossConnectAttachmentResponseSource.md) |  | [optional] 
-**attachment_id** | **str** | Attachment Identifier. | [optional] [readonly] 
+**attachment_id** | **UUID** | Attachment Identifier. | [optional] [readonly] 
 **download_href** | **str** | URI to download the attachment file content from the Equinix attachment service.  | [optional] [readonly] 
 **change_log** | [**CrossConnectChangelog**](CrossConnectChangelog.md) |  | [optional] 
 

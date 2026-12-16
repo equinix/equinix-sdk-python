@@ -6,7 +6,7 @@ Cloud Router  Product configuration
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Unique identifier assigned to the Cloud Router | [optional] 
+**uuid** | **UUID** | Unique identifier assigned to the Cloud Router | [optional] 
 **location** | [**PriceLocation**](PriceLocation.md) |  | [optional] 
 **package** | [**FabricCloudRouterPackages**](FabricCloudRouterPackages.md) |  | [optional] 
 

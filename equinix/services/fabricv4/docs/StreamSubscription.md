@@ -7,7 +7,7 @@ Stream Subscription object
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Stream Subscription URI | [optional] [readonly] 
-**uuid** | **str** | Equinix-assigned access point identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned access point identifier | [optional] 
 **type** | [**StreamSubscriptionType**](StreamSubscriptionType.md) |  | [optional] 
 **name** | **str** | Customer-provided subscription name | [optional] 
 **description** | **str** | Customer-provided subscription description | [optional] 

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Unique identifier assigned to the connection. Either the uuid or the remaining attributes must be supplied. | [optional] 
+**uuid** | **UUID** | Unique identifier assigned to the connection. Either the uuid or the remaining attributes must be supplied. | [optional] 
 **type** | [**ConnectionType**](ConnectionType.md) |  | 
 **a_side** | [**ASidePrice**](ASidePrice.md) |  | 
 

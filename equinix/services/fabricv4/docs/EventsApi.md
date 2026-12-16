@@ -47,7 +47,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.EventsApi(api_client)
-    cloud_event_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Cloud Event UUID
+    cloud_event_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Cloud Event UUID
 
     try:
         # Get Cloud Event
@@ -65,7 +65,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cloud_event_id** | **str**| Cloud Event UUID | 
+ **cloud_event_id** | **UUID**| Cloud Event UUID | 
 
 ### Return type
 
@@ -131,7 +131,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.EventsApi(api_client)
     asset = equinix.services.fabricv4.CloudEventAssetType() # CloudEventAssetType | asset
-    asset_id = '757400f8-d360-11e9-bb65-2a2ae2dbcce6' # str | asset UUID
+    asset_id = UUID('757400f8-d360-11e9-bb65-2a2ae2dbcce6') # UUID | asset UUID
     from_date_time = '2013-10-20T19:20:30+01:00' # datetime | Start date and time (optional)
     to_date_time = '2013-10-20T19:20:30+01:00' # datetime | End date and time (optional)
     offset = 0 # int | offset (optional) (default to 0)
@@ -154,7 +154,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **asset** | [**CloudEventAssetType**](.md)| asset | 
- **asset_id** | **str**| asset UUID | 
+ **asset_id** | **UUID**| asset UUID | 
  **from_date_time** | **datetime**| Start date and time | [optional] 
  **to_date_time** | **datetime**| End date and time | [optional] 
  **offset** | **int**| offset | [optional] [default to 0]

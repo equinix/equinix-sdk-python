@@ -7,7 +7,7 @@ Note that this note is responding to.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Parent note URI. | [optional] [readonly] 
-**uuid** | **str** | Parent note UUID. | 
+**uuid** | **UUID** | Parent note UUID. | 
 
 ## Example
 

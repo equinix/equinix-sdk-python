@@ -135,7 +135,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationServicesApi(api_client)
-    app_service_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | App Service UUID
+    app_service_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | App Service UUID
 
     try:
         # Delete Service
@@ -153,7 +153,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_service_id** | **str**| App Service UUID | 
+ **app_service_id** | **UUID**| App Service UUID | 
 
 ### Return type
 
@@ -218,7 +218,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationServicesApi(api_client)
-    app_service_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | App Service UUID
+    app_service_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | App Service UUID
 
     try:
         # Get Service
@@ -236,7 +236,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_service_id** | **str**| App Service UUID | 
+ **app_service_id** | **UUID**| App Service UUID | 
 
 ### Return type
 
@@ -303,7 +303,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationServicesApi(api_client)
-    app_service_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | App Service UUID
+    app_service_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | App Service UUID
     offset = 1 # int | offset (optional)
     limit = 10 # int | number of records to fetch (optional)
     state = [equinix.services.fabricv4.AppLinkState()] # List[AppLinkState] | Filter attached App Links by one or more lifecycle states. (optional)
@@ -326,7 +326,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_service_id** | **str**| App Service UUID | 
+ **app_service_id** | **UUID**| App Service UUID | 
  **offset** | **int**| offset | [optional] 
  **limit** | **int**| number of records to fetch | [optional] 
  **state** | [**List[AppLinkState]**](AppLinkState.md)| Filter attached App Links by one or more lifecycle states. | [optional] 
@@ -399,7 +399,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationServicesApi(api_client)
-    app_service_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | App Service UUID
+    app_service_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | App Service UUID
     offset = 1 # int | offset (optional)
     limit = 10 # int | number of records to fetch (optional)
     state = [equinix.services.fabricv4.AppSubscriptionState()] # List[AppSubscriptionState] | Filter attached App Subscriptions by one or more lifecycle states. (optional)
@@ -422,7 +422,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_service_id** | **str**| App Service UUID | 
+ **app_service_id** | **UUID**| App Service UUID | 
  **offset** | **int**| offset | [optional] 
  **limit** | **int**| number of records to fetch | [optional] 
  **state** | [**List[AppSubscriptionState]**](AppSubscriptionState.md)| Filter attached App Subscriptions by one or more lifecycle states. | [optional] 
@@ -577,7 +577,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationServicesApi(api_client)
-    app_service_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | App Service UUID
+    app_service_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | App Service UUID
     app_service_attached_app_subscription_search_request = equinix.services.fabricv4.AppServiceAttachedAppSubscriptionSearchRequest() # AppServiceAttachedAppSubscriptionSearchRequest | 
 
     try:
@@ -596,7 +596,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_service_id** | **str**| App Service UUID | 
+ **app_service_id** | **UUID**| App Service UUID | 
  **app_service_attached_app_subscription_search_request** | [**AppServiceAttachedAppSubscriptionSearchRequest**](AppServiceAttachedAppSubscriptionSearchRequest.md)|  | 
 
 ### Return type
@@ -663,7 +663,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationServicesApi(api_client)
-    app_service_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | App Service UUID
+    app_service_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | App Service UUID
     app_service_change_operation = [{"op":"replace","path":"/name","value":"Updated Atlassian App Service"}] # List[AppServiceChangeOperation] | 
 
     try:
@@ -682,7 +682,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_service_id** | **str**| App Service UUID | 
+ **app_service_id** | **UUID**| App Service UUID | 
  **app_service_change_operation** | [**List[AppServiceChangeOperation]**](AppServiceChangeOperation.md)|  | 
 
 ### Return type

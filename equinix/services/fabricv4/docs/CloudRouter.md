@@ -7,7 +7,7 @@ Fabric Cloud Router object
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Cloud Routers URI | [optional] [readonly] 
-**uuid** | **str** | Equinix-assigned access point identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned access point identifier | [optional] 
 **name** | **str** | Customer-provided Cloud Router name | [optional] 
 **state** | [**CloudRouterAccessPointState**](CloudRouterAccessPointState.md) |  | [optional] 
 **equinix_asn** | **int** | Equinix ASN | [optional] 

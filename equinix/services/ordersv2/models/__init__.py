@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.ordersv2.models.attachment import Attachment
 from equinix.services.ordersv2.models.cancel_request import CancelRequest
@@ -42,3 +41,4 @@ from equinix.services.ordersv2.models.product_additional_info_inner import Produ
 from equinix.services.ordersv2.models.purchase_order import PurchaseOrder
 from equinix.services.ordersv2.models.purchase_order_type import PurchaseOrderType
 from equinix.services.ordersv2.models.timezonelist import TIMEZONELIST
+

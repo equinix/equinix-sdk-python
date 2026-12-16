@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**attachment_id** | **str** |  | [optional] 
+**attachment_id** | **UUID** |  | [optional] 
 
 ## Example
 

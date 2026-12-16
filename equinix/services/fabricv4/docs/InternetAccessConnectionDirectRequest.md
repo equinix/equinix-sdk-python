@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Unique identifier for the connection | 
+**uuid** | **UUID** | Unique identifier for the connection | 
 **peering_ipv4** | [**InternetAccessPeeringIpv4Request**](InternetAccessPeeringIpv4Request.md) |  | [optional] 
 **peering_ipv6** | [**InternetAccessPeeringIpv6Request**](InternetAccessPeeringIpv6Request.md) |  | [optional] 
 

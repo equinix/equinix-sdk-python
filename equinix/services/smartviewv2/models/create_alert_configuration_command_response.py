@@ -13,21 +13,24 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateAlertConfigurationCommandResponse(BaseModel):
     """
     Response returned after successfully creating a power alert configuration
     """ # noqa: E501
-    alert_configuration_uid: Optional[StrictStr] = Field(default=None, description="Unique identifier of the newly created power alert configuration", alias="alertConfigurationUid")
+    alert_configuration_uid: Optional[UUID] = Field(default=None, description="Unique identifier of the newly created power alert configuration", alias="alertConfigurationUid")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["alertConfigurationUid"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -39,8 +42,7 @@ class CreateAlertConfigurationCommandResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

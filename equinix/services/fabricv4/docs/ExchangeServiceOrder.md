@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **order_number** | **str** | Equinix order reference number. | [optional] 
 **order_line_item_number** | **str** | Order Reference Number for Sales Assisted Order | [optional] [readonly] 
 **domain_order_number** | **str** | product domain Order Number for Sales Assisted Order | [optional] [readonly] 
-**uuid** | **str** | Equinix-assigned order identifier, this is a derived response attribute | [optional] [readonly] 
+**uuid** | **UUID** | Equinix-assigned order identifier, this is a derived response attribute | [optional] [readonly] 
 
 ## Example
 

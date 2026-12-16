@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.basv2.models.account_status import AccountStatus
 from equinix.services.basv2.models.billing_account import BillingAccount
@@ -17,3 +16,4 @@ from equinix.services.basv2.models.error_model import ErrorModel
 from equinix.services.basv2.models.search_request import SearchRequest
 from equinix.services.basv2.models.search_response import SearchResponse
 from equinix.services.basv2.models.search_response_pagination import SearchResponsePagination
+

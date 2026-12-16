@@ -16,6 +16,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from equinix.services.internetaccessv1.models.account import Account
 from equinix.services.internetaccessv1.models.change import Change
 from equinix.services.internetaccessv1.models.change_log import ChangeLog
@@ -30,13 +31,14 @@ from equinix.services.internetaccessv1.models.service_type import ServiceType
 from equinix.services.internetaccessv1.models.service_use_case import ServiceUseCase
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ServiceDetailsResponse(BaseModel):
     """
     ServiceDetailsResponse
     """ # noqa: E501
     href: StrictStr = Field(description="Internet access URI")
-    uuid: StrictStr = Field(description="Equinix-assigned internet access identifier")
+    uuid: UUID = Field(description="Equinix-assigned internet access identifier")
     type: ServiceType
     name: StrictStr = Field(description="Name of the service This name should only contain spaces, the characters \"_\", \"-\", letters or numbers. The name cannot start or end with a \"-\". This name can have only maximum of 24 characters ")
     description: Optional[StrictStr] = Field(default=None, description="Description of the service")
@@ -58,7 +60,8 @@ class ServiceDetailsResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "uuid", "type", "name", "description", "bandwidth", "billing", "state", "draft", "useCase", "change", "changeLog", "connections", "routingProtocols", "account", "project", "order", "tags", "links"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -70,8 +73,7 @@ class ServiceDetailsResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

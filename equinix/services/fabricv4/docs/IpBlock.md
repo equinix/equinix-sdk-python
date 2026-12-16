@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Unique identifier for the IP Block | 
+**uuid** | **UUID** | Unique identifier for the IP Block | 
 **href** | **str** | Resource URL path for the IP Block | 
 **type** | [**TypeOfIpBlockProduct**](TypeOfIpBlockProduct.md) |  | 
 **state** | [**IpBlockState**](IpBlockState.md) |  | 

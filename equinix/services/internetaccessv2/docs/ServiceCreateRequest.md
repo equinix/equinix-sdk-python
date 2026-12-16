@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **name** | **str** |  | [optional] 
 **description** | **str** |  | [optional] 
 **type** | [**ServiceType**](ServiceType.md) |  | 
-**connections** | **List[str]** | Collection of service connections uuids | 
+**connections** | **List[UUID]** | Collection of service connections uuids | 
 **routing_protocol** | [**RoutingProtocolRequest**](RoutingProtocolRequest.md) |  | 
 **order** | [**ServiceOrder**](ServiceOrder.md) |  | [optional] 
 

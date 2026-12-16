@@ -15,6 +15,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.internetaccessv1.models.contact import Contact
 from equinix.services.internetaccessv1.models.link import Link
 from equinix.services.internetaccessv1.models.order_change_log import OrderChangeLog
@@ -24,13 +25,14 @@ from equinix.services.internetaccessv1.models.order_state import OrderState
 from equinix.services.internetaccessv1.models.order_type import OrderType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class OrderDetails(BaseModel):
     """
     OrderDetails
     """ # noqa: E501
     href: StrictStr
-    uuid: StrictStr
+    uuid: UUID
     type: Optional[OrderType] = None
     contacts: Optional[List[Contact]] = None
     draft: Optional[StrictBool] = False
@@ -46,7 +48,8 @@ class OrderDetails(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "uuid", "type", "contacts", "draft", "links", "purchaseOrder", "referenceNumber", "signature", "state", "changeLog", "tags", "number"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,8 +61,7 @@ class OrderDetails(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

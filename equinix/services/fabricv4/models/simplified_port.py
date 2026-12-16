@@ -16,6 +16,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from equinix.services.fabricv4.models.package import Package
 from equinix.services.fabricv4.models.physical_port import PhysicalPort
 from equinix.services.fabricv4.models.port_additional_info import PortAdditionalInfo
@@ -36,6 +37,7 @@ from equinix.services.fabricv4.models.simplified_location import SimplifiedLocat
 from equinix.services.fabricv4.models.simplified_port_service_type import SimplifiedPortServiceType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SimplifiedPort(BaseModel):
     """
@@ -44,7 +46,7 @@ class SimplifiedPort(BaseModel):
     href: Optional[StrictStr] = Field(default=None, description="Equinix assigned response attribute for an absolute URL that is the subject of the link's context.")
     type: Optional[PortType] = None
     id: Optional[StrictInt] = Field(default=None, description="Equinix assigned response attribute for Port Id")
-    uuid: Optional[StrictStr] = Field(default=None, description="Equinix assigned response attribute for  port identifier")
+    uuid: Optional[UUID] = Field(default=None, description="Equinix assigned response attribute for  port identifier")
     name: Optional[StrictStr] = Field(default=None, description="Equinix assigned response attribute for Port name")
     description: Optional[StrictStr] = Field(default=None, description="Equinix assigned response attribute for Port description")
     physical_ports_speed: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Physical Ports Speed in Mbps", alias="physicalPortsSpeed")
@@ -75,7 +77,8 @@ class SimplifiedPort(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "type", "id", "uuid", "name", "description", "physicalPortsSpeed", "connectionsCount", "project", "state", "operation", "account", "serviceType", "serviceCode", "bandwidth", "availableBandwidth", "usedBandwidth", "location", "device", "interface", "tether", "demarcationPoint", "redundancy", "encapsulation", "lagEnabled", "package", "settings", "physicalPortQuantity", "additionalInfo", "physicalPorts"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -87,8 +90,7 @@ class SimplifiedPort(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

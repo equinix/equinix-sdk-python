@@ -6,7 +6,7 @@ Request payload for updating an existing power alert configuration
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**alert_configuration_uid** | **str** | Unique identifier of the power alert configuration to update | 
+**alert_configuration_uid** | **UUID** | Unique identifier of the power alert configuration to update | 
 **state** | [**UpdateAlertConfigurationCommandState**](UpdateAlertConfigurationCommandState.md) |  | [optional] 
 **condition** | [**PowerAlertCondition**](PowerAlertCondition.md) |  | [optional] 
 **recipients** | [**List[PowerAlertRecipient]**](PowerAlertRecipient.md) | Updated list of recipients | [optional] 

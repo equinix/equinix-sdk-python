@@ -17,18 +17,20 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from equinix.services.internetaccessv2.models.ip_block_addressing_plans import IpBlockAddressingPlans
 from equinix.services.internetaccessv2.models.ip_block_questions import IpBlockQuestions
 from equinix.services.internetaccessv2.models.ip_block_read_model_type import IpBlockReadModelType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class IpBlockReadModelIpv4(BaseModel):
     """
     IpBlockReadModelIpv4
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Ip block URI")
-    uuid: Optional[StrictStr] = None
+    uuid: Optional[UUID] = None
     type: IpBlockReadModelType
     prefix: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Subnet prefix")
     prefix_length: Optional[Annotated[int, Field(le=32, strict=True, ge=1)]] = Field(default=None, description="Determines the size of ip subnet", alias="prefixLength")
@@ -43,12 +45,16 @@ class IpBlockReadModelIpv4(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(?:\/[0-2]*\d{1}|\/3[0-2]){1}$", value):
             raise ValueError(r"must validate the regular expression /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(?:\/[0-2]*\d{1}|\/3[0-2]){1}$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -60,8 +66,7 @@ class IpBlockReadModelIpv4(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

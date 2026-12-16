@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Routing protocol URI | [optional] 
-**uuid** | **str** | Routing protocol identifier | [optional] 
+**uuid** | **UUID** | Routing protocol identifier | [optional] 
 **type** | [**RoutingProtocolType**](RoutingProtocolType.md) |  | 
 **name** | **str** | Name of the routing protocol instance. | 
 **description** | **str** | Description of the routing protocol instance | [optional] 

@@ -7,7 +7,7 @@ Virtual Device AccessPoint Information
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Virtual Device URI | [optional] [readonly] 
-**uuid** | **str** | Equinix-assigned Virtual Device identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned Virtual Device identifier | [optional] 
 **name** | **str** | Customer-assigned Virtual Device name | [optional] 
 **type** | [**VirtualDeviceType**](VirtualDeviceType.md) |  | [optional] 
 **account** | [**SimplifiedAccount**](SimplifiedAccount.md) |  | [optional] 

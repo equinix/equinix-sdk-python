@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **str** | Connection type IX_VC | [optional] 
 **href** | **str** | URI | [optional] 
-**uuid** | **str** | uuid | [optional] 
+**uuid** | **UUID** | uuid | [optional] 
 
 ## Example
 

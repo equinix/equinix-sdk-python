@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Ip block URI | 
-**uuid** | **str** |  | 
+**uuid** | **UUID** |  | 
 
 ## Example
 

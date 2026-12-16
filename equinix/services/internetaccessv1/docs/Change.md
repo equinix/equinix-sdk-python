@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** |  | 
-**uuid** | **str** |  | 
+**uuid** | **UUID** |  | 
 **type** | [**ChangeType**](ChangeType.md) |  | 
 
 ## Example

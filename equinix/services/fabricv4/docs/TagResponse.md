@@ -7,7 +7,7 @@ Equinix Fabric Tag Response Object
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** |  | [optional] 
-**uuid** | **str** |  | [optional] 
+**uuid** | **UUID** |  | [optional] 
 **type** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 
 **display_name** | **str** |  | [optional] 

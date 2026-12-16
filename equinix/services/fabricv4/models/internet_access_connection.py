@@ -15,24 +15,27 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.internet_access_peering_ipv4 import InternetAccessPeeringIpv4
 from equinix.services.fabricv4.models.internet_access_peering_ipv6 import InternetAccessPeeringIpv6
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class InternetAccessConnection(BaseModel):
     """
     InternetAccessConnection
     """ # noqa: E501
     href: StrictStr = Field(description="URI of the connection")
-    uuid: StrictStr = Field(description="Unique identifier for the connection")
+    uuid: UUID = Field(description="Unique identifier for the connection")
     peering_ipv4: Optional[InternetAccessPeeringIpv4] = Field(default=None, alias="peeringIpv4")
     peering_ipv6: Optional[InternetAccessPeeringIpv6] = Field(default=None, alias="peeringIpv6")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["href", "uuid", "peeringIpv4", "peeringIpv6"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +47,7 @@ class InternetAccessConnection(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

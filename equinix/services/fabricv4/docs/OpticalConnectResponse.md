@@ -7,7 +7,7 @@ Optical Metro Connect connection with its current state and the resolved        
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | URI of this Optical Connect resource. | [optional] [readonly] 
-**uuid** | **str** | Unique identifier of this Optical Connect. | [optional] [readonly] 
+**uuid** | **UUID** | Unique identifier of this Optical Connect. | [optional] [readonly] 
 **type** | [**OpticalConnectResponseType**](OpticalConnectResponseType.md) |  | [optional] 
 **name** | **str** | Equinix-assigned name, derived from the account number and the two IBX locations.  | [optional] [readonly] 
 **state** | [**OpticalConnectState**](OpticalConnectState.md) |  | [optional] 

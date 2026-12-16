@@ -135,7 +135,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ServiceTokensApi(api_client)
-    service_token_id = 'service_token_id_example' # str | Service Token UUID
+    service_token_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Service Token UUID
     service_token_action_request = {"type":"RESEND_EMAIL_NOTIFICATION"} # ServiceTokenActionRequest | 
 
     try:
@@ -154,7 +154,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_token_id** | **str**| Service Token UUID | 
+ **service_token_id** | **UUID**| Service Token UUID | 
  **service_token_action_request** | [**ServiceTokenActionRequest**](ServiceTokenActionRequest.md)|  | 
 
 ### Return type
@@ -219,7 +219,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ServiceTokensApi(api_client)
-    service_token_id = 'service_token_id_example' # str | Service Token UUID
+    service_token_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Service Token UUID
 
     try:
         # Delete Service Token by ID
@@ -237,7 +237,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_token_id** | **str**| Service Token UUID | 
+ **service_token_id** | **UUID**| Service Token UUID | 
 
 ### Return type
 
@@ -300,7 +300,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ServiceTokensApi(api_client)
-    service_token_id = 'service_token_id_example' # str | Service Token UUID
+    service_token_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Service Token UUID
 
     try:
         # Get Service Token by ID
@@ -318,7 +318,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_token_id** | **str**| Service Token UUID | 
+ **service_token_id** | **UUID**| Service Token UUID | 
 
 ### Return type
 
@@ -550,7 +550,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ServiceTokensApi(api_client)
-    service_token_id = 'service_token_id_example' # str | Service Token UUID
+    service_token_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Service Token UUID
     service_token_change_operation = [{"op":"replace","path":"/expirationDateTime","value":"2023-01-20T18:50:34.696Z"}] # List[ServiceTokenChangeOperation] | 
     dry_run = False # bool | option to verify that API calls will succeed (optional) (default to False)
 
@@ -570,7 +570,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_token_id** | **str**| Service Token UUID | 
+ **service_token_id** | **UUID**| Service Token UUID | 
  **service_token_change_operation** | [**List[ServiceTokenChangeOperation]**](ServiceTokenChangeOperation.md)|  | 
  **dry_run** | **bool**| option to verify that API calls will succeed | [optional] [default to False]
 

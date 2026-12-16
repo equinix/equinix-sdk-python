@@ -12,58 +12,113 @@
 
 __version__ = "0.23.0"
 
+# Define package exports
+__all__ = [
+    "TicketsApi",
+    "ApiResponse",
+    "ApiClient",
+    "Configuration",
+    "OpenApiException",
+    "ApiTypeError",
+    "ApiValueError",
+    "ApiKeyError",
+    "ApiAttributeError",
+    "ApiException",
+    "Attachment",
+    "BILLING0010XXXX",
+    "COMMONREQUESTCODE00000008",
+    "COMMONREQUESTCODE00000008Availability",
+    "ContactRequestNonRegisteredUser",
+    "ContactRequestNonRegisteredUserType",
+    "ContactRequestRegisteredUser",
+    "ContactRequestRegisteredUserType",
+    "ContactRequestRegisteredUserUpdate",
+    "ContactRequestRegisteredUserUpdateType",
+    "Contacts",
+    "ContactsDetails",
+    "ContactsDetailsType",
+    "ContactsRequestDetails",
+    "ContactsRequestDetailsType",
+    "ContactsType",
+    "ENVIRONMENT0003XXXX",
+    "ErrorDetails",
+    "HARDWARE0004XXXX",
+    "LAYER10000XXXX",
+    "MANAGEDSERVICE0006XXXX",
+    "METROCONNECT0012XXXX",
+    "NETWORK0001XXXX",
+    "Note",
+    "NoteRequest",
+    "NoteType",
+    "POWER0002XXXX",
+    "Resolutions",
+    "SECURITY0005XXXX",
+    "SMARTKEY0008XXXX",
+    "SMARTVIEW0007XXXX",
+    "TIMEZONELIST",
+    "Tickets",
+    "TicketsCancel",
+    "TicketsCreate",
+    "TicketsCreateCode",
+    "TicketsCreateContactsInner",
+    "TicketsDetails",
+    "TicketsModify",
+    "TicketsStatus",
+]
+
 # import apis into sdk package
-from equinix.services.ticketsv2.api.tickets_api import TicketsApi
+from equinix.services.ticketsv2.api.tickets_api import TicketsApi as TicketsApi
 
 # import ApiClient
-from equinix.services.ticketsv2.api_response import ApiResponse
-from equinix.services.ticketsv2.api_client import ApiClient
-from equinix.services.ticketsv2.configuration import Configuration
-from equinix.services.ticketsv2.exceptions import OpenApiException
-from equinix.services.ticketsv2.exceptions import ApiTypeError
-from equinix.services.ticketsv2.exceptions import ApiValueError
-from equinix.services.ticketsv2.exceptions import ApiKeyError
-from equinix.services.ticketsv2.exceptions import ApiAttributeError
-from equinix.services.ticketsv2.exceptions import ApiException
+from equinix.services.ticketsv2.api_response import ApiResponse as ApiResponse
+from equinix.services.ticketsv2.api_client import ApiClient as ApiClient
+from equinix.services.ticketsv2.configuration import Configuration as Configuration
+from equinix.services.ticketsv2.exceptions import OpenApiException as OpenApiException
+from equinix.services.ticketsv2.exceptions import ApiTypeError as ApiTypeError
+from equinix.services.ticketsv2.exceptions import ApiValueError as ApiValueError
+from equinix.services.ticketsv2.exceptions import ApiKeyError as ApiKeyError
+from equinix.services.ticketsv2.exceptions import ApiAttributeError as ApiAttributeError
+from equinix.services.ticketsv2.exceptions import ApiException as ApiException
 
 # import models into sdk package
-from equinix.services.ticketsv2.models.attachment import Attachment
-from equinix.services.ticketsv2.models.billing0010_xxxx import BILLING0010XXXX
-from equinix.services.ticketsv2.models.commonrequestcode00000008 import COMMONREQUESTCODE00000008
-from equinix.services.ticketsv2.models.commonrequestcode00000008_availability import COMMONREQUESTCODE00000008Availability
-from equinix.services.ticketsv2.models.contact_request_non_registered_user import ContactRequestNonRegisteredUser
-from equinix.services.ticketsv2.models.contact_request_non_registered_user_type import ContactRequestNonRegisteredUserType
-from equinix.services.ticketsv2.models.contact_request_registered_user import ContactRequestRegisteredUser
-from equinix.services.ticketsv2.models.contact_request_registered_user_type import ContactRequestRegisteredUserType
-from equinix.services.ticketsv2.models.contact_request_registered_user_update import ContactRequestRegisteredUserUpdate
-from equinix.services.ticketsv2.models.contact_request_registered_user_update_type import ContactRequestRegisteredUserUpdateType
-from equinix.services.ticketsv2.models.contacts import Contacts
-from equinix.services.ticketsv2.models.contacts_details import ContactsDetails
-from equinix.services.ticketsv2.models.contacts_details_type import ContactsDetailsType
-from equinix.services.ticketsv2.models.contacts_request_details import ContactsRequestDetails
-from equinix.services.ticketsv2.models.contacts_request_details_type import ContactsRequestDetailsType
-from equinix.services.ticketsv2.models.contacts_type import ContactsType
-from equinix.services.ticketsv2.models.environment0003_xxxx import ENVIRONMENT0003XXXX
-from equinix.services.ticketsv2.models.error_details import ErrorDetails
-from equinix.services.ticketsv2.models.hardware0004_xxxx import HARDWARE0004XXXX
-from equinix.services.ticketsv2.models.layer10000_xxxx import LAYER10000XXXX
-from equinix.services.ticketsv2.models.managedservice0006_xxxx import MANAGEDSERVICE0006XXXX
-from equinix.services.ticketsv2.models.metroconnect0012_xxxx import METROCONNECT0012XXXX
-from equinix.services.ticketsv2.models.network0001_xxxx import NETWORK0001XXXX
-from equinix.services.ticketsv2.models.note import Note
-from equinix.services.ticketsv2.models.note_request import NoteRequest
-from equinix.services.ticketsv2.models.note_type import NoteType
-from equinix.services.ticketsv2.models.power0002_xxxx import POWER0002XXXX
-from equinix.services.ticketsv2.models.resolutions import Resolutions
-from equinix.services.ticketsv2.models.security0005_xxxx import SECURITY0005XXXX
-from equinix.services.ticketsv2.models.smartkey0008_xxxx import SMARTKEY0008XXXX
-from equinix.services.ticketsv2.models.smartview0007_xxxx import SMARTVIEW0007XXXX
-from equinix.services.ticketsv2.models.timezonelist import TIMEZONELIST
-from equinix.services.ticketsv2.models.tickets import Tickets
-from equinix.services.ticketsv2.models.tickets_cancel import TicketsCancel
-from equinix.services.ticketsv2.models.tickets_create import TicketsCreate
-from equinix.services.ticketsv2.models.tickets_create_code import TicketsCreateCode
-from equinix.services.ticketsv2.models.tickets_create_contacts_inner import TicketsCreateContactsInner
-from equinix.services.ticketsv2.models.tickets_details import TicketsDetails
-from equinix.services.ticketsv2.models.tickets_modify import TicketsModify
-from equinix.services.ticketsv2.models.tickets_status import TicketsStatus
+from equinix.services.ticketsv2.models.attachment import Attachment as Attachment
+from equinix.services.ticketsv2.models.billing0010_xxxx import BILLING0010XXXX as BILLING0010XXXX
+from equinix.services.ticketsv2.models.commonrequestcode00000008 import COMMONREQUESTCODE00000008 as COMMONREQUESTCODE00000008
+from equinix.services.ticketsv2.models.commonrequestcode00000008_availability import COMMONREQUESTCODE00000008Availability as COMMONREQUESTCODE00000008Availability
+from equinix.services.ticketsv2.models.contact_request_non_registered_user import ContactRequestNonRegisteredUser as ContactRequestNonRegisteredUser
+from equinix.services.ticketsv2.models.contact_request_non_registered_user_type import ContactRequestNonRegisteredUserType as ContactRequestNonRegisteredUserType
+from equinix.services.ticketsv2.models.contact_request_registered_user import ContactRequestRegisteredUser as ContactRequestRegisteredUser
+from equinix.services.ticketsv2.models.contact_request_registered_user_type import ContactRequestRegisteredUserType as ContactRequestRegisteredUserType
+from equinix.services.ticketsv2.models.contact_request_registered_user_update import ContactRequestRegisteredUserUpdate as ContactRequestRegisteredUserUpdate
+from equinix.services.ticketsv2.models.contact_request_registered_user_update_type import ContactRequestRegisteredUserUpdateType as ContactRequestRegisteredUserUpdateType
+from equinix.services.ticketsv2.models.contacts import Contacts as Contacts
+from equinix.services.ticketsv2.models.contacts_details import ContactsDetails as ContactsDetails
+from equinix.services.ticketsv2.models.contacts_details_type import ContactsDetailsType as ContactsDetailsType
+from equinix.services.ticketsv2.models.contacts_request_details import ContactsRequestDetails as ContactsRequestDetails
+from equinix.services.ticketsv2.models.contacts_request_details_type import ContactsRequestDetailsType as ContactsRequestDetailsType
+from equinix.services.ticketsv2.models.contacts_type import ContactsType as ContactsType
+from equinix.services.ticketsv2.models.environment0003_xxxx import ENVIRONMENT0003XXXX as ENVIRONMENT0003XXXX
+from equinix.services.ticketsv2.models.error_details import ErrorDetails as ErrorDetails
+from equinix.services.ticketsv2.models.hardware0004_xxxx import HARDWARE0004XXXX as HARDWARE0004XXXX
+from equinix.services.ticketsv2.models.layer10000_xxxx import LAYER10000XXXX as LAYER10000XXXX
+from equinix.services.ticketsv2.models.managedservice0006_xxxx import MANAGEDSERVICE0006XXXX as MANAGEDSERVICE0006XXXX
+from equinix.services.ticketsv2.models.metroconnect0012_xxxx import METROCONNECT0012XXXX as METROCONNECT0012XXXX
+from equinix.services.ticketsv2.models.network0001_xxxx import NETWORK0001XXXX as NETWORK0001XXXX
+from equinix.services.ticketsv2.models.note import Note as Note
+from equinix.services.ticketsv2.models.note_request import NoteRequest as NoteRequest
+from equinix.services.ticketsv2.models.note_type import NoteType as NoteType
+from equinix.services.ticketsv2.models.power0002_xxxx import POWER0002XXXX as POWER0002XXXX
+from equinix.services.ticketsv2.models.resolutions import Resolutions as Resolutions
+from equinix.services.ticketsv2.models.security0005_xxxx import SECURITY0005XXXX as SECURITY0005XXXX
+from equinix.services.ticketsv2.models.smartkey0008_xxxx import SMARTKEY0008XXXX as SMARTKEY0008XXXX
+from equinix.services.ticketsv2.models.smartview0007_xxxx import SMARTVIEW0007XXXX as SMARTVIEW0007XXXX
+from equinix.services.ticketsv2.models.timezonelist import TIMEZONELIST as TIMEZONELIST
+from equinix.services.ticketsv2.models.tickets import Tickets as Tickets
+from equinix.services.ticketsv2.models.tickets_cancel import TicketsCancel as TicketsCancel
+from equinix.services.ticketsv2.models.tickets_create import TicketsCreate as TicketsCreate
+from equinix.services.ticketsv2.models.tickets_create_code import TicketsCreateCode as TicketsCreateCode
+from equinix.services.ticketsv2.models.tickets_create_contacts_inner import TicketsCreateContactsInner as TicketsCreateContactsInner
+from equinix.services.ticketsv2.models.tickets_details import TicketsDetails as TicketsDetails
+from equinix.services.ticketsv2.models.tickets_modify import TicketsModify as TicketsModify
+from equinix.services.ticketsv2.models.tickets_status import TicketsStatus as TicketsStatus
+

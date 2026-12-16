@@ -16,10 +16,12 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from equinix.services.fabricv4.models.service_token_connection_type import ServiceTokenConnectionType
 from equinix.services.fabricv4.models.service_token_side import ServiceTokenSide
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ServiceTokenConnection(BaseModel):
     """
@@ -27,7 +29,7 @@ class ServiceTokenConnection(BaseModel):
     """ # noqa: E501
     type: Optional[ServiceTokenConnectionType] = None
     href: Optional[StrictStr] = Field(default=None, description="An absolute URL that is the subject of the link's context.")
-    uuid: Optional[StrictStr] = Field(default=None, description="Equinix-assigned connection identifier")
+    uuid: Optional[UUID] = Field(default=None, description="Equinix-assigned connection identifier")
     allow_remote_connection: Optional[StrictBool] = Field(default=False, description="Authorization to connect remotely", alias="allowRemoteConnection")
     allow_custom_bandwidth: Optional[StrictBool] = Field(default=False, description="Allow custom bandwidth value", alias="allowCustomBandwidth")
     bandwidth_limit: Optional[Annotated[int, Field(le=100000, strict=True, ge=0)]] = Field(default=None, description="Connection bandwidth limit in Mbps", alias="bandwidthLimit")
@@ -38,7 +40,8 @@ class ServiceTokenConnection(BaseModel):
     __properties: ClassVar[List[str]] = ["type", "href", "uuid", "allowRemoteConnection", "allowCustomBandwidth", "bandwidthLimit", "supportedBandwidths", "aSide", "zSide"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +53,7 @@ class ServiceTokenConnection(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

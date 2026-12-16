@@ -138,7 +138,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ServiceProfilesApi(api_client)
-    service_profile_id = 'service_profile_id_example' # str | Service Profile UUID
+    service_profile_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Service Profile UUID
     service_profile_action_request = {"type":"PROFILE_UPDATE_ACCEPTANCE","description":"Approved to migrate to public"} # ServiceProfileActionRequest | 
 
     try:
@@ -157,7 +157,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_profile_id** | **str**| Service Profile UUID | 
+ **service_profile_id** | **UUID**| Service Profile UUID | 
  **service_profile_action_request** | [**ServiceProfileActionRequest**](ServiceProfileActionRequest.md)|  | 
 
 ### Return type
@@ -223,7 +223,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ServiceProfilesApi(api_client)
-    service_profile_id = 'service_profile_id_example' # str | Service Profile UUID
+    service_profile_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Service Profile UUID
 
     try:
         # Delete Service Profile
@@ -241,7 +241,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_profile_id** | **str**| Service Profile UUID | 
+ **service_profile_id** | **UUID**| Service Profile UUID | 
 
 ### Return type
 
@@ -307,7 +307,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ServiceProfilesApi(api_client)
-    service_profile_id = 'service_profile_id_example' # str | Service Profile UUID
+    service_profile_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Service Profile UUID
     view_point = aSide # ListServiceProfilesViewPointParameter | flips view between buyer and seller representation (optional) (default to aSide)
 
     try:
@@ -326,7 +326,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_profile_id** | **str**| Service Profile UUID | 
+ **service_profile_id** | **UUID**| Service Profile UUID | 
  **view_point** | [**ListServiceProfilesViewPointParameter**](.md)| flips view between buyer and seller representation | [optional] [default to aSide]
 
 ### Return type
@@ -391,7 +391,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ServiceProfilesApi(api_client)
-    service_profile_id = 'service_profile_id_example' # str | Service Profile UUID
+    service_profile_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Service Profile UUID
     offset = 1 # int | offset (optional)
     limit = 10 # int | number of records to fetch (optional)
 
@@ -411,7 +411,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_profile_id** | **str**| Service Profile UUID | 
+ **service_profile_id** | **UUID**| Service Profile UUID | 
  **offset** | **int**| offset | [optional] 
  **limit** | **int**| number of records to fetch | [optional] 
 
@@ -477,7 +477,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ServiceProfilesApi(api_client)
-    service_profile_id = 'service_profile_id_example' # str | Service Profile UUID
+    service_profile_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Service Profile UUID
     offset = 1 # int | offset (optional)
     limit = 10 # int | number of records to fetch (optional)
 
@@ -497,7 +497,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_profile_id** | **str**| Service Profile UUID | 
+ **service_profile_id** | **UUID**| Service Profile UUID | 
  **offset** | **int**| offset | [optional] 
  **limit** | **int**| number of records to fetch | [optional] 
 
@@ -651,7 +651,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ServiceProfilesApi(api_client)
-    service_profile_id = 'service_profile_id_example' # str | Service Profile UUID
+    service_profile_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Service Profile UUID
     if_match = 'if_match_example' # str | conditional request
     service_profile_request = {"name":"Service Profile 2","description":"Sample_description","type":"L2_PROFILE","notifications":[{"emails":["someone@sample.com"],"type":"BANDWIDTH_ALERT"}],"visibility":"PUBLIC","allowedEmails":["test@equinix.com","testagain@equinix.com"],"ports":[{"uuid":"c791f8cb-5cc9-cc90-8ce0-306a5c00a4ee","type":"XF_PORT","location":{"metroCode":"SY"}}],"marketingInfo":{"promotion":true},"accessPointTypeConfigs":[{"type":"COLO","connectionRedundancyRequired":false,"selectiveRedundancy":false,"allowBandwidthAutoApproval":false,"allowRemoteConnections":false,"connectionLabel":"true1","enableAutoGenerateServiceKey":false,"bandwidthAlertThreshold":10,"allowCustomBandwidth":true,"apiConfig":{"apiAvailable":false,"equinixManagedVlan":true,"bandwidthFromApi":false,"integrationId":null,"equinixManagedPort":true},"authenticationKey":{"required":false,"label":"Service Key","description":"XYZ"},"supportedBandwidths":[100,500]}]} # ServiceProfileRequest | 
 
@@ -671,7 +671,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_profile_id** | **str**| Service Profile UUID | 
+ **service_profile_id** | **UUID**| Service Profile UUID | 
  **if_match** | **str**| conditional request | 
  **service_profile_request** | [**ServiceProfileRequest**](ServiceProfileRequest.md)|  | 
 
@@ -824,7 +824,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ServiceProfilesApi(api_client)
-    service_profile_id = 'service_profile_id_example' # str | Service Profile UUID
+    service_profile_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Service Profile UUID
     environment_id = 'environment_id_example' # str | Provider Environment Reference
     environment_action_request = {"type":"VALIDATE_ACTIVATION_KEY","keyDetails":{"value":"key_here"}} # EnvironmentActionRequest | 
 
@@ -844,7 +844,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_profile_id** | **str**| Service Profile UUID | 
+ **service_profile_id** | **UUID**| Service Profile UUID | 
  **environment_id** | **str**| Provider Environment Reference | 
  **environment_action_request** | [**EnvironmentActionRequest**](EnvironmentActionRequest.md)|  | 
 
@@ -911,7 +911,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ServiceProfilesApi(api_client)
-    service_profile_id = 'service_profile_id_example' # str | Service Profile UUID
+    service_profile_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Service Profile UUID
     service_profile_update_operation = [{"op":"add","path":"/tags","value":["sample_tag"]}] # List[ServiceProfileUpdateOperation] | 
 
     try:
@@ -930,7 +930,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **service_profile_id** | **str**| Service Profile UUID | 
+ **service_profile_id** | **UUID**| Service Profile UUID | 
  **service_profile_update_operation** | [**List[ServiceProfileUpdateOperation]**](ServiceProfileUpdateOperation.md)|  | 
 
 ### Return type
