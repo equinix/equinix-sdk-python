@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: equinix-labs/folly
-          ref: 5352776dacbbefaeed2d767440bc30a399a12363
+          ref: 9a0a54aa5e08be8e92a9fbc59458415f8da015f9
           path: folly
 
       - name: Set up Node.js
