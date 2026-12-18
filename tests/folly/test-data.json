@@ -1,0 +1,6 @@
+{
+  "envUrl": "http://127.0.0.1:4010",
+  "fnv": {"client_id": "folly", "client_secret": "folly", "projectId": "33ec651f-cc99-48e0-94d3-47466899cdc7", "accountNumberEIA": "1", "iaProfileUuid": "11111111-1111-4111-8111-111111111111"},
+  "fcr": {"client_id": "folly", "client_secret": "folly", "projectId": "33ec651f-cc99-48e0-94d3-47466899cdc7"},
+  "omc": {"client_id": "folly", "client_secret": "folly", "projectId": "33ec651f-cc99-48e0-94d3-47466899cdc7"}
+}

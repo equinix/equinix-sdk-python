@@ -1,0 +1,114 @@
+# Folly configuration for the Fabric integration tests in tests/services/fabricv4.
+# Start Folly with:
+#   folly serve --out <specs directory> --config tests/folly/folly.yaml
+#
+# The tests read fixed identifiers (for example the LOA c30a9284-...) and assert on
+# them. Each seed below is a resource that exists when Folly starts. A list rule says
+# which resources a list or search operation returns.
+tokens:
+  - operation: POST /oauth2/v1/token
+requireToken: true
+
+resources:
+  # Cross connects
+  - name: cross-connect
+    collection: POST /fabric/v4/crossConnects
+    seed:
+      - body: { uuid: 47a8bc62-501c-4e07-a852-536ef472a6a8, type: XC, state: PROVISIONED }
+    lists:
+      - operation: POST /fabric/v4/crossConnects/search
+        return: [47a8bc62-501c-4e07-a852-536ef472a6a8]
+
+  - name: cross-connect-schedule
+    key: uuid
+    seed:
+      - body: { uuid: 847fdc96-4c4f-4015-b90f-a8f126d3ecd2, type: XC_INSTALL_SCHEDULE }
+    lists:
+      - operation: GET /fabric/v4/crossConnects/{crossConnectId}/schedules
+        return: all
+      - operation: POST /fabric/v4/crossConnectSchedules/search
+        return: [847fdc96-4c4f-4015-b90f-a8f126d3ecd2]
+
+  - name: cross-connect-note
+    key: uuid
+    seed:
+      - body: { uuid: a74388c5-a1f7-42c0-961a-09eb037ff447 }
+    lists:
+      - operation: GET /fabric/v4/crossConnects/{crossConnectId}/notes
+        return: all
+
+  # The cross connect has no services and no attachments: these entries hold no seeds.
+  - name: cross-connect-service
+    key: uuid
+    lists:
+      - operation: GET /fabric/v4/crossConnects/{crossConnectId}/services
+        return: all
+
+  - name: cross-connect-attachment
+    key: uuid
+    lists:
+      - operation: GET /fabric/v4/crossConnects/{crossConnectId}/attachments
+        return: all
+
+  - name: cross-connect-action
+    collection: POST /fabric/v4/crossConnects/{crossConnectId}/actions
+    seed:
+      - path: { crossConnectId: 47a8bc62-501c-4e07-a852-536ef472a6a8 }
+        body: { uuid: 90a89c56-44ce-4f66-902c-0f96813095f3, type: XC_INFORMATION_UPDATE }
+    lists:
+      - operation: POST /fabric/v4/crossConnects/{crossConnectId}/actions/search
+        return: all
+
+  # Internet exchange
+  - name: exchange-service
+    collection: POST /fabric/v4/exchangeServices
+    seed:
+      - body: { uuid: 01a0428c-5b8c-7d62-8b16-20487363af77 }
+    lists:
+      - operation: POST /fabric/v4/exchangeServices/search
+        return: all
+
+  # LOA
+  - name: loa
+    collection: POST /fabric/v4/loas
+    seed:
+      - body: { uuid: c30a9284-b685-403e-bc0b-77e3d6070408, type: CAGE_LOA, name: seeded-loa }
+    lists:
+      # The test creates a second LOA, and the search must return only the seeded one.
+      - operation: POST /fabric/v4/loas/search
+        return: [c30a9284-b685-403e-bc0b-77e3d6070408]
+
+  # Folly keeps notes (a create echoes the request) but has no seed for them: the spec
+  # has no path for one note.
+  - name: loa-note
+    collection: POST /fabric/v4/loas/{loaId}/notes
+    key: uuid
+    lists:
+      - operation: GET /fabric/v4/loas/{loaId}/notes
+        return: all
+
+  - name: loa-action
+    collection: POST /fabric/v4/loas/{loaId}/actions
+    seed:
+      - path: { loaId: c30a9284-b685-403e-bc0b-77e3d6070408 }
+        body: { uuid: 13a7b3b2-c48e-4053-ab8d-0cfe19b90585, type: LOA_COPY_LINK }
+    lists:
+      # The test creates a second action, and the search must return only the seeded one.
+      - operation: POST /fabric/v4/loas/{loaId}/actions/search
+        return: [13a7b3b2-c48e-4053-ab8d-0cfe19b90585]
+
+  - name: loa-consumer
+    key: uuid
+    lists:
+      - operation: GET /fabric/v4/loas/{loaId}/consumers
+        return: all
+
+  # Optical metro connect
+  - name: optical-connect
+    collection: POST /fabric/v4/opticalConnects
+    seed:
+      - body: { uuid: cd1eee2a-ec46-47f4-a313-d18e6d21fa88, type: OC, state: PROVISIONED }
+    lists:
+      # The test creates more optical connects, and the search must return only the seeded one.
+      - operation: POST /fabric/v4/opticalConnects/search
+        return: [cd1eee2a-ec46-47f4-a313-d18e6d21fa88]
