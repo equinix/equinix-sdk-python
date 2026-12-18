@@ -78,10 +78,11 @@ resources:
       - operation: POST /fabric/v4/loas/search
         return: [c30a9284-b685-403e-bc0b-77e3d6070408]
 
+  # Folly keeps notes (a create echoes the request) but has no seed for them: the spec
+  # has no path for one note.
   - name: loa-note
+    collection: POST /fabric/v4/loas/{loaId}/notes
     key: uuid
-    seed:
-      - body: { uuid: a2ed6261-1c14-4896-b77b-f3f10fc99243, comments: seeded note }
     lists:
       - operation: GET /fabric/v4/loas/{loaId}/notes
         return: all
@@ -111,11 +112,3 @@ resources:
       # The test creates more optical connects, and the search must return only the seeded one.
       - operation: POST /fabric/v4/opticalConnects/search
         return: [cd1eee2a-ec46-47f4-a313-d18e6d21fa88]
-
-# Folly keeps no resources for notes (the spec has no path for one note), so a create
-# request gets the spec example. The test asserts that the response echoes the comment.
-# Replace this entry when Folly can echo a request value for an operation of this kind.
-fixed:
-  - operation: POST /fabric/v4/loas/{loaId}/notes
-    status: 201
-    body: { uuid: a2ed6261-1c14-4896-b77b-f3f10fc99243, comments: note created by tests }
