@@ -15,6 +15,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.changelog import Changelog
 from equinix.services.fabricv4.models.stream_subscription_operation import StreamSubscriptionOperation
 from equinix.services.fabricv4.models.stream_subscription_selector import StreamSubscriptionSelector
@@ -23,13 +24,14 @@ from equinix.services.fabricv4.models.stream_subscription_state import StreamSub
 from equinix.services.fabricv4.models.stream_subscription_type import StreamSubscriptionType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class StreamSubscription(BaseModel):
     """
     Stream Subscription object
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Stream Subscription URI")
-    uuid: Optional[StrictStr] = Field(default=None, description="Equinix-assigned access point identifier")
+    uuid: Optional[UUID] = Field(default=None, description="Equinix-assigned access point identifier")
     type: Optional[StreamSubscriptionType] = None
     name: Optional[StrictStr] = Field(default=None, description="Customer-provided subscription name")
     description: Optional[StrictStr] = Field(default=None, description="Customer-provided subscription description")
@@ -44,7 +46,8 @@ class StreamSubscription(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "uuid", "type", "name", "description", "state", "enabled", "metricSelector", "eventSelector", "sink", "operation", "changeLog"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -56,8 +59,7 @@ class StreamSubscription(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

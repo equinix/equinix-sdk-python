@@ -15,12 +15,14 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.activation_key_details import ActivationKeyDetails
 from equinix.services.fabricv4.models.changelog import Changelog
 from equinix.services.fabricv4.models.environment_action_state_enum import EnvironmentActionStateEnum
 from equinix.services.fabricv4.models.environment_action_type_enum import EnvironmentActionTypeEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class EnvironmentActionResponse(BaseModel):
     """
@@ -28,7 +30,7 @@ class EnvironmentActionResponse(BaseModel):
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Environment action URI")
     type: Optional[EnvironmentActionTypeEnum] = None
-    uuid: Optional[StrictStr] = Field(default=None, description="Equinix-assigned action identifier")
+    uuid: Optional[UUID] = Field(default=None, description="Equinix-assigned action identifier")
     state: Optional[EnvironmentActionStateEnum] = None
     key_details: Optional[ActivationKeyDetails] = Field(default=None, alias="keyDetails")
     change_log: Optional[Changelog] = Field(default=None, alias="changeLog")
@@ -36,7 +38,8 @@ class EnvironmentActionResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "type", "uuid", "state", "keyDetails", "changeLog"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +51,7 @@ class EnvironmentActionResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

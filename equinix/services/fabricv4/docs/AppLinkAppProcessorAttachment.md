@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Resource URI | [optional] [readonly] 
 **type** | [**AppProcessorType**](AppProcessorType.md) |  | [optional] [default to AppProcessorType.APP_PROCESSOR]
-**uuid** | **str** | App Processor UUID | 
-**config** | **bytearray** | Base64-encoded configuration for the processor attachment | [optional] 
+**uuid** | **UUID** | App Processor UUID | 
+**config** | **bytes** | Base64-encoded configuration for the processor attachment | [optional] 
 **endpoint** | **str** | Endpoint DNS name assigned to the attached App Processor | [optional] 
 **attachment_status** | [**AppLinkAttachState**](AppLinkAttachState.md) |  | [optional] 
 **change_log** | [**Changelog**](Changelog.md) |  | [optional] 

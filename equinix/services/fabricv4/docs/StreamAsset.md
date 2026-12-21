@@ -7,7 +7,7 @@ Stream object
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Stream Asset URI | [optional] [readonly] 
-**uuid** | **str** | Equinix-assigned access point identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned access point identifier | [optional] 
 **type** | [**StreamAssetType**](StreamAssetType.md) |  | [optional] 
 **metrics_enabled** | **bool** | enable metric | [optional] 
 **attachment_status** | [**StreamSearchAssetAttachmentStatus**](StreamSearchAssetAttachmentStatus.md) |  | [optional] 

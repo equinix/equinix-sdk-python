@@ -13,8 +13,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.internetaccessv1.models.connection_price import ConnectionPrice
 from equinix.services.internetaccessv1.models.routing_protocol import RoutingProtocol
 from equinix.services.internetaccessv1.models.service_price_billing import ServicePriceBilling
@@ -22,12 +23,13 @@ from equinix.services.internetaccessv1.models.service_price_type import ServiceP
 from equinix.services.internetaccessv1.models.service_price_use_case import ServicePriceUseCase
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ServicePrice(BaseModel):
     """
     Properties of this object can be used in search in form of JsonPointers unless speficied otherwise.
     """ # noqa: E501
-    uuid: Optional[StrictStr] = Field(default=None, description="Unique identifier assigned to the service. Either the uuid or the remaining attributes must be supplied.")
+    uuid: Optional[UUID] = Field(default=None, description="Unique identifier assigned to the service. Either the uuid or the remaining attributes must be supplied.")
     type: Optional[ServicePriceType] = None
     bandwidth: Optional[StrictInt] = Field(default=None, description="Connection bandwidth (Mbps).")
     min_bandwidth_commit: Optional[StrictInt] = Field(default=None, description="Minimum bandwidth commit (Mbps). Used in case of Burst Based billing.", alias="minBandwidthCommit")
@@ -39,7 +41,8 @@ class ServicePrice(BaseModel):
     __properties: ClassVar[List[str]] = ["uuid", "type", "bandwidth", "minBandwidthCommit", "billing", "useCase", "connection", "routingProtocol"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +54,7 @@ class ServicePrice(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

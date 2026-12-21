@@ -132,7 +132,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StatisticsApi(api_client)
-    port_id = 'port_id_example' # str | Port UUID
+    port_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Port UUID
     start_date_time = '2020-11-06T07:00:00Z' # datetime | startDateTime
     end_date_time = '2020-11-10T07:00:00Z' # datetime | endDateTime
 
@@ -152,7 +152,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **port_id** | **str**| Port UUID | 
+ **port_id** | **UUID**| Port UUID | 
  **start_date_time** | **datetime**| startDateTime | 
  **end_date_time** | **datetime**| endDateTime | 
 

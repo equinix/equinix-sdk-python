@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.smarthandsv1.models.account import Account
 from equinix.services.smarthandsv1.models.attachment import Attachment
@@ -66,3 +65,4 @@ from equinix.services.smarthandsv1.models.smart_hand_types200_response import Sm
 from equinix.services.smarthandsv1.models.smarthand_response import SmarthandResponse
 from equinix.services.smarthandsv1.models.smarthand_type import SmarthandType
 from equinix.services.smarthandsv1.models.smarthand_type_type import SmarthandTypeType
+

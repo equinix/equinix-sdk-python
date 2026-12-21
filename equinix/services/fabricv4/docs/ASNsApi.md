@@ -131,7 +131,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ASNsApi(api_client)
-    asn_id = 'asn_id_example' # str | UUID of the ASN record
+    asn_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | UUID of the ASN record
 
     try:
         # Delete ASN
@@ -149,7 +149,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **asn_id** | **str**| UUID of the ASN record | 
+ **asn_id** | **UUID**| UUID of the ASN record | 
 
 ### Return type
 
@@ -214,7 +214,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ASNsApi(api_client)
-    asn_id = 'asn_id_example' # str | UUID of the ASN record
+    asn_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | UUID of the ASN record
 
     try:
         # Get ASN
@@ -232,7 +232,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **asn_id** | **str**| UUID of the ASN record | 
+ **asn_id** | **UUID**| UUID of the ASN record | 
 
 ### Return type
 
@@ -297,7 +297,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ASNsApi(api_client)
-    asn_id = 'asn_id_example' # str | UUID of the ASN record
+    asn_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | UUID of the ASN record
     asn_patch_operation = [{"op":"replace","path":"/ownershipChallengeDetails/signature","value":"MEUCIQCrExampleBase64SignatureValue7h4Yg=="}] # List[AsnPatchOperation] | 
 
     try:
@@ -316,7 +316,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **asn_id** | **str**| UUID of the ASN record | 
+ **asn_id** | **UUID**| UUID of the ASN record | 
  **asn_patch_operation** | [**List[AsnPatchOperation]**](AsnPatchOperation.md)|  | 
 
 ### Return type

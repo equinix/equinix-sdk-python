@@ -20,6 +20,7 @@ from equinix.services.accessv1.models.access_policy_disabled_policy import Acces
 from equinix.services.accessv1.models.managed_permission_set_ref import ManagedPermissionSetRef
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PrincipalPolicy(BaseModel):
     """
@@ -45,6 +46,9 @@ class PrincipalPolicy(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.{0,500}$", value):
             raise ValueError(r"must validate the regular expression /^.{0,500}$/")
         return value
@@ -55,6 +59,9 @@ class PrincipalPolicy(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -62,6 +69,9 @@ class PrincipalPolicy(BaseModel):
     @field_validator('user_principal')
     def user_principal_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^principal:([0-9a-zA-Z](?![^:]*-$)(?![^:]*--)[0-9a-zA-Z-]{0,35}:_?[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?:.{1,200}|service:[a-zA-Z][a-zA-Z0-9]{0,49}\/[a-zA-Z][a-zA-Z0-9]{0,49})$", value):
             raise ValueError(r"must validate the regular expression /^principal:([0-9a-zA-Z](?![^:]*-$)(?![^:]*--)[0-9a-zA-Z-]{0,35}:_?[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?:.{1,200}|service:[a-zA-Z][a-zA-Z0-9]{0,49}\/[a-zA-Z][a-zA-Z0-9]{0,49})$/")
         return value
@@ -71,6 +81,9 @@ class PrincipalPolicy(BaseModel):
         """Validates the regular expression"""
         if value is None:
             return value
+
+        if not isinstance(value, str):
+            value = str(value)
 
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
@@ -82,6 +95,9 @@ class PrincipalPolicy(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -89,6 +105,9 @@ class PrincipalPolicy(BaseModel):
     @field_validator('rev')
     def rev_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -98,6 +117,9 @@ class PrincipalPolicy(BaseModel):
         """Validates the regular expression"""
         if value is None:
             return value
+
+        if not isinstance(value, str):
+            value = str(value)
 
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
@@ -109,6 +131,9 @@ class PrincipalPolicy(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -119,12 +144,16 @@ class PrincipalPolicy(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -136,8 +165,7 @@ class PrincipalPolicy(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

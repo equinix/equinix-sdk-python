@@ -323,7 +323,7 @@ Name | Type | Description  | Notes
  **assignment_scope_id** | **str**| Id of the object this assignment scope refers to | 
  **assignment_scope_type** | **str**| Type of object that defines the scope of a role assignment (e.g. PROJECT, ORGANIZATION). | 
  **page_token** | **str**| Opaque token identifying the page of results to retrieve. | [optional] 
- **page_size** | **int**| Maximum number of results to return per page. | [optional] 
+ **page_size** | [**int**](.md)| Maximum number of results to return per page. | [optional] 
 
 ### Return type
 

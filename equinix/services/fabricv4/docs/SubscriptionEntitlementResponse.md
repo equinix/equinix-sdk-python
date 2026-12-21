@@ -6,7 +6,7 @@ Subscription entitlement
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Subscription Entitlement Id | [optional] 
+**uuid** | **UUID** | Subscription Entitlement Id | [optional] 
 **quantity_entitled** | **int** | Quantity entitled for the subscription | [optional] 
 **quantity_consumed** | **int** | Quantity consumed from the entitlement | [optional] 
 **quantity_available** | **int** | Quantity available from the entitlement | [optional] 

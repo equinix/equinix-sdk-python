@@ -7,7 +7,7 @@ Provider Environment associated with an IC_PROFILE service profile <font color=\
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Provider Environment URI | [optional] [readonly] 
-**uuid** | **str** | Equinix-assigned provider environment identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned provider environment identifier | [optional] 
 **type** | [**ProviderEnvironmentTypeEnum**](ProviderEnvironmentTypeEnum.md) |  | [optional] 
 **name** | **str** | Provider environment name | [optional] 
 **description** | **str** | Provider environment description | [optional] 

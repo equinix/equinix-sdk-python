@@ -48,7 +48,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.IPBlocksApi(api_client)
-    uuid = 'uuid_example' # str | UUID of the IP Block
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | UUID of the IP Block
 
     try:
         # Delete IP Block by ID
@@ -66,7 +66,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **str**| UUID of the IP Block | 
+ **uuid** | **UUID**| UUID of the IP Block | 
 
 ### Return type
 
@@ -131,7 +131,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.IPBlocksApi(api_client)
-    uuid = 'uuid_example' # str | UUID of the IP Block
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | UUID of the IP Block
 
     try:
         # Retrieve IP Block by ID
@@ -149,7 +149,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **str**| UUID of the IP Block | 
+ **uuid** | **UUID**| UUID of the IP Block | 
 
 ### Return type
 
@@ -213,7 +213,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.IPBlocksApi(api_client)
-    uuid = 'uuid_example' # str | UUID of the IP Block
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | UUID of the IP Block
     patch_ip_block_request_body_item = [equinix.services.fabricv4.PatchIpBlockRequestBodyItem()] # List[PatchIpBlockRequestBodyItem] | 
 
     try:
@@ -232,7 +232,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **str**| UUID of the IP Block | 
+ **uuid** | **UUID**| UUID of the IP Block | 
  **patch_ip_block_request_body_item** | [**List[PatchIpBlockRequestBodyItem]**](PatchIpBlockRequestBodyItem.md)|  | 
 
 ### Return type

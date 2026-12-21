@@ -19,6 +19,7 @@ from typing_extensions import Annotated
 from equinix.services.accessv1.models.attribute_set import AttributeSet
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ResourceType(BaseModel):
     """
@@ -43,6 +44,9 @@ class ResourceType(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -52,6 +56,9 @@ class ResourceType(BaseModel):
         """Validates the regular expression"""
         if value is None:
             return value
+
+        if not isinstance(value, str):
+            value = str(value)
 
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
@@ -63,6 +70,9 @@ class ResourceType(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -70,6 +80,9 @@ class ResourceType(BaseModel):
     @field_validator('resource_type')
     def resource_type_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^resourcetype:[a-zA-Z][a-zA-Z0-9]{0,49}$", value):
             raise ValueError(r"must validate the regular expression /^resourcetype:[a-zA-Z][a-zA-Z0-9]{0,49}$/")
         return value
@@ -77,6 +90,9 @@ class ResourceType(BaseModel):
     @field_validator('rev')
     def rev_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -87,6 +103,9 @@ class ResourceType(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -94,6 +113,9 @@ class ResourceType(BaseModel):
     @field_validator('ern')
     def ern_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^ern:(?<cloud>[^:]{1,50}):(?<service>[^:\/]{1,50}\/[^:\/]{1,50}):(?<region>[^:]{1,50}):(?<project>[^:]{1,36}):(?<resourcetype>[^:]{1,50}):(?<resource>[^:]{1,50})$", value):
             raise ValueError(r"must validate the regular expression /^ern:(?<cloud>[^:]{1,50}):(?<service>[^:\/]{1,50}\/[^:\/]{1,50}):(?<region>[^:]{1,50}):(?<project>[^:]{1,36}):(?<resourcetype>[^:]{1,50}):(?<resource>[^:]{1,50})$/")
         return value
@@ -103,6 +125,9 @@ class ResourceType(BaseModel):
         """Validates the regular expression"""
         if value is None:
             return value
+
+        if not isinstance(value, str):
+            value = str(value)
 
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
@@ -114,12 +139,16 @@ class ResourceType(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -131,8 +160,7 @@ class ResourceType(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

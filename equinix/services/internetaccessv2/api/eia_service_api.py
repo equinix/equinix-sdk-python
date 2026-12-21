@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Equinix Internet Access API
     Contact: api-support@equinix.com
@@ -8,14 +6,16 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
+from pydantic import Field, StrictBool, StrictFloat, StrictInt, field_validator
 from typing import List, Optional, Union
 from typing_extensions import Annotated
+from uuid import UUID
 from equinix.services.internetaccessv2.models.change_operation_update import ChangeOperationUpdate
 from equinix.services.internetaccessv2.models.search_request import SearchRequest
 from equinix.services.internetaccessv2.models.search_response import SearchResponse
@@ -333,7 +333,7 @@ class EIAServiceApi:
     @validate_call
     def delete_equinix_internet_access(
         self,
-        service_id: Annotated[StrictStr, Field(description="Service identifier")],
+        service_id: Annotated[UUID, Field(description="Service identifier")],
         dry_run: Annotated[Optional[StrictBool], Field(description="Setting this parameter to true will perform only request validation without actually deleting the service")] = None,
         _request_timeout: Union[
             None,
@@ -353,7 +353,7 @@ class EIAServiceApi:
         Delete Equinix Internet Access product by passing the id of the service. The entire request either succeeds or fails. <font color=\"red\"><sup color=\"red\">Beta</sup></font> 
 
         :param service_id: Service identifier (required)
-        :type service_id: str
+        :type service_id: UUID
         :param dry_run: Setting this parameter to true will perform only request validation without actually deleting the service
         :type dry_run: bool
         :param _request_timeout: timeout setting for this request. If one
@@ -409,7 +409,7 @@ class EIAServiceApi:
     @validate_call
     def delete_equinix_internet_access_with_http_info(
         self,
-        service_id: Annotated[StrictStr, Field(description="Service identifier")],
+        service_id: Annotated[UUID, Field(description="Service identifier")],
         dry_run: Annotated[Optional[StrictBool], Field(description="Setting this parameter to true will perform only request validation without actually deleting the service")] = None,
         _request_timeout: Union[
             None,
@@ -429,7 +429,7 @@ class EIAServiceApi:
         Delete Equinix Internet Access product by passing the id of the service. The entire request either succeeds or fails. <font color=\"red\"><sup color=\"red\">Beta</sup></font> 
 
         :param service_id: Service identifier (required)
-        :type service_id: str
+        :type service_id: UUID
         :param dry_run: Setting this parameter to true will perform only request validation without actually deleting the service
         :type dry_run: bool
         :param _request_timeout: timeout setting for this request. If one
@@ -485,7 +485,7 @@ class EIAServiceApi:
     @validate_call
     def delete_equinix_internet_access_without_preload_content(
         self,
-        service_id: Annotated[StrictStr, Field(description="Service identifier")],
+        service_id: Annotated[UUID, Field(description="Service identifier")],
         dry_run: Annotated[Optional[StrictBool], Field(description="Setting this parameter to true will perform only request validation without actually deleting the service")] = None,
         _request_timeout: Union[
             None,
@@ -505,7 +505,7 @@ class EIAServiceApi:
         Delete Equinix Internet Access product by passing the id of the service. The entire request either succeeds or fails. <font color=\"red\"><sup color=\"red\">Beta</sup></font> 
 
         :param service_id: Service identifier (required)
-        :type service_id: str
+        :type service_id: UUID
         :param dry_run: Setting this parameter to true will perform only request validation without actually deleting the service
         :type dry_run: bool
         :param _request_timeout: timeout setting for this request. If one
@@ -626,7 +626,7 @@ class EIAServiceApi:
     @validate_call
     def get_equinix_internet_access_service_details(
         self,
-        service_id: Annotated[StrictStr, Field(description="Service identifier")],
+        service_id: Annotated[UUID, Field(description="Service identifier")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -645,7 +645,7 @@ class EIAServiceApi:
         Get Equinix Internet Access Service details. <font color=\"red\"><sup color=\"red\">Beta</sup></font>
 
         :param service_id: Service identifier (required)
-        :type service_id: str
+        :type service_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -698,7 +698,7 @@ class EIAServiceApi:
     @validate_call
     def get_equinix_internet_access_service_details_with_http_info(
         self,
-        service_id: Annotated[StrictStr, Field(description="Service identifier")],
+        service_id: Annotated[UUID, Field(description="Service identifier")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -717,7 +717,7 @@ class EIAServiceApi:
         Get Equinix Internet Access Service details. <font color=\"red\"><sup color=\"red\">Beta</sup></font>
 
         :param service_id: Service identifier (required)
-        :type service_id: str
+        :type service_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -770,7 +770,7 @@ class EIAServiceApi:
     @validate_call
     def get_equinix_internet_access_service_details_without_preload_content(
         self,
-        service_id: Annotated[StrictStr, Field(description="Service identifier")],
+        service_id: Annotated[UUID, Field(description="Service identifier")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -789,7 +789,7 @@ class EIAServiceApi:
         Get Equinix Internet Access Service details. <font color=\"red\"><sup color=\"red\">Beta</sup></font>
 
         :param service_id: Service identifier (required)
-        :type service_id: str
+        :type service_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1239,7 +1239,7 @@ class EIAServiceApi:
     @validate_call
     def update_equinix_internet_access(
         self,
-        service_id: Annotated[StrictStr, Field(description="Service identifier")],
+        service_id: Annotated[UUID, Field(description="Service identifier")],
         change_operation_update: Annotated[List[ChangeOperationUpdate], Field(min_length=1, max_length=100)],
         dry_run: Annotated[Optional[StrictBool], Field(description="Setting this parameter to true will perform only request validation without actually updating the service")] = None,
         _request_timeout: Union[
@@ -1260,7 +1260,7 @@ class EIAServiceApi:
         Updates properties of Equinix Internet Access 
 
         :param service_id: Service identifier (required)
-        :type service_id: str
+        :type service_id: UUID
         :param change_operation_update: (required)
         :type change_operation_update: List[ChangeOperationUpdate]
         :param dry_run: Setting this parameter to true will perform only request validation without actually updating the service
@@ -1319,7 +1319,7 @@ class EIAServiceApi:
     @validate_call
     def update_equinix_internet_access_with_http_info(
         self,
-        service_id: Annotated[StrictStr, Field(description="Service identifier")],
+        service_id: Annotated[UUID, Field(description="Service identifier")],
         change_operation_update: Annotated[List[ChangeOperationUpdate], Field(min_length=1, max_length=100)],
         dry_run: Annotated[Optional[StrictBool], Field(description="Setting this parameter to true will perform only request validation without actually updating the service")] = None,
         _request_timeout: Union[
@@ -1340,7 +1340,7 @@ class EIAServiceApi:
         Updates properties of Equinix Internet Access 
 
         :param service_id: Service identifier (required)
-        :type service_id: str
+        :type service_id: UUID
         :param change_operation_update: (required)
         :type change_operation_update: List[ChangeOperationUpdate]
         :param dry_run: Setting this parameter to true will perform only request validation without actually updating the service
@@ -1399,7 +1399,7 @@ class EIAServiceApi:
     @validate_call
     def update_equinix_internet_access_without_preload_content(
         self,
-        service_id: Annotated[StrictStr, Field(description="Service identifier")],
+        service_id: Annotated[UUID, Field(description="Service identifier")],
         change_operation_update: Annotated[List[ChangeOperationUpdate], Field(min_length=1, max_length=100)],
         dry_run: Annotated[Optional[StrictBool], Field(description="Setting this parameter to true will perform only request validation without actually updating the service")] = None,
         _request_timeout: Union[
@@ -1420,7 +1420,7 @@ class EIAServiceApi:
         Updates properties of Equinix Internet Access 
 
         :param service_id: Service identifier (required)
-        :type service_id: str
+        :type service_id: UUID
         :param change_operation_update: (required)
         :type change_operation_update: List[ChangeOperationUpdate]
         :param dry_run: Setting this parameter to true will perform only request validation without actually updating the service

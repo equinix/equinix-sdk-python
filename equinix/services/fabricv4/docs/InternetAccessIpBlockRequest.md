@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Unique identifier for the IP Block | 
+**uuid** | **UUID** | Unique identifier for the IP Block | 
 
 ## Example
 

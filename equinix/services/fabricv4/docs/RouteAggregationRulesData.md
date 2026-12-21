@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Route Aggregation Rules URI | [optional] 
 **type** | [**RouteAggregationRulesDataType**](RouteAggregationRulesDataType.md) |  | [optional] 
-**uuid** | **str** | Route Aggregation Rule identifier | [optional] 
+**uuid** | **UUID** | Route Aggregation Rule identifier | [optional] 
 **name** | **str** |  | [optional] 
 **description** | **str** | Customer-provided Route Aggregation Rule description | [optional] 
 **state** | [**RouteAggregationRuleState**](RouteAggregationRuleState.md) |  | [optional] 

@@ -20,6 +20,7 @@ from equinix.services.networkedgev1.models.ssh_user_operation_request import Ssh
 from equinix.services.networkedgev1.models.vendor_config import VendorConfig
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class VirtualDevicHARequest(BaseModel):
     """
@@ -48,7 +49,8 @@ class VirtualDevicHARequest(BaseModel):
     __properties: ClassVar[List[str]] = ["accountNumber", "accountReferenceId", "version", "additionalBandwidth", "licenseFileId", "licenseToken", "day0TextFileId", "metroCode", "notifications", "aclDetails", "sshUsers", "virtualDeviceName", "hostNamePrefix", "siteId", "systemIpAddress", "vendorConfig", "sshInterfaceId", "smartLicenseUrl", "cloudInitFileId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -60,8 +62,7 @@ class VirtualDevicHARequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

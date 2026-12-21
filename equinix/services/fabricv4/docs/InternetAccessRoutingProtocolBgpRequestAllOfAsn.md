@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Unique identifier of the ASN | 
+**uuid** | **UUID** | Unique identifier of the ASN | 
 
 ## Example
 

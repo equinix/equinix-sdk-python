@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **specversion** | **str** | Cloud Event Open Telemetry specification | [optional] [readonly] 
 **source** | **str** | Cloud Event source | [optional] 
-**id** | **str** | Cloud Event identifier | [optional] 
+**id** | **UUID** | Cloud Event identifier | [optional] 
 **type** | **str** | Equinix supported event type | [optional] 
 **subject** | **str** | Cloud Event subject | [optional] 
 **time** | **datetime** | Cloud Event time the event occurred | [optional] 

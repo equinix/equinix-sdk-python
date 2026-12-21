@@ -19,6 +19,7 @@ from equinix.services.accessv1.models.general_permission_set_ref_permission_set 
 from equinix.services.accessv1.models.ibx_location_condition import IbxLocationCondition
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GeneralPermissionSetRef(BaseModel):
     """
@@ -30,7 +31,8 @@ class GeneralPermissionSetRef(BaseModel):
     __properties: ClassVar[List[str]] = ["permissionSet", "condition", "ibxLocationCondition"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -42,8 +44,7 @@ class GeneralPermissionSetRef(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

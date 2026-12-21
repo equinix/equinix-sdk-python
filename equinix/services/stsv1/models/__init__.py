@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.stsv1.models.create_oidc_provider_body import CreateOidcProviderBody
 from equinix.services.stsv1.models.error_response import ErrorResponse
@@ -32,3 +31,4 @@ from equinix.services.stsv1.models.token_request_subject_token_type import Token
 from equinix.services.stsv1.models.token_response import TokenResponse
 from equinix.services.stsv1.models.token_response_issued_token_type import TokenResponseIssuedTokenType
 from equinix.services.stsv1.models.token_response_token_type import TokenResponseTokenType
+

@@ -45,7 +45,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.ApplicationProcessorsApi(api_client)
-    app_processor_id = '90ee425c-9988-454c-96d9-1128bc16350f' # str | App Processor UUID
+    app_processor_id = UUID('90ee425c-9988-454c-96d9-1128bc16350f') # UUID | App Processor UUID
 
     try:
         # Get Processor
@@ -63,7 +63,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **app_processor_id** | **str**| App Processor UUID | 
+ **app_processor_id** | **UUID**| App Processor UUID | 
 
 ### Return type
 

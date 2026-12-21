@@ -7,7 +7,7 @@ Current state of latest network change
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Network URI | [optional] [readonly] 
-**uuid** | **str** | Uniquely identifies a change | [optional] 
+**uuid** | **UUID** | Uniquely identifies a change | [optional] 
 **type** | [**NetworkChangeType**](NetworkChangeType.md) |  | [optional] 
 **status** | [**NetworkChangeStatus**](NetworkChangeStatus.md) |  | [optional] 
 **created_date_time** | **datetime** | Set when change flow starts | [optional] 

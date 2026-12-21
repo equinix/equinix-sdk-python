@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.orderhistoryv1.models.account import Account
 from equinix.services.orderhistoryv1.models.filters import Filters
@@ -32,3 +31,4 @@ from equinix.services.orderhistoryv1.models.product_types_enum import ProductTyp
 from equinix.services.orderhistoryv1.models.sort import Sort
 from equinix.services.orderhistoryv1.models.sort_direction import SortDirection
 from equinix.services.orderhistoryv1.models.sort_name import SortName
+

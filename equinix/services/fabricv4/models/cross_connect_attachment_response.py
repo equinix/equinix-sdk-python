@@ -15,28 +15,31 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.cross_connect_attachment_response_source import CrossConnectAttachmentResponseSource
 from equinix.services.fabricv4.models.cross_connect_attachment_response_type import CrossConnectAttachmentResponseType
 from equinix.services.fabricv4.models.cross_connect_changelog import CrossConnectChangelog
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CrossConnectAttachmentResponse(BaseModel):
     """
     Document attached to a Cross Connect.
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="URI to the attachment resource.")
-    uuid: Optional[StrictStr] = Field(default=None, description="Attachment resource Identifier.")
+    uuid: Optional[UUID] = Field(default=None, description="Attachment resource Identifier.")
     type: Optional[CrossConnectAttachmentResponseType] = None
     source: Optional[CrossConnectAttachmentResponseSource] = None
-    attachment_id: Optional[StrictStr] = Field(default=None, description="Attachment Identifier.", alias="attachmentId")
+    attachment_id: Optional[UUID] = Field(default=None, description="Attachment Identifier.", alias="attachmentId")
     download_href: Optional[StrictStr] = Field(default=None, description="URI to download the attachment file content from the Equinix attachment service. ", alias="downloadHref")
     change_log: Optional[CrossConnectChangelog] = Field(default=None, alias="changeLog")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["href", "uuid", "type", "source", "attachmentId", "downloadHref", "changeLog"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +51,7 @@ class CrossConnectAttachmentResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.internetaccessv1.models.a_side import ASide
 from equinix.services.internetaccessv1.models.a_side_access_point_price import ASideAccessPointPrice
@@ -333,3 +332,4 @@ from equinix.services.internetaccessv1.models.virtual_device_read_model_type imp
 from equinix.services.internetaccessv1.models.virtual_device_type import VirtualDeviceType
 from equinix.services.internetaccessv1.models.vlan_dot1_q_tag import VlanDot1QTag
 from equinix.services.internetaccessv1.models.vlan_qin_q_tag import VlanQinQTag
+

@@ -16,19 +16,21 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from equinix.services.fabricv4.models.cross_connect_changelog import CrossConnectChangelog
 from equinix.services.fabricv4.models.cross_connect_service_state import CrossConnectServiceState
 from equinix.services.fabricv4.models.cross_connect_service_type import CrossConnectServiceType
 from equinix.services.fabricv4.models.patch_equipment_response import PatchEquipmentResponse
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CrossConnectServiceResponse(BaseModel):
     """
     Service ordered alongside the Cross Connect.
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Service URI.")
-    uuid: Optional[StrictStr] = Field(default=None, description="Service Identifier.")
+    uuid: Optional[UUID] = Field(default=None, description="Service Identifier.")
     type: Optional[CrossConnectServiceType] = None
     state: Optional[CrossConnectServiceState] = None
     device: Optional[PatchEquipmentResponse] = Field(default=None, description="Patch equipment device details. Returned for the XC_PATCH_EQUIPMENT service.")
@@ -38,7 +40,8 @@ class CrossConnectServiceResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "uuid", "type", "state", "device", "description", "changeLog"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +53,7 @@ class CrossConnectServiceResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **tags** | **List[str]** |  | [optional] 
 **href** | **str** | Routing protocol URI | [optional] 
-**uuid** | **str** | Routing protocol identifier | [optional] 
+**uuid** | **UUID** | Routing protocol identifier | [optional] 
 **type** | **str** |  | [default to 'BGP']
 **name** | **str** | Name of the routing protocol instance. | 
 **description** | **str** | Description of the routing protocol instance | [optional] 

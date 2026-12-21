@@ -50,7 +50,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamSubscriptionsApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
     stream_subscription_post_request = {"type":"STREAM_SUBSCRIPTION","name":"splunk1","description":"subscription-1","enabled":true,"sink":{"uri":"https://http-inputs-<host>.splunkcloud.com:<port>/services/collector/event","type":"SPLUNK_HEC","credential":{"type":"ACCESS_TOKEN","accessToken":"Splunk <my-access-token>"},"settings":{"source":"Equinix","eventIndex":"idx-hec-event","metricIndex":"idx-hec-metric"}}} # StreamSubscriptionPostRequest | 
 
     try:
@@ -69,7 +69,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
  **stream_subscription_post_request** | [**StreamSubscriptionPostRequest**](StreamSubscriptionPostRequest.md)|  | 
 
 ### Return type
@@ -135,8 +135,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamSubscriptionsApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
-    subscription_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Stream Subscription UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
+    subscription_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Stream Subscription UUID
 
     try:
         # Delete Subscription
@@ -154,8 +154,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
- **subscription_id** | **str**| Stream Subscription UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
+ **subscription_id** | **UUID**| Stream Subscription UUID | 
 
 ### Return type
 
@@ -220,8 +220,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamSubscriptionsApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
-    subscription_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Stream Subscription UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
+    subscription_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Stream Subscription UUID
 
     try:
         # Get Subscription
@@ -239,8 +239,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
- **subscription_id** | **str**| Stream Subscription UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
+ **subscription_id** | **UUID**| Stream Subscription UUID | 
 
 ### Return type
 
@@ -305,7 +305,7 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamSubscriptionsApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
     offset = 1 # int | offset (optional)
     limit = 10 # int | number of records to fetch (optional)
 
@@ -325,7 +325,7 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
  **offset** | **int**| offset | [optional] 
  **limit** | **int**| number of records to fetch | [optional] 
 
@@ -476,8 +476,8 @@ configuration = equinix.services.fabricv4.Configuration(
 with equinix.services.fabricv4.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.fabricv4.StreamSubscriptionsApi(api_client)
-    stream_id = '657400f8-d360-11e9-bb65-2a2ae2dbcce5' # str | Stream UUID
-    subscription_id = '557400f8-d360-11e9-bb65-2a2ae2dbcce4' # str | Stream Subscription UUID
+    stream_id = UUID('657400f8-d360-11e9-bb65-2a2ae2dbcce5') # UUID | Stream UUID
+    subscription_id = UUID('557400f8-d360-11e9-bb65-2a2ae2dbcce4') # UUID | Stream Subscription UUID
     stream_subscription_put_request = {"type":"STREAM_SUBSCRIPTION","name":"splunk1","description":"subscription 1","enabled":true,"metricSelector":{"include":["equinix.fabric.connection.*"]},"eventSelector":{"include":["equinix.fabric.connection.*"]},"sink":{"uri":"https://xxxxxx","type":"SPLUNK_HEC","credential":{"type":"ACCESS_TOKEN","accessToken":"my-access-token"},"settings":{"source":"Equinix","eventIndex":"idx-hec-event","metricIndex":"idx-hec-metric"},"batchEnabled":false,"batchSizeMax":50,"batchWaitTimeMax":5}} # StreamSubscriptionPutRequest | 
 
     try:
@@ -496,8 +496,8 @@ with equinix.services.fabricv4.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| Stream UUID | 
- **subscription_id** | **str**| Stream Subscription UUID | 
+ **stream_id** | **UUID**| Stream UUID | 
+ **subscription_id** | **UUID**| Stream Subscription UUID | 
  **stream_subscription_put_request** | [**StreamSubscriptionPutRequest**](StreamSubscriptionPutRequest.md)|  | 
 
 ### Return type

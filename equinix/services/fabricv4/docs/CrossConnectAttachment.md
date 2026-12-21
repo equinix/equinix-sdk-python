@@ -6,7 +6,7 @@ Cross Connect Attachment.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**attachment_id** | **str** | Attachment Identifier. | 
+**attachment_id** | **UUID** | Attachment Identifier. | 
 
 ## Example
 

@@ -19,13 +19,14 @@ from typing_extensions import Annotated
 from equinix.services.accessv1.models.create_role_assignment_input_assignment_scope import CreateRoleAssignmentInputAssignmentScope
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateRoleAssignmentInput(BaseModel):
     """
     Input for creating a role assignment, associating a principal with a role in a given scope.
     """ # noqa: E501
-    principal: Annotated[str, Field(strict=True)] = Field(description="Globally unique string identifier for a principal formatted like \"principal:...\".")
-    role_id: Annotated[str, Field(strict=True)] = Field(description="Uniquely identifies an access policy within a project.", alias="roleId")
+    principal: Annotated[str, Field(strict=True)] = Field(description="The principal to be assigned to a Role.")
+    role_id: Annotated[str, Field(strict=True)] = Field(description="Id of the Role to be assigned to the principal.", alias="roleId")
     assignment_scope: CreateRoleAssignmentInputAssignmentScope = Field(alias="assignmentScope")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["principal", "roleId", "assignmentScope"]
@@ -33,6 +34,9 @@ class CreateRoleAssignmentInput(BaseModel):
     @field_validator('principal')
     def principal_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^principal:([0-9a-zA-Z](?![^:]*-$)(?![^:]*--)[0-9a-zA-Z-]{0,35}:_?[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?:.{1,200}|service:[a-zA-Z][a-zA-Z0-9]{0,49}\/[a-zA-Z][a-zA-Z0-9]{0,49})$", value):
             raise ValueError(r"must validate the regular expression /^principal:([0-9a-zA-Z](?![^:]*-$)(?![^:]*--)[0-9a-zA-Z-]{0,35}:_?[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?:.{1,200}|service:[a-zA-Z][a-zA-Z0-9]{0,49}\/[a-zA-Z][a-zA-Z0-9]{0,49})$/")
         return value
@@ -40,12 +44,16 @@ class CreateRoleAssignmentInput(BaseModel):
     @field_validator('role_id')
     def role_id_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^role:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$", value):
             raise ValueError(r"must validate the regular expression /^role:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,8 +65,7 @@ class CreateRoleAssignmentInput(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

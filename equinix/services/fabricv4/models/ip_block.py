@@ -16,6 +16,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from equinix.services.fabricv4.models.error import Error
 from equinix.services.fabricv4.models.ip_block_account import IpBlockAccount
 from equinix.services.fabricv4.models.ip_block_asset import IpBlockAsset
@@ -30,12 +31,13 @@ from equinix.services.fabricv4.models.ip_block_state import IpBlockState
 from equinix.services.fabricv4.models.type_of_ip_block_product import TypeOfIpBlockProduct
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class IpBlock(BaseModel):
     """
     IpBlock
     """ # noqa: E501
-    uuid: StrictStr = Field(description="Unique identifier for the IP Block")
+    uuid: UUID = Field(description="Unique identifier for the IP Block")
     href: StrictStr = Field(description="Resource URL path for the IP Block")
     type: TypeOfIpBlockProduct
     state: IpBlockState
@@ -55,7 +57,8 @@ class IpBlock(BaseModel):
     __properties: ClassVar[List[str]] = ["uuid", "href", "type", "state", "ownership", "location", "prefixLength", "prefix", "order", "account", "project", "regulations", "assets", "change", "changeLog", "error"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -67,8 +70,7 @@ class IpBlock(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

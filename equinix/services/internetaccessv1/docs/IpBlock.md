@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** |  | [optional] 
+**uuid** | **UUID** |  | [optional] 
 **addressing_plans** | [**List[IpBlockAddressingPlans]**](IpBlockAddressingPlans.md) | Collection of addressing plans  | [optional] 
 **questions** | [**List[IpBlockQuestions]**](IpBlockQuestions.md) | Connection of questions  | [optional] 
 

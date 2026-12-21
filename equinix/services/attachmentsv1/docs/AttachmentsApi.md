@@ -40,7 +40,7 @@ with equinix.services.attachmentsv1.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.attachmentsv1.AttachmentsApi(api_client)
     authorization = 'authorization_example' # str | Specify the Access token with prefix 'Bearer '.
-    upload_file = None # bytearray | The file to be uploaded
+    upload_file = None # bytes | The file to be uploaded
     purpose = equinix.services.attachmentsv1.CreateAttachmentPurposeParameter() # CreateAttachmentPurposeParameter | Purpose of the file is uploaded. [ ex. LOA is for Cross connect, PO is for Purchar order ] (optional)
 
     try:
@@ -60,7 +60,7 @@ with equinix.services.attachmentsv1.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **authorization** | **str**| Specify the Access token with prefix &#39;Bearer &#39;. | 
- **upload_file** | **bytearray**| The file to be uploaded | 
+ **upload_file** | **bytes**| The file to be uploaded | 
  **purpose** | [**CreateAttachmentPurposeParameter**](.md)| Purpose of the file is uploaded. [ ex. LOA is for Cross connect, PO is for Purchar order ] | [optional] 
 
 ### Return type
@@ -114,7 +114,7 @@ configuration = equinix.services.attachmentsv1.Configuration(
 with equinix.services.attachmentsv1.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.attachmentsv1.AttachmentsApi(api_client)
-    attachment_id = 'attachment_id_example' # str | The id of the attachment.
+    attachment_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | The id of the attachment.
     authorization = 'authorization_example' # str | Specify the Access token with prefix 'Bearer '.
 
     try:
@@ -133,7 +133,7 @@ with equinix.services.attachmentsv1.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **attachment_id** | **str**| The id of the attachment. | 
+ **attachment_id** | **UUID**| The id of the attachment. | 
  **authorization** | **str**| Specify the Access token with prefix &#39;Bearer &#39;. | 
 
 ### Return type
@@ -188,7 +188,7 @@ configuration = equinix.services.attachmentsv1.Configuration(
 with equinix.services.attachmentsv1.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.attachmentsv1.AttachmentsApi(api_client)
-    attachment_id = 'attachment_id_example' # str | The id of the attachment record you want to get binary data from.
+    attachment_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | The id of the attachment record you want to get binary data from.
     authorization = 'authorization_example' # str | Specify the Access token with prefix 'Bearer '.
 
     try:
@@ -205,7 +205,7 @@ with equinix.services.attachmentsv1.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **attachment_id** | **str**| The id of the attachment record you want to get binary data from. | 
+ **attachment_id** | **UUID**| The id of the attachment record you want to get binary data from. | 
  **authorization** | **str**| Specify the Access token with prefix &#39;Bearer &#39;. | 
 
 ### Return type
@@ -262,7 +262,7 @@ configuration = equinix.services.attachmentsv1.Configuration(
 with equinix.services.attachmentsv1.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.attachmentsv1.AttachmentsApi(api_client)
-    attachment_id = 'attachment_id_example' # str | The id of the attachment.
+    attachment_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | The id of the attachment.
     authorization = 'authorization_example' # str | Specify the Access token with prefix 'Bearer '.
 
     try:
@@ -281,7 +281,7 @@ with equinix.services.attachmentsv1.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **attachment_id** | **str**| The id of the attachment. | 
+ **attachment_id** | **UUID**| The id of the attachment. | 
  **authorization** | **str**| Specify the Access token with prefix &#39;Bearer &#39;. | 
 
 ### Return type

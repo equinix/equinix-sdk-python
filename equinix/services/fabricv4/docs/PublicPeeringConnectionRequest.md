@@ -6,7 +6,7 @@ Public Peering Connection
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | connection id | [optional] 
+**uuid** | **UUID** | connection id | [optional] 
 
 ## Example
 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Cross Connect URI. | [optional] 
 **type** | [**CrossConnectType**](CrossConnectType.md) |  | [optional] 
-**uuid** | **str** | Cross Connect Identifier. | [optional] 
+**uuid** | **UUID** | Cross Connect Identifier. | [optional] 
 **name** | **str** | A short, descriptive name for this Cross Connect. | [optional] 
 **state** | [**CrossConnectState**](CrossConnectState.md) |  | [optional] 
 **allowed_actions** | [**List[CrossConnectResponseAllowedActionsInner]**](CrossConnectResponseAllowedActionsInner.md) | List of actions that can be performed on the Cross Connect based on its current state. Use these values to determine which action types are valid to submit to the actions endpoint.  | [optional] [readonly] 

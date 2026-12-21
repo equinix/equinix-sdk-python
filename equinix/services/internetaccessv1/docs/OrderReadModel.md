@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Order URI | 
-**uuid** | **str** | Order identifier | 
+**uuid** | **UUID** | Order identifier | 
 **type** | [**OrderReadModelType**](OrderReadModelType.md) |  | 
 **draft** | **bool** | Describes if the service is a draft | 
 **status** | [**OrderReadModelStatus**](OrderReadModelStatus.md) |  | 

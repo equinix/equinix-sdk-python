@@ -27,6 +27,7 @@ from equinix.services.quotesv2.models.quote_response_base_sub_channel import Quo
 from equinix.services.quotesv2.models.terms_of_use_details import TermsOfUseDetails
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class QuoteResponse(BaseModel):
     """
@@ -54,7 +55,8 @@ class QuoteResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["quoteId", "accountName", "accountNumber", "quoteRequestType", "contacts", "status", "createdDateTime", "updatedDateTime", "expirationDateTime", "channel", "subChannel", "customerReferenceId", "agreementNumber", "currencyCode", "termsOfUse", "totalPricing", "versionNumber", "details"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -66,8 +68,7 @@ class QuoteResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

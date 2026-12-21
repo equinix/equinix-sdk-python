@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **managed_policies** | [**PolicyMaskAllOfManagedPolicies**](PolicyMaskAllOfManagedPolicies.md) |  | [optional] 
 **managed_permission_sets** | [**PolicyMaskAllOfManagedPermissionSets**](PolicyMaskAllOfManagedPermissionSets.md) |  | [optional] 
-**subtract** | [**PolicyMaskAllOfSubtract**](PolicyMaskAllOfSubtract.md) |  | [optional] 
+**subtract** | [**CreatePolicyMaskBodySubtract**](CreatePolicyMaskBodySubtract.md) |  | [optional] 
 **tags** | **Dict[str, str]** | Additional user-controlled data about this resource. | 
 **description** | **str** |  | [optional] 
 **last_rev** | **str** | An opaque string that represents the expected revision of a given resource. This is provided when a resource is   updated so that if a concurrent update has occurred since the resource was read, then the collision will be detected. | 

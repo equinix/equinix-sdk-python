@@ -19,6 +19,7 @@ from equinix.services.internetaccessv1.models.geo_coordinates import GeoCoordina
 from equinix.services.internetaccessv1.models.ibx_region import IbxRegion
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Ibx(BaseModel):
     """
@@ -36,7 +37,8 @@ class Ibx(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "countryCode", "countryName", "region", "metroCode", "metroName", "ibx", "geoCoordinates"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class Ibx(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

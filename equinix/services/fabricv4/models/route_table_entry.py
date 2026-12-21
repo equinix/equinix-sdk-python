@@ -22,6 +22,7 @@ from equinix.services.fabricv4.models.route_table_entry_state import RouteTableE
 from equinix.services.fabricv4.models.route_table_entry_type import RouteTableEntryType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RouteTableEntry(BaseModel):
     """
@@ -41,7 +42,8 @@ class RouteTableEntry(BaseModel):
     __properties: ClassVar[List[str]] = ["type", "protocolType", "state", "prefix", "nextHop", "MED", "localPreference", "asPath", "connection", "changeLog"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,8 +55,7 @@ class RouteTableEntry(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

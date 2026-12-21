@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Port URI | 
 **type** | [**PortReadModelType**](PortReadModelType.md) |  | 
-**uuid** | **str** | Port identifier | 
+**uuid** | **UUID** | Port identifier | 
 
 ## Example
 

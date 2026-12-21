@@ -15,6 +15,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.changelog import Changelog
 from equinix.services.fabricv4.models.direct_connection_ipv4 import DirectConnectionIpv4
 from equinix.services.fabricv4.models.direct_connection_ipv6 import DirectConnectionIpv6
@@ -26,6 +27,7 @@ from equinix.services.fabricv4.models.routing_protocol_operation import RoutingP
 from equinix.services.fabricv4.models.routing_protocol_project import RoutingProtocolProject
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RoutingProtocolDirectData(BaseModel):
     """
@@ -36,7 +38,7 @@ class RoutingProtocolDirectData(BaseModel):
     direct_ipv4: Optional[DirectConnectionIpv4] = Field(default=None, alias="directIpv4")
     direct_ipv6: Optional[DirectConnectionIpv6] = Field(default=None, alias="directIpv6")
     href: Optional[StrictStr] = Field(default=None, description="Routing Protocol URI")
-    uuid: Optional[StrictStr] = Field(default=None, description="Routing protocol identifier")
+    uuid: Optional[UUID] = Field(default=None, description="Routing protocol identifier")
     state: Optional[RoutingProtocolBGPDataState] = None
     operation: Optional[RoutingProtocolOperation] = None
     change: Optional[RoutingProtocolChange] = None
@@ -47,7 +49,8 @@ class RoutingProtocolDirectData(BaseModel):
     __properties: ClassVar[List[str]] = ["type", "name", "directIpv4", "directIpv6", "href", "uuid", "state", "operation", "change", "changelog", "project", "connection"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -59,8 +62,7 @@ class RoutingProtocolDirectData(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

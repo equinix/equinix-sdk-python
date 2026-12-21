@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **enabled** | **bool** | defines if redundancy is enabled. | 
 **priority** | [**RedundancyPriority**](RedundancyPriority.md) |  | 
-**group** | **str** | Group identifier | 
+**group** | **UUID** | Group identifier | 
 
 ## Example
 

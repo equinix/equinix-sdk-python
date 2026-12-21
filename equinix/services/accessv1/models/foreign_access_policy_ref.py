@@ -13,23 +13,36 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, Optional
+from typing_extensions import Annotated
 from equinix.services.accessv1.models.ibx_location_condition import IbxLocationCondition
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ForeignAccessPolicyRef(BaseModel):
     """
     A reference to a foreign access policy ERN, with optional conditions.    The :foreign-access-policy value must be an AccessPolicy ERN (not a    permission set ERN).
     """ # noqa: E501
-    foreign_access_policy: Any = Field(alias="foreignAccessPolicy")
+    foreign_access_policy: Annotated[str, Field(strict=True)] = Field(description="Equinix resource name, a universally unique identifier for a resource across all clouds, regions, and   services. Formatted as   \"ern:&lt;cloudId&gt;:&lt;serviceId&gt;:&lt;regionId&gt;:&lt;projectId&gt;:&lt;resourceType&gt;:&lt;resourceId&gt;\".", alias="foreignAccessPolicy")
     condition: Optional[StrictStr] = None
     ibx_location_condition: Optional[IbxLocationCondition] = Field(default=None, alias="ibxLocationCondition")
     __properties: ClassVar[List[str]] = ["foreignAccessPolicy", "condition", "ibxLocationCondition"]
 
+    @field_validator('foreign_access_policy')
+    def foreign_access_policy_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
+        if not re.match(r"^ern:(?<cloud>[^:]{1,50}):(?<service>[^:\/]{1,50}\/[^:\/]{1,50}):(?<region>[^:]{1,50}):(?<project>[^:]{1,36}):(?<resourcetype>[^:]{1,50}):(?<resource>[^:]{1,50})$", value):
+            raise ValueError(r"must validate the regular expression /^ern:(?<cloud>[^:]{1,50}):(?<service>[^:\/]{1,50}\/[^:\/]{1,50}):(?<region>[^:]{1,50}):(?<project>[^:]{1,36}):(?<resourcetype>[^:]{1,50}):(?<resource>[^:]{1,50})$/")
+        return value
+
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -41,8 +54,7 @@ class ForeignAccessPolicyRef(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

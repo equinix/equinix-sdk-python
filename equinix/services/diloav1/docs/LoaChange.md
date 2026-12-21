@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **href** | **str** | Digital LOA document URI. | [optional] 
 **links** | [**List[Link]**](Link.md) | HATEOAS links specifying possible follow-up interactions. | [optional] 
 **type** | [**LoaChangeType**](LoaChangeType.md) |  | [optional] 
-**uuid** | **str** | Digital LOA change unique identifier. | [optional] 
+**uuid** | **UUID** | Digital LOA change unique identifier. | [optional] 
 **status** | [**LoaChangeStatus**](LoaChangeStatus.md) |  | [optional] 
 **result** | [**ChangeResult**](ChangeResult.md) |  | [optional] 
 

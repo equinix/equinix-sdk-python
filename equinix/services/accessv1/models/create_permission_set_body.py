@@ -21,6 +21,7 @@ from equinix.services.accessv1.models.inline_permission import InlinePermission
 from equinix.services.accessv1.models.user_rect_set_inner import UserRectSetInner
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreatePermissionSetBody(BaseModel):
     """
@@ -29,7 +30,7 @@ class CreatePermissionSetBody(BaseModel):
     tags: Dict[str, Annotated[str, Field(strict=True)]] = Field(description="Additional user-controlled data about this resource.")
     description: Optional[Annotated[str, Field(strict=True)]] = None
     permissions: List[UserRectSetInner] = Field(description="A set of permissions, each of which may be an inline permission, a permission set reference,   or a foreign access policy reference.")
-    intersect: Optional[Any] = Field(default=None, description="Entries must appear in both the `intersect` field and the `permissions` to be in the                 results from this permission object.")
+    intersect: Optional[List[UserRectSetInner]] = Field(default=None, description="Entries must appear in both the `intersect` field and the `permissions` to be in the                 results from this permission object.")
     subtract: Optional[List[InlinePermission]] = Field(default=None, description="Entries in the `subtract` field are not included in the results from this permission                object.")
     permission_set_id: Annotated[str, Field(strict=True)] = Field(description="Uniquely identifies a PermissionSet within a project.", alias="permissionSetId")
     allow_bad_refs: Optional[CreatePermissionSetBodyAllowBadRefs] = Field(default=None, alias="allowBadRefs")
@@ -41,6 +42,9 @@ class CreatePermissionSetBody(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.{0,500}$", value):
             raise ValueError(r"must validate the regular expression /^.{0,500}$/")
         return value
@@ -48,12 +52,16 @@ class CreatePermissionSetBody(BaseModel):
     @field_validator('permission_set_id')
     def permission_set_id_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^permissionset:[a-zA-Z](?![^:]*-$)(?![^:]*--)[a-zA-Z0-9-]{0,49}$", value):
             raise ValueError(r"must validate the regular expression /^permissionset:[a-zA-Z](?![^:]*-$)(?![^:]*--)[a-zA-Z0-9-]{0,49}$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -65,8 +73,7 @@ class CreatePermissionSetBody(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -98,6 +105,13 @@ class CreatePermissionSetBody(BaseModel):
                 if _item_permissions:
                     _items.append(_item_permissions.to_dict())
             _dict['permissions'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in intersect (list)
+        _items = []
+        if self.intersect:
+            for _item_intersect in self.intersect:
+                if _item_intersect:
+                    _items.append(_item_intersect.to_dict())
+            _dict['intersect'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in subtract (list)
         _items = []
         if self.subtract:
@@ -120,7 +134,7 @@ class CreatePermissionSetBody(BaseModel):
             "tags": obj.get("tags"),
             "description": obj.get("description"),
             "permissions": [UserRectSetInner.from_dict(_item) for _item in obj["permissions"]] if obj.get("permissions") is not None else None,
-            "intersect": obj.get("intersect"),
+            "intersect": [UserRectSetInner.from_dict(_item) for _item in obj["intersect"]] if obj.get("intersect") is not None else None,
             "subtract": [InlinePermission.from_dict(_item) for _item in obj["subtract"]] if obj.get("subtract") is not None else None,
             "permissionSetId": obj.get("permissionSetId"),
             "allowBadRefs": obj.get("allowBadRefs")

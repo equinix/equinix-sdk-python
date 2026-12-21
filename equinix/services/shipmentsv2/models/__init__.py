@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.shipmentsv2.models.attachment import Attachment
 from equinix.services.shipmentsv2.models.contact_request_non_registered_user import ContactRequestNonRegisteredUser
@@ -44,3 +43,4 @@ from equinix.services.shipmentsv2.models.shipment_create_type import ShipmentCre
 from equinix.services.shipmentsv2.models.shipment_modify_request import ShipmentModifyRequest
 from equinix.services.shipmentsv2.models.shipment_modify_request_details import ShipmentModifyRequestDetails
 from equinix.services.shipmentsv2.models.timezone import Timezone
+

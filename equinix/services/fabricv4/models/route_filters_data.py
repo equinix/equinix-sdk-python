@@ -15,6 +15,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.changelog import Changelog
 from equinix.services.fabricv4.models.route_filters_base_type import RouteFiltersBaseType
 from equinix.services.fabricv4.models.route_filters_change import RouteFiltersChange
@@ -22,6 +23,7 @@ from equinix.services.fabricv4.models.route_filters_data_not_matched_rule_action
 from equinix.services.fabricv4.models.route_filters_data_project import RouteFiltersDataProject
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RouteFiltersData(BaseModel):
     """
@@ -29,7 +31,7 @@ class RouteFiltersData(BaseModel):
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Route filter URI")
     type: Optional[RouteFiltersBaseType] = None
-    uuid: Optional[StrictStr] = Field(default=None, description="Route filter identifier")
+    uuid: Optional[UUID] = Field(default=None, description="Route filter identifier")
     name: Optional[StrictStr] = None
     description: Optional[StrictStr] = Field(default=None, description="Customer-provided connection description")
     change: Optional[RouteFiltersChange] = None
@@ -42,7 +44,8 @@ class RouteFiltersData(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "type", "uuid", "name", "description", "change", "notMatchedRuleAction", "connectionsCount", "rulesCount", "project", "changelog"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +57,7 @@ class RouteFiltersData(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

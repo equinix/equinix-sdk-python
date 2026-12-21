@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **change** | [**Change**](Change.md) |  | 
 **change_log** | [**ChangeLog**](ChangeLog.md) |  | [optional] 
 **order** | [**ServiceOrderReadModel**](ServiceOrderReadModel.md) |  | [optional] 
-**uuid** | **str** | Service identifier | 
+**uuid** | **UUID** | Service identifier | 
 **state** | [**ServiceState**](ServiceState.md) |  | 
 **use_case** | [**UseCase**](UseCase.md) |  | 
 

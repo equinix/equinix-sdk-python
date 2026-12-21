@@ -16,6 +16,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from equinix.services.fabricv4.models.changelog import Changelog
 from equinix.services.fabricv4.models.ipv4 import Ipv4
 from equinix.services.fabricv4.models.md5 import Md5
@@ -30,6 +31,7 @@ from equinix.services.fabricv4.models.time_service_operation import TimeServiceO
 from equinix.services.fabricv4.models.virtual_connection_time_service_response import VirtualConnectionTimeServiceResponse
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PrecisionTimeServiceResponse(BaseModel):
     """
@@ -38,7 +40,7 @@ class PrecisionTimeServiceResponse(BaseModel):
     href: StrictStr = Field(description="Precision Time Service URI.")
     type: PrecisionTimeServiceResponseType
     name: Optional[StrictStr] = Field(default=None, description="Precision Time Service Name.")
-    uuid: StrictStr = Field(description="Precision Time Service UUID.")
+    uuid: UUID = Field(description="Precision Time Service UUID.")
     state: PrecisionTimeServiceResponseState
     operation: Optional[TimeServiceOperation] = None
     package: PrecisionTimePackagePostResponse
@@ -54,7 +56,8 @@ class PrecisionTimeServiceResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "type", "name", "uuid", "state", "operation", "package", "connections", "ipv4", "ntpAdvancedConfiguration", "ptpAdvancedConfiguration", "project", "account", "order", "changeLog"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -66,8 +69,7 @@ class PrecisionTimeServiceResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

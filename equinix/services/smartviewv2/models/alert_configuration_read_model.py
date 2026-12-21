@@ -16,6 +16,7 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.smartviewv2.models.alert_configuration_read_model_creator import AlertConfigurationReadModelCreator
 from equinix.services.smartviewv2.models.alert_configuration_read_model_state import AlertConfigurationReadModelState
 from equinix.services.smartviewv2.models.power_alert_condition import PowerAlertCondition
@@ -23,12 +24,13 @@ from equinix.services.smartviewv2.models.power_alert_configuration_asset import 
 from equinix.services.smartviewv2.models.power_alert_recipient import PowerAlertRecipient
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AlertConfigurationReadModel(BaseModel):
     """
     Represents a single power alert configuration
     """ # noqa: E501
-    alert_configuration_uid: Optional[StrictStr] = Field(default=None, description="Unique identifier of the alert configuration", alias="alertConfigurationUid")
+    alert_configuration_uid: Optional[UUID] = Field(default=None, description="Unique identifier of the alert configuration", alias="alertConfigurationUid")
     ibx: Optional[StrictStr] = Field(default=None, description="IBX code associated with the alert configuration")
     state: Optional[AlertConfigurationReadModelState] = None
     section: Optional[StrictStr] = Field(default=None, description="Section type of the alert configuration")
@@ -43,7 +45,8 @@ class AlertConfigurationReadModel(BaseModel):
     __properties: ClassVar[List[str]] = ["alertConfigurationUid", "ibx", "state", "section", "source", "condition", "recipients", "creator", "createdOn", "updatedOn", "assets"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +58,7 @@ class AlertConfigurationReadModel(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -137,14 +139,12 @@ class AlertConfigurationReadModel(BaseModel):
             "creator": AlertConfigurationReadModelCreator.from_dict(obj["creator"]) if obj.get("creator") is not None else None,
             "createdOn": obj.get("createdOn"),
             "updatedOn": obj.get("updatedOn"),
-            "assets": dict(
-                (_k,
-                        [PowerAlertConfigurationAsset.from_dict(_item) for _item in _v]
-                        if _v is not None
-                        else None
-                )
-                for _k, _v in obj.get("assets", {}).items()
-            )
+            "assets": {
+                _k: [PowerAlertConfigurationAsset.from_dict(_item) for _item in _v] if _v is not None else None
+                for _k, _v in obj["assets"].items()
+            }
+            if obj.get("assets") is not None
+            else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

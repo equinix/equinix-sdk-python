@@ -15,22 +15,25 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
+from uuid import UUID
 from equinix.services.fabricv4.models.ip_block_product_type import IpBlockProductType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class IpBlockAsset(BaseModel):
     """
     IpBlockAsset
     """ # noqa: E501
     type: IpBlockProductType
-    uuid: StrictStr = Field(description="Unique identifier for the asset")
+    uuid: UUID = Field(description="Unique identifier for the asset")
     href: StrictStr = Field(description="Resource URL path for the linked resource")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["type", "uuid", "href"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -42,8 +45,7 @@ class IpBlockAsset(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

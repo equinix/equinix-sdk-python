@@ -17,11 +17,12 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from equinix.services.accessv1.models.access_policy_disabled_policy import AccessPolicyDisabledPolicy
+from equinix.services.accessv1.models.create_policy_mask_body_subtract import CreatePolicyMaskBodySubtract
 from equinix.services.accessv1.models.policy_mask_all_of_managed_permission_sets import PolicyMaskAllOfManagedPermissionSets
 from equinix.services.accessv1.models.policy_mask_all_of_managed_policies import PolicyMaskAllOfManagedPolicies
-from equinix.services.accessv1.models.policy_mask_all_of_subtract import PolicyMaskAllOfSubtract
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PolicyMask(BaseModel):
     """
@@ -39,7 +40,7 @@ class PolicyMask(BaseModel):
     updated_by: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="A string indicating the principal who last invoked an operation to update the resource.", alias="updatedBy")
     policy_mask_id: Annotated[str, Field(strict=True)] = Field(description="Uniquely identifies a policy mask globally or within a governing project.", alias="policyMaskId")
     managed_policies: Optional[PolicyMaskAllOfManagedPolicies] = Field(default=None, alias="managedPolicies")
-    subtract: Optional[PolicyMaskAllOfSubtract] = None
+    subtract: Optional[CreatePolicyMaskBodySubtract] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["description", "tags", "managedPermissionSets", "updatedAt", "createdBy", "createdAt", "rev", "ern", "disabledPolicy", "updatedBy", "policyMaskId", "managedPolicies", "subtract"]
 
@@ -48,6 +49,9 @@ class PolicyMask(BaseModel):
         """Validates the regular expression"""
         if value is None:
             return value
+
+        if not isinstance(value, str):
+            value = str(value)
 
         if not re.match(r"^.{0,500}$", value):
             raise ValueError(r"must validate the regular expression /^.{0,500}$/")
@@ -59,6 +63,9 @@ class PolicyMask(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -68,6 +75,9 @@ class PolicyMask(BaseModel):
         """Validates the regular expression"""
         if value is None:
             return value
+
+        if not isinstance(value, str):
+            value = str(value)
 
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
@@ -79,6 +89,9 @@ class PolicyMask(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -86,6 +99,9 @@ class PolicyMask(BaseModel):
     @field_validator('rev')
     def rev_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -93,6 +109,9 @@ class PolicyMask(BaseModel):
     @field_validator('ern')
     def ern_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^ern:(?<cloud>[^:]{1,50}):(?<service>[^:\/]{1,50}\/[^:\/]{1,50}):(?<region>[^:]{1,50}):(?<project>[^:]{1,36}):(?<resourcetype>[^:]{1,50}):(?<resource>[^:]{1,50})$", value):
             raise ValueError(r"must validate the regular expression /^ern:(?<cloud>[^:]{1,50}):(?<service>[^:\/]{1,50}\/[^:\/]{1,50}):(?<region>[^:]{1,50}):(?<project>[^:]{1,36}):(?<resourcetype>[^:]{1,50}):(?<resource>[^:]{1,50})$/")
         return value
@@ -103,6 +122,9 @@ class PolicyMask(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.*$", value):
             raise ValueError(r"must validate the regular expression /^.*$/")
         return value
@@ -110,12 +132,16 @@ class PolicyMask(BaseModel):
     @field_validator('policy_mask_id')
     def policy_mask_id_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^policymask:[a-zA-Z](?![^:]*-$)(?![^:]*--)[a-zA-Z0-9-]{0,49}$", value):
             raise ValueError(r"must validate the regular expression /^policymask:[a-zA-Z](?![^:]*-$)(?![^:]*--)[a-zA-Z0-9-]{0,49}$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -127,8 +153,7 @@ class PolicyMask(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -193,7 +218,7 @@ class PolicyMask(BaseModel):
             "updatedBy": obj.get("updatedBy"),
             "policyMaskId": obj.get("policyMaskId"),
             "managedPolicies": PolicyMaskAllOfManagedPolicies.from_dict(obj["managedPolicies"]) if obj.get("managedPolicies") is not None else None,
-            "subtract": PolicyMaskAllOfSubtract.from_dict(obj["subtract"]) if obj.get("subtract") is not None else None
+            "subtract": CreatePolicyMaskBodySubtract.from_dict(obj["subtract"]) if obj.get("subtract") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

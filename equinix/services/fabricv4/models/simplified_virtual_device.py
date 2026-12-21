@@ -15,17 +15,19 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.simplified_account import SimplifiedAccount
 from equinix.services.fabricv4.models.simplified_virtual_device_type import SimplifiedVirtualDeviceType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SimplifiedVirtualDevice(BaseModel):
     """
     SimplifiedVirtualDevice
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="url to entity")
-    uuid: Optional[StrictStr] = Field(default=None, description="Network Edge assigned Virtual Device Identifier")
+    uuid: Optional[UUID] = Field(default=None, description="Network Edge assigned Virtual Device Identifier")
     name: Optional[StrictStr] = Field(default=None, description="Customer-assigned Virtual Device name")
     type: Optional[SimplifiedVirtualDeviceType] = None
     account: Optional[SimplifiedAccount] = None
@@ -34,7 +36,8 @@ class SimplifiedVirtualDevice(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "uuid", "name", "type", "account", "cluster"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +49,7 @@ class SimplifiedVirtualDevice(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

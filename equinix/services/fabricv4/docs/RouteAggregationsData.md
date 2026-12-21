@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Route Aggregation URI | [optional] 
 **type** | [**RouteAggregationsBaseType**](RouteAggregationsBaseType.md) |  | [optional] 
-**uuid** | **str** | Route Aggregation identifier | [optional] 
+**uuid** | **UUID** | Route Aggregation identifier | [optional] 
 **name** | **str** |  | [optional] 
 **description** | **str** | Customer-provided connection description | [optional] 
 **change** | [**RouteAggregationsChange**](RouteAggregationsChange.md) |  | [optional] 

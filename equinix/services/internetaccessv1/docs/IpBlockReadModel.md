@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Ip block URI | [optional] 
-**uuid** | **str** |  | [optional] 
+**uuid** | **UUID** |  | [optional] 
 **type** | [**IpBlockReadModelType**](IpBlockReadModelType.md) |  | 
 
 ## Example

@@ -6,7 +6,7 @@ Properties of this object can be used in search in form of JsonPointers unless s
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Unique identifier assigned to the service. Either the uuid or the remaining attributes must be supplied. | [optional] 
+**uuid** | **UUID** | Unique identifier assigned to the service. Either the uuid or the remaining attributes must be supplied. | [optional] 
 **type** | [**ServicePriceType**](ServicePriceType.md) |  | [optional] 
 **bandwidth** | **int** | Connection bandwidth (Mbps). | [optional] 
 **min_bandwidth_commit** | **int** | Minimum bandwidth commit (Mbps). Used in case of Burst Based billing. | [optional] 

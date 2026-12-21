@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Virtual device identifier | 
+**uuid** | **UUID** | Virtual device identifier | 
 **type** | [**VirtualDeviceReadModelType**](VirtualDeviceReadModelType.md) |  | [optional] 
 **href** | **str** | Virtual device URI | [optional] 
 

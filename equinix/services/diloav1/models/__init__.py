@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.diloav1.models.accept_action import AcceptAction
 from equinix.services.diloav1.models.additional_info import AdditionalInfo
@@ -78,3 +77,4 @@ from equinix.services.diloav1.models.state import State
 from equinix.services.diloav1.models.unauthorize_action import UnauthorizeAction
 from equinix.services.diloav1.models.user_action import UserAction
 from equinix.services.diloav1.models.user_action_type import UserActionType
+

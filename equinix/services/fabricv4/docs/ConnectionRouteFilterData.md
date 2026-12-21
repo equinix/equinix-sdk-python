@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Route filter URI | [optional] 
 **type** | [**ConnectionRouteFilterDataType**](ConnectionRouteFilterDataType.md) |  | [optional] 
-**uuid** | **str** | Route Filter identifier | [optional] 
+**uuid** | **UUID** | Route Filter identifier | [optional] 
 **attachment_status** | [**ConnectionRouteAggregationDataAttachmentStatus**](ConnectionRouteAggregationDataAttachmentStatus.md) |  | [optional] 
 **direction** | [**ConnectionRouteFilterDataDirection**](ConnectionRouteFilterDataDirection.md) |  | [optional] 
 **change_log** | [**Changelog**](Changelog.md) |  | [optional] 

@@ -6,8 +6,8 @@ Input for creating a role assignment, associating a principal with a role in a g
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**principal** | **str** | Globally unique string identifier for a principal formatted like \&quot;principal:...\&quot;. | 
-**role_id** | **str** | Uniquely identifies an access policy within a project. | 
+**principal** | **str** | The principal to be assigned to a Role. | 
+**role_id** | **str** | Id of the Role to be assigned to the principal. | 
 **assignment_scope** | [**CreateRoleAssignmentInputAssignmentScope**](CreateRoleAssignmentInputAssignmentScope.md) |  | 
 
 ## Example

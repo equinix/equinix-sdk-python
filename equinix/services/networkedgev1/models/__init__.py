@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.networkedgev1.models.acl_details import ACLDetails
 from equinix.services.networkedgev1.models.acl_details_interface_type import ACLDetailsInterfaceType
@@ -165,3 +164,4 @@ from equinix.services.networkedgev1.models.virtual_device_request_ip_type import
 from equinix.services.networkedgev1.models.virtual_device_request_license_mode import VirtualDeviceRequestLicenseMode
 from equinix.services.networkedgev1.models.virtual_device_type import VirtualDeviceType
 from equinix.services.networkedgev1.models.virtual_device_type_category import VirtualDeviceTypeCategory
+

@@ -12,70 +12,137 @@
 
 __version__ = "0.23.0"
 
+# Define package exports
+__all__ = [
+    "CaseApi",
+    "ApiResponse",
+    "ApiClient",
+    "Configuration",
+    "OpenApiException",
+    "ApiTypeError",
+    "ApiValueError",
+    "ApiKeyError",
+    "ApiAttributeError",
+    "ApiException",
+    "Attachment",
+    "AttachmentSource",
+    "CancelCase",
+    "CancelCaseResponse",
+    "CancelCaseResponseStatus",
+    "Case",
+    "CaseContactsInner",
+    "ContactRequestNonRegisteredUser",
+    "ContactRequestRegisteredUser",
+    "ContactResponse",
+    "ContactResponseDetailsInner",
+    "ContactResponseDetailsInnerType",
+    "ContactsRequestDetails",
+    "ContactsRequestDetailsType",
+    "Email",
+    "EmailDetailsResponse",
+    "ErrorAdditionalInfo",
+    "ErrorInner",
+    "FieldDefinition",
+    "FieldDefinitionDataType",
+    "ListTicketCodesCategoriesParameterInner",
+    "ModifyCase",
+    "ModifyCaseResponse",
+    "ModifyCaseResponseResult",
+    "ModifyTicketResponse",
+    "RequestSchemaResponse",
+    "SingleCaseResponseV2",
+    "SingleCaseResponseV2Channel",
+    "SingleCaseResponseV2Location",
+    "SingleCaseResponseV2NotesInner",
+    "SingleCaseResponseV2NotesInnerType",
+    "SingleCaseResponseV2OtherDetails",
+    "SingleCaseResponseV2OtherDetailsAdditionalInfoInner",
+    "SingleCaseResponseV2OtherDetailsDetailsInner",
+    "SingleCaseResponseV2OtherDetailsDetailsInnerAdditionalInfoInner",
+    "SingleCaseResponseV2OtherDetailsDetailsInnerEstimatedCompletion",
+    "SingleCaseResponseV2OtherDetailsDetailsInnerProductType",
+    "SingleCaseResponseV2OtherDetailsDetailsInnerRequestType",
+    "SingleCaseResponseV2OtherDetailsDetailsInnerStatus",
+    "SingleCaseResponseV2OtherDetailsRecordType",
+    "SingleCaseResponseV2OtherDetailsStatusHistoryInner",
+    "SingleCaseResponseV2OtherDetailsSubChannel",
+    "StatusResponse",
+    "TicketCode",
+    "TicketCodeDeprecation",
+    "TicketCodeList",
+    "TicketCodePagination",
+    "TicketCodeStatus",
+    "TicketResponse",
+    "TicketResponseType",
+    "TypeOfTheContact",
+    "UnauthorizedErrorInner",
+]
+
 # import apis into sdk package
-from equinix.services.supportv2.api.case_api import CaseApi
+from equinix.services.supportv2.api.case_api import CaseApi as CaseApi
 
 # import ApiClient
-from equinix.services.supportv2.api_response import ApiResponse
-from equinix.services.supportv2.api_client import ApiClient
-from equinix.services.supportv2.configuration import Configuration
-from equinix.services.supportv2.exceptions import OpenApiException
-from equinix.services.supportv2.exceptions import ApiTypeError
-from equinix.services.supportv2.exceptions import ApiValueError
-from equinix.services.supportv2.exceptions import ApiKeyError
-from equinix.services.supportv2.exceptions import ApiAttributeError
-from equinix.services.supportv2.exceptions import ApiException
+from equinix.services.supportv2.api_response import ApiResponse as ApiResponse
+from equinix.services.supportv2.api_client import ApiClient as ApiClient
+from equinix.services.supportv2.configuration import Configuration as Configuration
+from equinix.services.supportv2.exceptions import OpenApiException as OpenApiException
+from equinix.services.supportv2.exceptions import ApiTypeError as ApiTypeError
+from equinix.services.supportv2.exceptions import ApiValueError as ApiValueError
+from equinix.services.supportv2.exceptions import ApiKeyError as ApiKeyError
+from equinix.services.supportv2.exceptions import ApiAttributeError as ApiAttributeError
+from equinix.services.supportv2.exceptions import ApiException as ApiException
 
 # import models into sdk package
-from equinix.services.supportv2.models.attachment import Attachment
-from equinix.services.supportv2.models.attachment_source import AttachmentSource
-from equinix.services.supportv2.models.cancel_case import CancelCase
-from equinix.services.supportv2.models.cancel_case_response import CancelCaseResponse
-from equinix.services.supportv2.models.cancel_case_response_status import CancelCaseResponseStatus
-from equinix.services.supportv2.models.case import Case
-from equinix.services.supportv2.models.case_contacts_inner import CaseContactsInner
-from equinix.services.supportv2.models.contact_request_non_registered_user import ContactRequestNonRegisteredUser
-from equinix.services.supportv2.models.contact_request_registered_user import ContactRequestRegisteredUser
-from equinix.services.supportv2.models.contact_response import ContactResponse
-from equinix.services.supportv2.models.contact_response_details_inner import ContactResponseDetailsInner
-from equinix.services.supportv2.models.contact_response_details_inner_type import ContactResponseDetailsInnerType
-from equinix.services.supportv2.models.contacts_request_details import ContactsRequestDetails
-from equinix.services.supportv2.models.contacts_request_details_type import ContactsRequestDetailsType
-from equinix.services.supportv2.models.email import Email
-from equinix.services.supportv2.models.email_details_response import EmailDetailsResponse
-from equinix.services.supportv2.models.error_additional_info import ErrorAdditionalInfo
-from equinix.services.supportv2.models.error_inner import ErrorInner
-from equinix.services.supportv2.models.field_definition import FieldDefinition
-from equinix.services.supportv2.models.field_definition_data_type import FieldDefinitionDataType
-from equinix.services.supportv2.models.list_ticket_codes_categories_parameter_inner import ListTicketCodesCategoriesParameterInner
-from equinix.services.supportv2.models.modify_case import ModifyCase
-from equinix.services.supportv2.models.modify_case_response import ModifyCaseResponse
-from equinix.services.supportv2.models.modify_case_response_result import ModifyCaseResponseResult
-from equinix.services.supportv2.models.modify_ticket_response import ModifyTicketResponse
-from equinix.services.supportv2.models.request_schema_response import RequestSchemaResponse
-from equinix.services.supportv2.models.single_case_response_v2 import SingleCaseResponseV2
-from equinix.services.supportv2.models.single_case_response_v2_channel import SingleCaseResponseV2Channel
-from equinix.services.supportv2.models.single_case_response_v2_location import SingleCaseResponseV2Location
-from equinix.services.supportv2.models.single_case_response_v2_notes_inner import SingleCaseResponseV2NotesInner
-from equinix.services.supportv2.models.single_case_response_v2_notes_inner_type import SingleCaseResponseV2NotesInnerType
-from equinix.services.supportv2.models.single_case_response_v2_other_details import SingleCaseResponseV2OtherDetails
-from equinix.services.supportv2.models.single_case_response_v2_other_details_additional_info_inner import SingleCaseResponseV2OtherDetailsAdditionalInfoInner
-from equinix.services.supportv2.models.single_case_response_v2_other_details_details_inner import SingleCaseResponseV2OtherDetailsDetailsInner
-from equinix.services.supportv2.models.single_case_response_v2_other_details_details_inner_additional_info_inner import SingleCaseResponseV2OtherDetailsDetailsInnerAdditionalInfoInner
-from equinix.services.supportv2.models.single_case_response_v2_other_details_details_inner_estimated_completion import SingleCaseResponseV2OtherDetailsDetailsInnerEstimatedCompletion
-from equinix.services.supportv2.models.single_case_response_v2_other_details_details_inner_product_type import SingleCaseResponseV2OtherDetailsDetailsInnerProductType
-from equinix.services.supportv2.models.single_case_response_v2_other_details_details_inner_request_type import SingleCaseResponseV2OtherDetailsDetailsInnerRequestType
-from equinix.services.supportv2.models.single_case_response_v2_other_details_details_inner_status import SingleCaseResponseV2OtherDetailsDetailsInnerStatus
-from equinix.services.supportv2.models.single_case_response_v2_other_details_record_type import SingleCaseResponseV2OtherDetailsRecordType
-from equinix.services.supportv2.models.single_case_response_v2_other_details_status_history_inner import SingleCaseResponseV2OtherDetailsStatusHistoryInner
-from equinix.services.supportv2.models.single_case_response_v2_other_details_sub_channel import SingleCaseResponseV2OtherDetailsSubChannel
-from equinix.services.supportv2.models.status_response import StatusResponse
-from equinix.services.supportv2.models.ticket_code import TicketCode
-from equinix.services.supportv2.models.ticket_code_deprecation import TicketCodeDeprecation
-from equinix.services.supportv2.models.ticket_code_list import TicketCodeList
-from equinix.services.supportv2.models.ticket_code_pagination import TicketCodePagination
-from equinix.services.supportv2.models.ticket_code_status import TicketCodeStatus
-from equinix.services.supportv2.models.ticket_response import TicketResponse
-from equinix.services.supportv2.models.ticket_response_type import TicketResponseType
-from equinix.services.supportv2.models.type_of_the_contact import TypeOfTheContact
-from equinix.services.supportv2.models.unauthorized_error_inner import UnauthorizedErrorInner
+from equinix.services.supportv2.models.attachment import Attachment as Attachment
+from equinix.services.supportv2.models.attachment_source import AttachmentSource as AttachmentSource
+from equinix.services.supportv2.models.cancel_case import CancelCase as CancelCase
+from equinix.services.supportv2.models.cancel_case_response import CancelCaseResponse as CancelCaseResponse
+from equinix.services.supportv2.models.cancel_case_response_status import CancelCaseResponseStatus as CancelCaseResponseStatus
+from equinix.services.supportv2.models.case import Case as Case
+from equinix.services.supportv2.models.case_contacts_inner import CaseContactsInner as CaseContactsInner
+from equinix.services.supportv2.models.contact_request_non_registered_user import ContactRequestNonRegisteredUser as ContactRequestNonRegisteredUser
+from equinix.services.supportv2.models.contact_request_registered_user import ContactRequestRegisteredUser as ContactRequestRegisteredUser
+from equinix.services.supportv2.models.contact_response import ContactResponse as ContactResponse
+from equinix.services.supportv2.models.contact_response_details_inner import ContactResponseDetailsInner as ContactResponseDetailsInner
+from equinix.services.supportv2.models.contact_response_details_inner_type import ContactResponseDetailsInnerType as ContactResponseDetailsInnerType
+from equinix.services.supportv2.models.contacts_request_details import ContactsRequestDetails as ContactsRequestDetails
+from equinix.services.supportv2.models.contacts_request_details_type import ContactsRequestDetailsType as ContactsRequestDetailsType
+from equinix.services.supportv2.models.email import Email as Email
+from equinix.services.supportv2.models.email_details_response import EmailDetailsResponse as EmailDetailsResponse
+from equinix.services.supportv2.models.error_additional_info import ErrorAdditionalInfo as ErrorAdditionalInfo
+from equinix.services.supportv2.models.error_inner import ErrorInner as ErrorInner
+from equinix.services.supportv2.models.field_definition import FieldDefinition as FieldDefinition
+from equinix.services.supportv2.models.field_definition_data_type import FieldDefinitionDataType as FieldDefinitionDataType
+from equinix.services.supportv2.models.list_ticket_codes_categories_parameter_inner import ListTicketCodesCategoriesParameterInner as ListTicketCodesCategoriesParameterInner
+from equinix.services.supportv2.models.modify_case import ModifyCase as ModifyCase
+from equinix.services.supportv2.models.modify_case_response import ModifyCaseResponse as ModifyCaseResponse
+from equinix.services.supportv2.models.modify_case_response_result import ModifyCaseResponseResult as ModifyCaseResponseResult
+from equinix.services.supportv2.models.modify_ticket_response import ModifyTicketResponse as ModifyTicketResponse
+from equinix.services.supportv2.models.request_schema_response import RequestSchemaResponse as RequestSchemaResponse
+from equinix.services.supportv2.models.single_case_response_v2 import SingleCaseResponseV2 as SingleCaseResponseV2
+from equinix.services.supportv2.models.single_case_response_v2_channel import SingleCaseResponseV2Channel as SingleCaseResponseV2Channel
+from equinix.services.supportv2.models.single_case_response_v2_location import SingleCaseResponseV2Location as SingleCaseResponseV2Location
+from equinix.services.supportv2.models.single_case_response_v2_notes_inner import SingleCaseResponseV2NotesInner as SingleCaseResponseV2NotesInner
+from equinix.services.supportv2.models.single_case_response_v2_notes_inner_type import SingleCaseResponseV2NotesInnerType as SingleCaseResponseV2NotesInnerType
+from equinix.services.supportv2.models.single_case_response_v2_other_details import SingleCaseResponseV2OtherDetails as SingleCaseResponseV2OtherDetails
+from equinix.services.supportv2.models.single_case_response_v2_other_details_additional_info_inner import SingleCaseResponseV2OtherDetailsAdditionalInfoInner as SingleCaseResponseV2OtherDetailsAdditionalInfoInner
+from equinix.services.supportv2.models.single_case_response_v2_other_details_details_inner import SingleCaseResponseV2OtherDetailsDetailsInner as SingleCaseResponseV2OtherDetailsDetailsInner
+from equinix.services.supportv2.models.single_case_response_v2_other_details_details_inner_additional_info_inner import SingleCaseResponseV2OtherDetailsDetailsInnerAdditionalInfoInner as SingleCaseResponseV2OtherDetailsDetailsInnerAdditionalInfoInner
+from equinix.services.supportv2.models.single_case_response_v2_other_details_details_inner_estimated_completion import SingleCaseResponseV2OtherDetailsDetailsInnerEstimatedCompletion as SingleCaseResponseV2OtherDetailsDetailsInnerEstimatedCompletion
+from equinix.services.supportv2.models.single_case_response_v2_other_details_details_inner_product_type import SingleCaseResponseV2OtherDetailsDetailsInnerProductType as SingleCaseResponseV2OtherDetailsDetailsInnerProductType
+from equinix.services.supportv2.models.single_case_response_v2_other_details_details_inner_request_type import SingleCaseResponseV2OtherDetailsDetailsInnerRequestType as SingleCaseResponseV2OtherDetailsDetailsInnerRequestType
+from equinix.services.supportv2.models.single_case_response_v2_other_details_details_inner_status import SingleCaseResponseV2OtherDetailsDetailsInnerStatus as SingleCaseResponseV2OtherDetailsDetailsInnerStatus
+from equinix.services.supportv2.models.single_case_response_v2_other_details_record_type import SingleCaseResponseV2OtherDetailsRecordType as SingleCaseResponseV2OtherDetailsRecordType
+from equinix.services.supportv2.models.single_case_response_v2_other_details_status_history_inner import SingleCaseResponseV2OtherDetailsStatusHistoryInner as SingleCaseResponseV2OtherDetailsStatusHistoryInner
+from equinix.services.supportv2.models.single_case_response_v2_other_details_sub_channel import SingleCaseResponseV2OtherDetailsSubChannel as SingleCaseResponseV2OtherDetailsSubChannel
+from equinix.services.supportv2.models.status_response import StatusResponse as StatusResponse
+from equinix.services.supportv2.models.ticket_code import TicketCode as TicketCode
+from equinix.services.supportv2.models.ticket_code_deprecation import TicketCodeDeprecation as TicketCodeDeprecation
+from equinix.services.supportv2.models.ticket_code_list import TicketCodeList as TicketCodeList
+from equinix.services.supportv2.models.ticket_code_pagination import TicketCodePagination as TicketCodePagination
+from equinix.services.supportv2.models.ticket_code_status import TicketCodeStatus as TicketCodeStatus
+from equinix.services.supportv2.models.ticket_response import TicketResponse as TicketResponse
+from equinix.services.supportv2.models.ticket_response_type import TicketResponseType as TicketResponseType
+from equinix.services.supportv2.models.type_of_the_contact import TypeOfTheContact as TypeOfTheContact
+from equinix.services.supportv2.models.unauthorized_error_inner import UnauthorizedErrorInner as UnauthorizedErrorInner
+

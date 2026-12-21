@@ -7,7 +7,7 @@ ASN Record
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** |  | [optional] 
-**uuid** | **str** | Unique identifier for the ASN record | [optional] 
+**uuid** | **UUID** | Unique identifier for the ASN record | [optional] 
 **state** | [**AsnState**](AsnState.md) |  | [optional] 
 **project** | [**Project**](Project.md) |  | [optional] 
 **number** | **int** | Autonomous System Number | [optional] 

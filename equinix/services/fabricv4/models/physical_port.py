@@ -16,6 +16,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from equinix.services.fabricv4.models.physical_port_type import PhysicalPortType
 from equinix.services.fabricv4.models.port_additional_info import PortAdditionalInfo
 from equinix.services.fabricv4.models.port_demarcation_point import PortDemarcationPoint
@@ -28,6 +29,7 @@ from equinix.services.fabricv4.models.port_tether import PortTether
 from equinix.services.fabricv4.models.simplified_account import SimplifiedAccount
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PhysicalPort(BaseModel):
     """
@@ -40,7 +42,7 @@ class PhysicalPort(BaseModel):
     account: Optional[SimplifiedAccount] = None
     interface_speed: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Physical Port Speed in Mbps", alias="interfaceSpeed")
     interface_type: Optional[StrictStr] = Field(default=None, description="Physical Port Interface Type", alias="interfaceType")
-    uuid: Optional[StrictStr] = Field(default=None, description="Equinix assigned response attribute for physical port identifier")
+    uuid: Optional[UUID] = Field(default=None, description="Equinix assigned response attribute for physical port identifier")
     tether: Optional[PortTether] = None
     demarcation_point: Optional[PortDemarcationPoint] = Field(default=None, alias="demarcationPoint")
     notifications: Optional[List[PortNotification]] = Field(default=None, description="Notification preferences")
@@ -52,7 +54,8 @@ class PhysicalPort(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "type", "id", "state", "account", "interfaceSpeed", "interfaceType", "uuid", "tether", "demarcationPoint", "notifications", "additionalInfo", "order", "operation", "loas"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -64,8 +67,7 @@ class PhysicalPort(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

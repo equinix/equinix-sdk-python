@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.unifiednotificationv2.models.additional_info import AdditionalInfo
 from equinix.services.unifiednotificationv2.models.category import Category
@@ -29,3 +28,4 @@ from equinix.services.unifiednotificationv2.models.sort_criteria import SortCrit
 from equinix.services.unifiednotificationv2.models.sort_direction import SortDirection
 from equinix.services.unifiednotificationv2.models.status import Status
 from equinix.services.unifiednotificationv2.models.type import Type
+

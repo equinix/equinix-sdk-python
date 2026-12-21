@@ -6,7 +6,7 @@ Response returned after successfully creating a power alert configuration
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**alert_configuration_uid** | **str** | Unique identifier of the newly created power alert configuration | [optional] 
+**alert_configuration_uid** | **UUID** | Unique identifier of the newly created power alert configuration | [optional] 
 
 ## Example
 

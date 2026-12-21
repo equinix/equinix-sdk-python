@@ -1317,7 +1317,7 @@ configuration = equinix.services.networkedgev1.Configuration(
 with equinix.services.networkedgev1.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.networkedgev1.AvailabilityAndMetrosApi(api_client)
-    file = None # bytearray | A license or a cloud_init file.
+    file = None # bytes | A license or a cloud_init file.
     metro_code = 'metro_code_example' # str | Two-letter metro code.
     device_type_code = equinix.services.networkedgev1.DeviceTypeCode() # DeviceTypeCode | 
     process_type = equinix.services.networkedgev1.FileUploadRequestProcessType() # FileUploadRequestProcessType | 
@@ -1340,7 +1340,7 @@ with equinix.services.networkedgev1.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **file** | **bytearray**| A license or a cloud_init file. | 
+ **file** | **bytes**| A license or a cloud_init file. | 
  **metro_code** | **str**| Two-letter metro code. | 
  **device_type_code** | [**DeviceTypeCode**](DeviceTypeCode.md)|  | 
  **process_type** | [**FileUploadRequestProcessType**](FileUploadRequestProcessType.md)|  | 
@@ -1413,7 +1413,7 @@ with equinix.services.networkedgev1.ApiClient(configuration) as api_client:
     metro_code = 'SV' # str | Two-letter metro code where the device will be created.
     device_type_code = equinix.services.networkedgev1.DeviceTypeCode() # DeviceTypeCode | Device type code (e.g., C8000V).
     license_type = equinix.services.networkedgev1.UploadLicenseLicenseTypeParameter() # UploadLicenseLicenseTypeParameter | Type of license (e.g., BYOL).
-    file = None # bytearray | License file
+    file = None # bytes | License file
     project_id = '3da0a663-20d9-4b8f-8c5d-d5cf706840c8' # str | If projectId is different from default projectId, must pass a projectId parameter (optional)
 
     try:
@@ -1435,7 +1435,7 @@ Name | Type | Description  | Notes
  **metro_code** | **str**| Two-letter metro code where the device will be created. | 
  **device_type_code** | [**DeviceTypeCode**](.md)| Device type code (e.g., C8000V). | 
  **license_type** | [**UploadLicenseLicenseTypeParameter**](.md)| Type of license (e.g., BYOL). | 
- **file** | **bytearray**| License file | 
+ **file** | **bytes**| License file | 
  **project_id** | **str**| If projectId is different from default projectId, must pass a projectId parameter | [optional] 
 
 ### Return type
@@ -1500,7 +1500,7 @@ with equinix.services.networkedgev1.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.networkedgev1.AvailabilityAndMetrosApi(api_client)
     uuid = '3da0a663-20d9-4b8f-8c5d-d5cf706840c8' # str | Unique Id of a virtual device
-    file = None # bytearray | License file
+    file = None # bytes | License file
     project_id = '3da0a663-20d9-4b8f-8c5d-d5cf706840c8' # str | If projectId is different from default projectId, must pass a projectId parameter (optional)
 
     try:
@@ -1520,7 +1520,7 @@ with equinix.services.networkedgev1.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **uuid** | **str**| Unique Id of a virtual device | 
- **file** | **bytearray**| License file | 
+ **file** | **bytes**| License file | 
  **project_id** | **str**| If projectId is different from default projectId, must pass a projectId parameter | [optional] 
 
 ### Return type

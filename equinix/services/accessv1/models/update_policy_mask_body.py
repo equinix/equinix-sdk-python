@@ -16,11 +16,12 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from equinix.services.accessv1.models.create_policy_mask_body_subtract import CreatePolicyMaskBodySubtract
 from equinix.services.accessv1.models.policy_mask_all_of_managed_permission_sets import PolicyMaskAllOfManagedPermissionSets
 from equinix.services.accessv1.models.policy_mask_all_of_managed_policies import PolicyMaskAllOfManagedPolicies
-from equinix.services.accessv1.models.policy_mask_all_of_subtract import PolicyMaskAllOfSubtract
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UpdatePolicyMaskBody(BaseModel):
     """
@@ -28,7 +29,7 @@ class UpdatePolicyMaskBody(BaseModel):
     """ # noqa: E501
     managed_policies: Optional[PolicyMaskAllOfManagedPolicies] = Field(default=None, alias="managedPolicies")
     managed_permission_sets: Optional[PolicyMaskAllOfManagedPermissionSets] = Field(default=None, alias="managedPermissionSets")
-    subtract: Optional[PolicyMaskAllOfSubtract] = None
+    subtract: Optional[CreatePolicyMaskBodySubtract] = None
     tags: Dict[str, Annotated[str, Field(strict=True)]] = Field(description="Additional user-controlled data about this resource.")
     description: Optional[Annotated[str, Field(strict=True)]] = None
     last_rev: Annotated[str, Field(min_length=1, strict=True, max_length=256)] = Field(description="An opaque string that represents the expected revision of a given resource. This is provided when a resource is   updated so that if a concurrent update has occurred since the resource was read, then the collision will be detected.", alias="lastRev")
@@ -41,12 +42,16 @@ class UpdatePolicyMaskBody(BaseModel):
         if value is None:
             return value
 
+        if not isinstance(value, str):
+            value = str(value)
+
         if not re.match(r"^.{0,500}$", value):
             raise ValueError(r"must validate the regular expression /^.{0,500}$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,8 +63,7 @@ class UpdatePolicyMaskBody(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -114,7 +118,7 @@ class UpdatePolicyMaskBody(BaseModel):
         _obj = cls.model_validate({
             "managedPolicies": PolicyMaskAllOfManagedPolicies.from_dict(obj["managedPolicies"]) if obj.get("managedPolicies") is not None else None,
             "managedPermissionSets": PolicyMaskAllOfManagedPermissionSets.from_dict(obj["managedPermissionSets"]) if obj.get("managedPermissionSets") is not None else None,
-            "subtract": PolicyMaskAllOfSubtract.from_dict(obj["subtract"]) if obj.get("subtract") is not None else None,
+            "subtract": CreatePolicyMaskBodySubtract.from_dict(obj["subtract"]) if obj.get("subtract") is not None else None,
             "tags": obj.get("tags"),
             "description": obj.get("description"),
             "lastRev": obj.get("lastRev")

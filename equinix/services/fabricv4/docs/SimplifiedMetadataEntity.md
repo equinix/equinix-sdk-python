@@ -7,7 +7,7 @@ Configuration details for port used at the access point.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | url to entity | [optional] 
-**uuid** | **str** | Equinix assigned Identifier | [optional] 
+**uuid** | **UUID** | Equinix assigned Identifier | [optional] 
 **type** | **str** | Type of Port | [optional] 
 **cvp_id** | **int** | Customer virtual port Id | [optional] 
 **bandwidth** | **float** | Port Bandwidth | [optional] 

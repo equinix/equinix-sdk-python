@@ -6,7 +6,7 @@ The policy schema for a service, as a map of field names to types.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**var_schema** | **object** |  | 
+**var_schema** | **Dict[str, object]** |  | 
 
 ## Example
 

@@ -20,6 +20,7 @@ from equinix.services.fabricv4.models.direct_connection_ipv6 import DirectConnec
 from equinix.services.fabricv4.models.routing_protocol_direct_data_type import RoutingProtocolDirectDataType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RoutingProtocolDirectType(BaseModel):
     """
@@ -33,7 +34,8 @@ class RoutingProtocolDirectType(BaseModel):
     __properties: ClassVar[List[str]] = ["type", "name", "directIpv4", "directIpv6"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class RoutingProtocolDirectType(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

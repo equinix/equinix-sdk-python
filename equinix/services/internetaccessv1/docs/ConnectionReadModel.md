@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Connection URI | [optional] 
-**uuid** | **str** |  | [optional] 
+**uuid** | **UUID** |  | [optional] 
 **type** | [**ConnectionType**](ConnectionType.md) |  | 
 **name** | **str** | Name of the connection | 
 **description** | **str** | Description of the connection | [optional] 

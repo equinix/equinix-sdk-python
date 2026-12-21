@@ -6,7 +6,7 @@ Represents a single power alert configuration
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**alert_configuration_uid** | **str** | Unique identifier of the alert configuration | [optional] 
+**alert_configuration_uid** | **UUID** | Unique identifier of the alert configuration | [optional] 
 **ibx** | **str** | IBX code associated with the alert configuration | [optional] 
 **state** | [**AlertConfigurationReadModelState**](AlertConfigurationReadModelState.md) |  | [optional] 
 **section** | **str** | Section type of the alert configuration | [optional] 

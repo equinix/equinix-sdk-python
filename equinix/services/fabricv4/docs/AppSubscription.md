@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Resource URI | [optional] [readonly] 
 **type** | [**AppSubscriptionType**](AppSubscriptionType.md) |  | [default to AppSubscriptionType.APP_SUBSCRIPTION]
-**uuid** | **str** | Equinix-assigned access point identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned access point identifier | [optional] 
 **source** | [**AppSubscriptionSource**](AppSubscriptionSource.md) |  | 
 **target** | [**AppSubscriptionTarget**](AppSubscriptionTarget.md) |  | 
 **state** | [**AppSubscriptionState**](AppSubscriptionState.md) |  | [optional] 

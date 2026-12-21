@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **ern** | **str** | Equinix resource name, a universally unique identifier for a resource across all clouds, regions, and   services. Formatted as   \&quot;ern:&amp;lt;cloudId&amp;gt;:&amp;lt;serviceId&amp;gt;:&amp;lt;regionId&amp;gt;:&amp;lt;projectId&amp;gt;:&amp;lt;resourceType&amp;gt;:&amp;lt;resourceId&amp;gt;\&quot;. | 
 **updated_by** | **str** | A string indicating the principal who last invoked an operation to update the resource. | [optional] 
 **managed** | [**AccessPolicyDisabledPolicy**](AccessPolicyDisabledPolicy.md) |  | [optional] 
-**intersect** | **object** | Entries must appear in both the &#x60;intersect&#x60; field and the &#x60;permissions&#x60; to be in the                 results from this permission object. | [optional] 
+**intersect** | [**List[UserRectSetInner]**](UserRectSetInner.md) | Entries must appear in both the &#x60;intersect&#x60; field and the &#x60;permissions&#x60; to be in the                 results from this permission object. | [optional] 
 **subtract** | [**List[InlinePermission]**](InlinePermission.md) | Entries in the &#x60;subtract&#x60; field are not included in the results from this permission                object. | [optional] 
 **permission_set_id** | [**GetPermissionSetPermissionSetIdParameterOneOf**](GetPermissionSetPermissionSetIdParameterOneOf.md) |  | 
 **approved_by** | **str** | A string indicating the principal who invoked an operation to approve the resource. | [optional] 

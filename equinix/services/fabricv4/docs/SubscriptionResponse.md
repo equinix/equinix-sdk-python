@@ -7,7 +7,7 @@ Subscription Response
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Subscription URL | [optional] 
-**uuid** | **str** | Unique identifier of the Subscription | [optional] 
+**uuid** | **UUID** | Unique identifier of the Subscription | [optional] 
 **state** | [**SubscriptionState**](SubscriptionState.md) |  | 
 **marketplace** | [**SubscriptionResponseMarketplace**](SubscriptionResponseMarketplace.md) |  | 
 **offer_type** | [**SubscriptionResponseOfferType**](SubscriptionResponseOfferType.md) |  | [optional] 

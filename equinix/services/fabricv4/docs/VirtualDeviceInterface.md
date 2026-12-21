@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | [**VirtualDeviceInterfaceType**](VirtualDeviceInterfaceType.md) |  | [optional] 
 **id** | **int** | Network Edge assigned identifier | [optional] 
-**uuid** | **str** | Interface identifier | [optional] 
+**uuid** | **UUID** | Interface identifier | [optional] 
 
 ## Example
 

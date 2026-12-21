@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.troubleticketv1.models.account import Account
 from equinix.services.troubleticketv1.models.attachment import Attachment
@@ -30,3 +29,4 @@ from equinix.services.troubleticketv1.models.trouble_ticket_order_request_servic
 from equinix.services.troubleticketv1.models.trouble_ticket_response import TroubleTicketResponse
 from equinix.services.troubleticketv1.models.trouble_ticket_type import TroubleTicketType
 from equinix.services.troubleticketv1.models.trouble_ticket_type_additional_details import TroubleTicketTypeAdditionalDetails
+

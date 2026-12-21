@@ -261,7 +261,7 @@ Name | Type | Description  | Notes
  **project_id** | **str**| Globally unique identifier of a project. Callers may URL encode this value. | 
  **service_id** | **str**| Fully qualified, universally unique id of a service. | 
  **page_token** | **str**| Opaque token identifying the page of results to retrieve. | [optional] 
- **page_size** | **int**| Maximum number of results to return per page. | [optional] 
+ **page_size** | [**int**](.md)| Maximum number of results to return per page. | [optional] 
  **project_ern** | **str**| Equinix Resource Name of a project. Mutually exclusive with projectId. | [optional] 
 
 ### Return type
@@ -357,7 +357,7 @@ Name | Type | Description  | Notes
  **project_id** | **str**| Globally unique identifier of a project. Callers may URL encode this value. | 
  **service_id** | **str**| Fully qualified, universally unique id of a service. | 
  **page_token** | **str**| Opaque token identifying the page of results to retrieve. | [optional] 
- **page_size** | **int**| Maximum number of results to return per page. | [optional] 
+ **page_size** | [**int**](.md)| Maximum number of results to return per page. | [optional] 
  **project_ern** | **str**| Equinix Resource Name of a project. Mutually exclusive with projectId. | [optional] 
 
 ### Return type
@@ -451,7 +451,7 @@ Name | Type | Description  | Notes
  **project_id** | **str**| Globally unique identifier of a project. Callers may URL encode this value. | 
  **service_id** | **str**| Fully qualified, universally unique id of a service. | 
  **page_token** | **str**| Opaque token identifying the page of results to retrieve. | [optional] 
- **page_size** | **int**| Maximum number of results to return per page. | [optional] 
+ **page_size** | [**int**](.md)| Maximum number of results to return per page. | [optional] 
  **project_ern** | **str**| Equinix Resource Name of a project. Mutually exclusive with projectId. | [optional] 
 
 ### Return type
@@ -549,7 +549,7 @@ Name | Type | Description  | Notes
  **resource_type** | **str**| Identifies the resource type within the service. | 
  **resource_type_service_id** | **str**| Service id of the resource type, if different from serviceId. | [optional] 
  **last_action** | **str**| Id of the last action received; used for cursor-based pagination. | [optional] 
- **page_size** | **int**| Maximum number of results to return per page. | [optional] 
+ **page_size** | [**int**](.md)| Maximum number of results to return per page. | [optional] 
  **project_ern** | **str**| Equinix Resource Name of a project. Mutually exclusive with projectId. | [optional] 
 
 ### Return type

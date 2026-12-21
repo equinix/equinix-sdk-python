@@ -12,52 +12,101 @@
 
 __version__ = "0.23.0"
 
+# Define package exports
+__all__ = [
+    "ShipmentsApi",
+    "ApiResponse",
+    "ApiClient",
+    "Configuration",
+    "OpenApiException",
+    "ApiTypeError",
+    "ApiValueError",
+    "ApiKeyError",
+    "ApiAttributeError",
+    "ApiException",
+    "Attachment",
+    "ContactRequestNonRegisteredUser",
+    "ContactRequestNonRegisteredUserAvailability",
+    "ContactRequestNonRegisteredUserType",
+    "ContactRequestRegisteredUser",
+    "ContactRequestRegisteredUserAvailability",
+    "ContactRequestRegisteredUserType",
+    "ContactRequestRegisteredUserUpdate",
+    "ContactRequestRegisteredUserUpdateType",
+    "ContactsRequestDetails",
+    "ContactsRequestDetailsType",
+    "DeclaredValueCurrency",
+    "ErrorDetails",
+    "InboundShipments",
+    "InboundShipmentsAllOfCarrier",
+    "InboundShipmentsBase",
+    "InboundShipmentsCreate",
+    "InboundShipmentsUpdate",
+    "InboundShipmentsUpdateAllOfCarrier",
+    "OutboundShipments",
+    "OutboundShipmentsBase",
+    "OutboundShipmentsCreate",
+    "OutboundShipmentsUpdate",
+    "PurchaseOrder",
+    "PurchaseOrderType",
+    "ShipmentAddress",
+    "ShipmentAddressCountryCode",
+    "ShipmentCreate",
+    "ShipmentCreateContactsInner",
+    "ShipmentCreateDetails",
+    "ShipmentCreateType",
+    "ShipmentModifyRequest",
+    "ShipmentModifyRequestDetails",
+    "Timezone",
+]
+
 # import apis into sdk package
-from equinix.services.shipmentsv2.api.shipments_api import ShipmentsApi
+from equinix.services.shipmentsv2.api.shipments_api import ShipmentsApi as ShipmentsApi
 
 # import ApiClient
-from equinix.services.shipmentsv2.api_response import ApiResponse
-from equinix.services.shipmentsv2.api_client import ApiClient
-from equinix.services.shipmentsv2.configuration import Configuration
-from equinix.services.shipmentsv2.exceptions import OpenApiException
-from equinix.services.shipmentsv2.exceptions import ApiTypeError
-from equinix.services.shipmentsv2.exceptions import ApiValueError
-from equinix.services.shipmentsv2.exceptions import ApiKeyError
-from equinix.services.shipmentsv2.exceptions import ApiAttributeError
-from equinix.services.shipmentsv2.exceptions import ApiException
+from equinix.services.shipmentsv2.api_response import ApiResponse as ApiResponse
+from equinix.services.shipmentsv2.api_client import ApiClient as ApiClient
+from equinix.services.shipmentsv2.configuration import Configuration as Configuration
+from equinix.services.shipmentsv2.exceptions import OpenApiException as OpenApiException
+from equinix.services.shipmentsv2.exceptions import ApiTypeError as ApiTypeError
+from equinix.services.shipmentsv2.exceptions import ApiValueError as ApiValueError
+from equinix.services.shipmentsv2.exceptions import ApiKeyError as ApiKeyError
+from equinix.services.shipmentsv2.exceptions import ApiAttributeError as ApiAttributeError
+from equinix.services.shipmentsv2.exceptions import ApiException as ApiException
 
 # import models into sdk package
-from equinix.services.shipmentsv2.models.attachment import Attachment
-from equinix.services.shipmentsv2.models.contact_request_non_registered_user import ContactRequestNonRegisteredUser
-from equinix.services.shipmentsv2.models.contact_request_non_registered_user_availability import ContactRequestNonRegisteredUserAvailability
-from equinix.services.shipmentsv2.models.contact_request_non_registered_user_type import ContactRequestNonRegisteredUserType
-from equinix.services.shipmentsv2.models.contact_request_registered_user import ContactRequestRegisteredUser
-from equinix.services.shipmentsv2.models.contact_request_registered_user_availability import ContactRequestRegisteredUserAvailability
-from equinix.services.shipmentsv2.models.contact_request_registered_user_type import ContactRequestRegisteredUserType
-from equinix.services.shipmentsv2.models.contact_request_registered_user_update import ContactRequestRegisteredUserUpdate
-from equinix.services.shipmentsv2.models.contact_request_registered_user_update_type import ContactRequestRegisteredUserUpdateType
-from equinix.services.shipmentsv2.models.contacts_request_details import ContactsRequestDetails
-from equinix.services.shipmentsv2.models.contacts_request_details_type import ContactsRequestDetailsType
-from equinix.services.shipmentsv2.models.declared_value_currency import DeclaredValueCurrency
-from equinix.services.shipmentsv2.models.error_details import ErrorDetails
-from equinix.services.shipmentsv2.models.inbound_shipments import InboundShipments
-from equinix.services.shipmentsv2.models.inbound_shipments_all_of_carrier import InboundShipmentsAllOfCarrier
-from equinix.services.shipmentsv2.models.inbound_shipments_base import InboundShipmentsBase
-from equinix.services.shipmentsv2.models.inbound_shipments_create import InboundShipmentsCreate
-from equinix.services.shipmentsv2.models.inbound_shipments_update import InboundShipmentsUpdate
-from equinix.services.shipmentsv2.models.inbound_shipments_update_all_of_carrier import InboundShipmentsUpdateAllOfCarrier
-from equinix.services.shipmentsv2.models.outbound_shipments import OutboundShipments
-from equinix.services.shipmentsv2.models.outbound_shipments_base import OutboundShipmentsBase
-from equinix.services.shipmentsv2.models.outbound_shipments_create import OutboundShipmentsCreate
-from equinix.services.shipmentsv2.models.outbound_shipments_update import OutboundShipmentsUpdate
-from equinix.services.shipmentsv2.models.purchase_order import PurchaseOrder
-from equinix.services.shipmentsv2.models.purchase_order_type import PurchaseOrderType
-from equinix.services.shipmentsv2.models.shipment_address import ShipmentAddress
-from equinix.services.shipmentsv2.models.shipment_address_country_code import ShipmentAddressCountryCode
-from equinix.services.shipmentsv2.models.shipment_create import ShipmentCreate
-from equinix.services.shipmentsv2.models.shipment_create_contacts_inner import ShipmentCreateContactsInner
-from equinix.services.shipmentsv2.models.shipment_create_details import ShipmentCreateDetails
-from equinix.services.shipmentsv2.models.shipment_create_type import ShipmentCreateType
-from equinix.services.shipmentsv2.models.shipment_modify_request import ShipmentModifyRequest
-from equinix.services.shipmentsv2.models.shipment_modify_request_details import ShipmentModifyRequestDetails
-from equinix.services.shipmentsv2.models.timezone import Timezone
+from equinix.services.shipmentsv2.models.attachment import Attachment as Attachment
+from equinix.services.shipmentsv2.models.contact_request_non_registered_user import ContactRequestNonRegisteredUser as ContactRequestNonRegisteredUser
+from equinix.services.shipmentsv2.models.contact_request_non_registered_user_availability import ContactRequestNonRegisteredUserAvailability as ContactRequestNonRegisteredUserAvailability
+from equinix.services.shipmentsv2.models.contact_request_non_registered_user_type import ContactRequestNonRegisteredUserType as ContactRequestNonRegisteredUserType
+from equinix.services.shipmentsv2.models.contact_request_registered_user import ContactRequestRegisteredUser as ContactRequestRegisteredUser
+from equinix.services.shipmentsv2.models.contact_request_registered_user_availability import ContactRequestRegisteredUserAvailability as ContactRequestRegisteredUserAvailability
+from equinix.services.shipmentsv2.models.contact_request_registered_user_type import ContactRequestRegisteredUserType as ContactRequestRegisteredUserType
+from equinix.services.shipmentsv2.models.contact_request_registered_user_update import ContactRequestRegisteredUserUpdate as ContactRequestRegisteredUserUpdate
+from equinix.services.shipmentsv2.models.contact_request_registered_user_update_type import ContactRequestRegisteredUserUpdateType as ContactRequestRegisteredUserUpdateType
+from equinix.services.shipmentsv2.models.contacts_request_details import ContactsRequestDetails as ContactsRequestDetails
+from equinix.services.shipmentsv2.models.contacts_request_details_type import ContactsRequestDetailsType as ContactsRequestDetailsType
+from equinix.services.shipmentsv2.models.declared_value_currency import DeclaredValueCurrency as DeclaredValueCurrency
+from equinix.services.shipmentsv2.models.error_details import ErrorDetails as ErrorDetails
+from equinix.services.shipmentsv2.models.inbound_shipments import InboundShipments as InboundShipments
+from equinix.services.shipmentsv2.models.inbound_shipments_all_of_carrier import InboundShipmentsAllOfCarrier as InboundShipmentsAllOfCarrier
+from equinix.services.shipmentsv2.models.inbound_shipments_base import InboundShipmentsBase as InboundShipmentsBase
+from equinix.services.shipmentsv2.models.inbound_shipments_create import InboundShipmentsCreate as InboundShipmentsCreate
+from equinix.services.shipmentsv2.models.inbound_shipments_update import InboundShipmentsUpdate as InboundShipmentsUpdate
+from equinix.services.shipmentsv2.models.inbound_shipments_update_all_of_carrier import InboundShipmentsUpdateAllOfCarrier as InboundShipmentsUpdateAllOfCarrier
+from equinix.services.shipmentsv2.models.outbound_shipments import OutboundShipments as OutboundShipments
+from equinix.services.shipmentsv2.models.outbound_shipments_base import OutboundShipmentsBase as OutboundShipmentsBase
+from equinix.services.shipmentsv2.models.outbound_shipments_create import OutboundShipmentsCreate as OutboundShipmentsCreate
+from equinix.services.shipmentsv2.models.outbound_shipments_update import OutboundShipmentsUpdate as OutboundShipmentsUpdate
+from equinix.services.shipmentsv2.models.purchase_order import PurchaseOrder as PurchaseOrder
+from equinix.services.shipmentsv2.models.purchase_order_type import PurchaseOrderType as PurchaseOrderType
+from equinix.services.shipmentsv2.models.shipment_address import ShipmentAddress as ShipmentAddress
+from equinix.services.shipmentsv2.models.shipment_address_country_code import ShipmentAddressCountryCode as ShipmentAddressCountryCode
+from equinix.services.shipmentsv2.models.shipment_create import ShipmentCreate as ShipmentCreate
+from equinix.services.shipmentsv2.models.shipment_create_contacts_inner import ShipmentCreateContactsInner as ShipmentCreateContactsInner
+from equinix.services.shipmentsv2.models.shipment_create_details import ShipmentCreateDetails as ShipmentCreateDetails
+from equinix.services.shipmentsv2.models.shipment_create_type import ShipmentCreateType as ShipmentCreateType
+from equinix.services.shipmentsv2.models.shipment_modify_request import ShipmentModifyRequest as ShipmentModifyRequest
+from equinix.services.shipmentsv2.models.shipment_modify_request_details import ShipmentModifyRequestDetails as ShipmentModifyRequestDetails
+from equinix.services.shipmentsv2.models.timezone import Timezone as Timezone
+

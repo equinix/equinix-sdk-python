@@ -7,7 +7,7 @@ Interface Information
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Interface URI | [optional] [readonly] 
-**uuid** | **str** | Equinix-assigned Interface identifier | [optional] 
+**uuid** | **UUID** | Equinix-assigned Interface identifier | [optional] 
 **id** | **int** | Interface id | [optional] 
 **type** | [**InterfaceType**](InterfaceType.md) |  | [optional] 
 **project_id** | **str** | Interface Project ID | [optional] 

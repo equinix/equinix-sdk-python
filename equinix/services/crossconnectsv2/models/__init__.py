@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.crossconnectsv2.models.a_side import ASide
 from equinix.services.crossconnectsv2.models.attachment_request import AttachmentRequest
@@ -45,3 +44,4 @@ from equinix.services.crossconnectsv2.models.timezonelist import TIMEZONELIST
 from equinix.services.crossconnectsv2.models.z_side import ZSide
 from equinix.services.crossconnectsv2.models.z_side_with_loa import ZSideWithLOA
 from equinix.services.crossconnectsv2.models.z_side_with_patch_panel import ZSideWithPatchPanel
+

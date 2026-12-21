@@ -8,7 +8,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from equinix.services.getprojectsv2.models.error_model import ErrorModel
 from equinix.services.getprojectsv2.models.pagination import Pagination
@@ -16,3 +15,4 @@ from equinix.services.getprojectsv2.models.project_v2_paginated_response import 
 from equinix.services.getprojectsv2.models.project_v2_paginated_response_pagination import ProjectV2PaginatedResponsePagination
 from equinix.services.getprojectsv2.models.project_v2_response import ProjectV2Response
 from equinix.services.getprojectsv2.models.project_v2_response_permissions_inner import ProjectV2ResponsePermissionsInner
+

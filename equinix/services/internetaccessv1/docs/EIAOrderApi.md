@@ -45,7 +45,7 @@ configuration = equinix.services.internetaccessv1.Configuration(
 with equinix.services.internetaccessv1.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = equinix.services.internetaccessv1.EIAOrderApi(api_client)
-    order_uuid = 'd27c0f84-f1da-498e-95c0-f3d3ae02d16d' # str | UUID of the checked order
+    order_uuid = UUID('d27c0f84-f1da-498e-95c0-f3d3ae02d16d') # UUID | UUID of the checked order
 
     try:
         # Returns EIA Order details
@@ -63,7 +63,7 @@ with equinix.services.internetaccessv1.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **order_uuid** | **str**| UUID of the checked order | 
+ **order_uuid** | **UUID**| UUID of the checked order | 
 
 ### Return type
 

@@ -7,7 +7,7 @@ Action Response
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Action URI | [optional] 
-**uuid** | **str** | Action Identifier | [optional] 
+**uuid** | **UUID** | Action Identifier | [optional] 
 **state** | [**LoaActionState**](LoaActionState.md) |  | [optional] 
 **type** | [**LoaActionType**](LoaActionType.md) |  | [optional] 
 **data** | [**LoaActionData**](LoaActionData.md) |  | [optional] 

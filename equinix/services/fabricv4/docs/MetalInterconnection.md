@@ -6,7 +6,7 @@ Metal Interconnection
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**uuid** | **str** | Equinix Metal Interconnection | [optional] 
+**uuid** | **UUID** | Equinix Metal Interconnection | [optional] 
 
 ## Example
 

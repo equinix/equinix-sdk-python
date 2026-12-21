@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | [**LoaNoteDetailsType**](LoaNoteDetailsType.md) |  | [optional] 
 **href** | **str** | URI to note resource. | [optional] 
-**uuid** | **str** | Unique identifier of this note. | [optional] 
+**uuid** | **UUID** | Unique identifier of this note. | [optional] 
 **comments** | **str** | Content of the note as submitted by the user. | [optional] 
 **created_date_time** | **datetime** | Date and time when the note was created. | [optional] 
 

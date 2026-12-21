@@ -15,18 +15,20 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from equinix.services.fabricv4.models.bgp_action_states import BGPActionStates
 from equinix.services.fabricv4.models.bgp_actions import BGPActions
 from equinix.services.fabricv4.models.changelog import Changelog
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class BGPActionData(BaseModel):
     """
     BGPActionData
     """ # noqa: E501
     href: Optional[StrictStr] = Field(default=None, description="Routing Protocol URI")
-    uuid: Optional[StrictStr] = Field(default=None, description="Routing protocol identifier")
+    uuid: Optional[UUID] = Field(default=None, description="Routing protocol identifier")
     type: Optional[BGPActions] = None
     description: Optional[StrictStr] = Field(default=None, description="BGP action description")
     state: Optional[BGPActionStates] = None
@@ -35,7 +37,8 @@ class BGPActionData(BaseModel):
     __properties: ClassVar[List[str]] = ["href", "uuid", "type", "description", "state", "changelog"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +50,7 @@ class BGPActionData(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

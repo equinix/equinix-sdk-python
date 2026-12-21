@@ -7,7 +7,7 @@ Note the action applies to.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **href** | **str** | Note URI. | [optional] [readonly] 
-**uuid** | **str** | Note Identifier. | [optional] [readonly] 
+**uuid** | **UUID** | Note Identifier. | [optional] [readonly] 
 **parent_note** | [**CrossConnectParentNote**](CrossConnectParentNote.md) | The note this note is responding to. Returned when the note was added in response to an Equinix note.  | [optional] [readonly] 
 **comments** | **str** | Note comments. | [optional] [readonly] 
 
